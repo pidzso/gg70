@@ -289,7 +289,10 @@ func (q *Q) stage1(P *Pres, U *Quo, L *Leaf, S *BrSet, f func(val, fv []int)) {
 		}
 		copy(fv, fv0[:])
 	}
-	if P.line { // the point group preserves a line: inside Oh it is conjugate into D4h, whose image in S3 has order 2
+	// The point group preserves a line (Lemma 8.5(c), set for Oh only). Then it has no element of order 3 and is conjugate
+	// inside Oh into D4h, whose image in S3 has order 2, or it has one, and then it is equivalent over Q to a subgroup of D6h
+	// (C3, S6, D3, C3v, D3d), which the search in D6h finds without this restriction.
+	if P.line {
 		t := 0
 		for U.ord[t] != 2 {
 			t++

@@ -2,8 +2,6 @@
 # group such that the image of ker(phi) is not abelian; then ker(phi) is not Z^3.
 # usage: python quotients.py FILE SECONDS    FILE: output of 'tile_transitive_first presentation', SECONDS: time limit per finite group
 import sys, json, time
-def _reject(t, e, tb): print('REJECTED:' if t is AssertionError else t.__name__ + ':', *e.args)
-sys.excepthook = _reject
 sys.setrecursionlimit(10000)
 def table(gens):
     n=len(gens[0]); e=tuple(range(n)); L=[e]; ix={e:0}

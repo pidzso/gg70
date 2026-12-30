@@ -928,8 +928,11 @@ func (E *Enum) checkQuick(L *Ends, o *Opt) {
 // chains of total weight s, and t of its two special ends already present. Cyclic, b >= 1, not a single big chain closed directly:
 // 24(b-1) + 8s. With special ends: 24b + 8s - 12 for t = 0 (b >= 1); 24b + 8s or 24b + 8s - 6 for t = 1; at least 24b + 8s for t = 2.
 // These losses are at least the sum of the costs of the ends of the chains given above: for a cyclic class with b = 1 the costs are at
-// most 8 <= 8s; with b >= 2 they are 12b - 2q with q <= 2s refunds, at most 24(b-1) + 8s; with special ends they are at most
-// 12b + 2, 12b + 7, 12b + 12 for t = 0, 1, 2.
+// most 8 <= 8s; with b >= 2 they are 12b - 2q with q <= 2s refunds, at most 24(b-1) + 8s. With special ends, where plan also
+// charges 1 for an end of a small chain that becomes special: t = 0: at most 12b for s = 0 and 12b + 2 for s >= 1, and for b = 0
+// at most 2, with loss at least 2; t = 1: at most 12b + 7 if the special end that is present has w >= 2 (loss 24b + 8s) and
+// 12b + 1 if it has w = 1 (loss 24b + 8s - 6), where b = 0 has s >= 1 or the class is this chain alone, with cost 0; t = 2: at
+// most 12b + 6k, where k of the two special ends that are present have w >= 2, and the loss is at least 24b + 8s + 6k.
 func (E *Enum) loss(L, T *Ends, f, g int16) int64 {
 	X := E.X
 	var tot, small, bigs int64

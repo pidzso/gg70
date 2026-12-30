@@ -81,7 +81,7 @@ func testListMain() {
 	}
 	for i := 0; i < start; i++ {
 		set(i)
-		seen[hash128(q.canon(zero)[:q.n])] = true
+		seen[q.canon(zero)[:q.n]] = true
 	}
 	flush := func(i int) {
 		w.Flush()

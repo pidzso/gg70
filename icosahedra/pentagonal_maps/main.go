@@ -388,6 +388,10 @@ func analyse(g []int) (deg []int, simple, poly bool, short, nonfacial [7]int, ba
 func main() {
 	F, _ = strconv.Atoi(os.Args[len(os.Args)-1])
 	control = os.Args[1] == "control"
+	if 5*F > 127 { // a dart is held in an int8 (glue); with F >= 26 the search would run on wrong data
+		fmt.Println("F", F, "is too large: at most 25 pentagons")
+		return
+	}
 	S = F/2 - 6 // sum of (degree - 3) over all vertices
 	for D = 3; D <= 3+S && D <= F; D++ {
 		// D pentagons round a vertex: dart 5i+4 enters the centre, dart 5i leaves it

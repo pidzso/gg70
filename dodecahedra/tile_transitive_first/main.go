@@ -1675,11 +1675,10 @@ func (q *Q) process(k int, seen map[string]bool, d *[6]int64, w *bufio.Writer) {
 	}
 	zero := make([]int, q.n)
 	key := q.canon(zero)[:q.n]
-	h := hash128(key)
-	if seen[h] {
+	if seen[key] {
 		return
 	}
-	seen[h] = true
+	seen[key] = true
 	if strict && q.p.name == "dodeca" && q.n == 120 {
 		L := q.leafNoBranch()
 		if B := q.boundary(L); B != nil {
@@ -1753,6 +1752,12 @@ func (q *Q) process(k int, seen map[string]bool, d *[6]int64, w *bufio.Writer) {
 	}
 	d[0]++
 	best := map[string]int{}
+	timedOut = false
+	defer func() {
+		if timedOut { // option -maxsec: the gluing was left before all homomorphisms were tested
+			d[4]++
+		}
+	}()
 	q.euclidAll(L, func(m []int, r Res) {
 		c := q.canon(m)
 		v, ok := best[c]
@@ -1785,19 +1790,4 @@ func (q *Q) process(k int, seen map[string]bool, d *[6]int64, w *bufio.Writer) {
 			}
 		}
 	})
-}
-
-func hash128(s string) string {
-	a, b := uint64(14695981039346656037), uint64(0x9E3779B97F4A7C15)
-	for i := 0; i < len(s); i++ {
-		a = (a ^ uint64(s[i])) * 1099511628211
-		b = (b + uint64(s[i]) + 1) * 0xD6E8FEB86659FD93
-		b ^= b >> 32
-	}
-	r := make([]byte, 16)
-	for i := 0; i < 8; i++ {
-		r[i] = byte(a >> (8 * i))
-		r[8+i] = byte(b >> (8 * i))
-	}
-	return string(r)
 }

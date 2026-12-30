@@ -7,6 +7,9 @@ import "math/bits"
 // orbifold group depend only on which edge orders are even, respectively divisible by 3.
 func (q *Q) homologyFilter(L *Leaf) func(v []int) bool {
 	P := q.pres(make([]int, q.n), L)
+	if P == nil || P.ng > 63 || len(L.rs) > 64 { // the bit rows below hold 64 generators and 64 edge orbits: no filter otherwise
+		return func(v []int) bool { return true }
+	}
 	m2 := map[uint64]bool{}
 	m3 := map[uint64]bool{}
 	return func(v []int) bool {

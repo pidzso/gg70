@@ -1,6 +1,6 @@
 package main
 
-// The same tests as in test.go, written out for trivial S and three faces at a corner: links and positions on
+// The same tests as in flatness.go, written out for trivial S and three faces at a corner: links and positions on
 // corners instead of chambers. What this version does not reject goes through the general version as well.
 
 type Fast struct {
