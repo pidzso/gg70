@@ -1,0 +1,966 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\title{Decompositions of 3-manifolds into icosahedra and other polyhedra of one combinatorial type}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+It is not known whether Euclidean space has a face-to-face tiling by convex icosahedra with finitely many shapes, nor whether the icosahedron is the only facet type of some convex 4-polytope. Both questions stay open. We give every tile the metric of the regular Euclidean icosahedron and characterize the vertex links that are CAT(1) by their short circuits. It follows that every such tiling, every such 4-polytope and every strict (face-to-face) decomposition of the 3-sphere or of a closed flat, Seifert or Sol manifold into icosahedra has a vertex in at least 22 tiles with an explicit short circuit in its link. For every convex polyhedron $Q$ we prove that the 3-sphere has a strict decomposition into tiles of type $Q$ if and only if every 3-manifold has one. If a convex $(d+1)$-polytope with all facets of type $Q$ has a vertex in exactly $d+1$ facets, then every triangulable $d$-manifold has such a decomposition, and every complete manifold of constant curvature has one into convex geodesic tiles. Finally, every triangulated 3-manifold is glued from icosahedra, 5791 for each tetrahedron, with at least three tile edges at every edge; here a tile may touch itself.
+\end{abstract}
+
+\noindent\textbf{Keywords:} icosahedron, monotypic tiling, equifacetted polytope, decomposition of 3-manifolds, nonpositive curvature, vertex link, dodecahedron.
+
+\noindent\textbf{MSC 2020:} 52C22 (primary); 52B70, 52B11, 57Q15, 57K30, 53C23 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+A tiling of space is \emph{monotypic} if all its tiles are convex polyhedra of one combinatorial type; the shapes of the tiles may differ. Gr\"unbaum, Mani-Levitska and Shephard \cite{GMS} proved that every convex polyhedron with triangular faces only is the type of a locally finite face-to-face monotypic tiling of Euclidean space $\mathbb E^3$. So there is a tiling by convex icosahedra, but its tiles have infinitely many shapes. Two questions about the icosahedron are open.
+\begin{enumerate}
+\item[(1)] Is there a face-to-face tiling of $\mathbb E^3$ by convex icosahedra with only finitely many congruence classes of tiles? Schulte states in his survey that this is not known \cite[p.~6 of the arXiv version]{Sch10}.
+\item[(2)] Is the icosahedron the only facet type of some convex 4-polytope? Perles and Shephard \cite[p.~129]{PS} list it as the one undecided case among the Platonic solids; the question is Problem 19.5.11 of Kalai's survey \cite{Kal}.
+\end{enumerate}
+For the other four Platonic solids both questions have a positive answer \cite{Sch10}. This paper answers neither question. It proves what an example would have to contain, it shows that a positive answer to (2) has consequences for all 3-manifolds, and it gives constructions that hold for every polyhedron type or for the icosahedron under a weaker notion of decomposition.
+
+\subsection*{Results}
+
+A \emph{tile of type $Q$} is a closed ball with the face structure of the convex polytope $Q$ on its boundary. A \emph{strict decomposition} of a manifold into tiles of type $Q$ is a locally finite covering by such tiles in which two different tiles are disjoint or meet in exactly one common proper face. The tiles are topological balls; where they are convex we say so. An \emph{icosahedral complex} is a connected 3-manifold without boundary that carries a strict decomposition into icosahedra, or whose universal cover carries an invariant one. The \emph{link} of a vertex $v$ is the map on the sphere with one pentagon for each tile at $v$ and one vertex for each edge at $v$. Section~\ref{sec:def} has the full definitions.
+
+A circuit in the graph of a link is \emph{facial} if it bounds a pentagon. A circuit of length 6 is \emph{taut} if at each of its vertices there are at least two pentagons on each side. We say that a link satisfies \emph{condition (C)} if
+\begin{equation}\label{eq:C}\tag{C}
+\text{every circuit of length at most 5 is facial and every circuit of length 6 is taut.}
+\end{equation}
+A circuit against (C) is called \emph{violating}, and so is a link that contains one.
+A geodesic space is CAT(0), or CAT(1), if its triangles are not fatter than those of the Euclidean plane, or of the unit sphere; for a closed surface with a spherical cone metric whose cone angles are all at least $360^\circ$, CAT(1) means that no closed geodesic is shorter than $360^\circ$.
+
+\begin{mainthm}\label{thm:A}
+Give every tile of an icosahedral complex $X$ the metric of the regular Euclidean icosahedron.
+\begin{enumerate}
+\item[(a)] The link of a vertex is CAT(1) if and only if it satisfies (C).
+\item[(b)] If all vertex links satisfy (C), then the universal cover of $X$ is CAT(0). In this case $X$ is not the 3-sphere, not a closed flat, Seifert fibred or Sol manifold, and not a tiling of $\mathbb E^3$ by convex icosahedra with finitely many congruence classes; if $X$ is closed, it is aspherical.
+\item[(c)] A violating link has at least 22 pentagons, and only one violating link has exactly 22.
+\end{enumerate}
+\end{mainthm}
+
+\begin{corollary}\label{cor:must}
+Let $T$ be a face-to-face tiling of $\mathbb E^3$ by convex icosahedra with finitely many congruence classes, or a strict decomposition of the 3-sphere into icosahedra, or the boundary complex of a convex 4-polytope all of whose facets are icosahedra. Then $T$ has a vertex $v$ in at least 22 tiles whose link contains a non-facial circuit of length at most 5 or a 6-circuit with two consecutive edges in one pentagon. In the last case some vertex figure of the polytope has at least 22 faces and such a circuit.
+\end{corollary}
+
+In a tiling with finitely many congruence classes such vertices occur with bounded gaps (Theorem~\ref{thm:density}). The violating link with 22 pentagons consists of two dodecahedra glued along a removed face (Figure~\ref{fig:link}). The restriction has limits: every violating link is the link of a point surrounded by convex icosahedra (Proposition~\ref{prop:local}), and violating links do occur in closed manifolds (Theorem~\ref{thm:consum}).
+
+The second theorem concerns all convex polyhedra.
+
+\begin{mainthm}\label{thm:B}
+Let $Q$ be a convex polyhedron. The following are equivalent.
+\begin{enumerate}
+\item[(1)] The 3-sphere has a strict decomposition into tiles of type $Q$.
+\item[(2)] Every 3-manifold without boundary, compact or not, orientable or not, has one.
+\item[(3)] Some connected closed 3-manifold with finite fundamental group has one.
+\end{enumerate}
+The conditions hold if $Q$ is the only facet type of a convex 4-polytope. If they hold, then $\mathbb E^3$ has a strict decomposition into topological tiles of type $Q$ that is invariant under a lattice of translations.
+\end{mainthm}
+
+\begin{corollary}\label{cor:torus}
+If the icosahedron is the only facet type of a convex 4-polytope, then the 3-torus has a strict decomposition into icosahedra and $\mathbb E^3$ has a periodic one by topological icosahedra. So a proof that the 3-torus has no strict decomposition into icosahedra would settle question (2) in the negative.
+\end{corollary}
+
+If the polytope has a vertex that lies in as few facets as possible, the construction is simpler, works in every dimension and gives convex tiles in constant curvature. A \emph{convex geodesic tile} in a complete manifold of constant curvature is the injective image of a compact convex polytope of its universal cover.
+
+\begin{mainthm}\label{thm:C}
+Let $d\ge 2$, and let $P$ be a convex $(d+1)$-polytope whose facets are all of type $Q$ and which has a \emph{simple} vertex, that is, a vertex in exactly $d+1$ facets.
+\begin{enumerate}
+\item[(a)] A $d$-manifold without boundary has a strict decomposition into tiles of type $Q$ if and only if it is homeomorphic to a simplicial complex.
+\item[(b)] Every connected complete Riemannian $d$-manifold of constant curvature has a strict decomposition into convex geodesic tiles of type $Q$, with finitely many isometry classes of tiles if the manifold is compact.
+\end{enumerate}
+\end{mainthm}
+
+With the 120-cell as $P$ this gives strict decompositions into dodecahedra: every complete hyperbolic 3-manifold splits face to face into convex dodecahedra, and a 3-manifold that is triangulated by a simplicial complex with $T$ tetrahedra has a strict decomposition into $116\,T$ dodecahedra (Corollary~\ref{cor:dod}). That every compact 3-manifold has a decomposition into dodecahedra is due to Bandieri \cite{Ban}; see below.
+
+For icosahedra we have no strict decomposition of the 3-sphere. If tiles may touch themselves, one exists in the following form.
+
+\begin{mainthm}\label{thm:D}
+There is a ball that is glued from $5791$ icosahedra along faces, whose free faces form the boundary of a tetrahedron, and in which every edge that is not on the boundary has degree at least 3. Consequently every 3-manifold without boundary that has a locally finite triangulation by a simplicial complex is obtained from copies of the icosahedron, $5791$ for each tetrahedron, by gluing all faces in pairs so that every edge has degree at least 3.
+\end{mainthm}
+
+Here the degree of an edge is the number of tile edges that are identified to it, counted with multiplicity; an icosahedron may be glued to itself, and an edge need not lie in three different tiles.
+
+\subsection*{Relation to earlier work}
+
+Perles and Shephard proved that no convex 4-polytope exists all of whose facets are projectively equivalent to the \emph{regular} icosahedron \cite[p.~131]{PS}. We know of no earlier condition on the vertex figures for arbitrary convex icosahedra. The use of nonpositive curvature is standard for cubes and tetrahedra: Mosher \cite{Mos} studied cubulated 3-manifolds of nonpositive curvature, and Elder, McCammond and Meier \cite{EMM} proved with metric tetrahedra and an analysis of vertex links that a closed 3-manifold triangulated with edge degrees 5 and 6, at most one edge of degree 5 in a triangle, has a word-hyperbolic fundamental group. We know of no earlier result of this kind for icosahedra. Closed hyperbolic manifolds tiled by the regular icosahedron with three tiles at each edge have been enumerated by Goerner \cite{Goe}.
+
+Schulte \cite[Theorem~3]{Sch84} projected a polytope with a simple vertex from that vertex and obtained monotypic tilings of $\mathbb E^d$ with finitely many congruence classes, for instance one by dodecahedra. Theorem~\ref{thm:C} extends this to triangulated manifolds and to manifolds of constant curvature; for the $(d+1)$-cube it is the classical cutting of a simplex into $d+1$ cubes. In the same paper \cite[p.~181]{Sch84} he suggested to tile arbitrary $d$-manifolds by topological polytopes of a given type and to ask for types that fail. In dimension 3, Theorem~\ref{thm:B} reduces this to the sphere. We know of no earlier statement of Theorems~\ref{thm:B} and~\ref{thm:C} in this generality. In special cases the conclusion is known. Bandieri \cite{Ban} showed that every compact 3-manifold has octahedral, cubic and dodecahedral decompositions. Hilden, Lozano and Montesinos \cite{HLM} showed that every closed oriented 3-manifold is obtained from finitely many dodecahedra by pasting along pentagonal faces, on the basis of the universal group in \cite{HLMW}. Cooper and Thurston \cite{CT} paved every closed orientable 3-manifold by cubes with edge orders 3, 4 and 5. Closest to our method is the paper of Przytycki and \'Swi{\ooalign{a\crcr\hfil\reflectbox{\char24}}}tkowski \cite{PSw}, who fill the tetrahedra of a complex with a ball of 543 tetrahedra cut out of the 600-cell.
+
+We know of no decomposition of all 3-manifolds into icosahedra, even when tiles may touch themselves, before Theorem~\ref{thm:D}.
+
+\subsection*{Ideas of the proofs}
+
+In the regular Euclidean icosahedron the dihedral angle is about $138.19^\circ$, so three or more tiles around an edge give an angle greater than $360^\circ$. The complex is then nonpositively curved along its edges, and only the vertices can violate the curvature condition. There the question is whether the link has a closed geodesic shorter than $360^\circ$. Such a geodesic is replaced by an edge path, and a finite table of geodesic arcs shows that this path has at most six edges. The global consequences follow from the theory of CAT(0) spaces: a space that is CAT(0) and looks like $\mathbb E^3$ from far away would have to look like $\mathbb E^3$ also near an edge, where the angle is too large.
+
+Theorems~\ref{thm:B} and~\ref{thm:C} fill every tetrahedron of a triangulation with the same block of tiles. The blocks fit together because the boundary of the block is divided into four discs in the pattern of a tetrahedron. The point is to choose the division so that a tile meets every face, edge and corner of the tetrahedron in a single cell. In Theorem~\ref{thm:B} the block is what remains of a decomposition of the 3-sphere, after a modification, when one tile and all its neighbours across faces are removed. In Theorem~\ref{thm:D} one icosahedron is folded into a tetrahedron, and the inner edges of low degree are repaired by inserting copies of a ball obtained from an explicit gluing of the 3-sphere from 1158 icosahedra.
+
+\subsection*{What is proved by hand and what is computed}
+
+Everything is proved by hand except two finite statements: the table of geodesic arcs (Lemma~\ref{lem:arcs}), which was computed in exact arithmetic, and the properties of the gluing of 1158 icosahedra (Lemma~\ref{lem:P}), which is given as a data file. Section~\ref{sec:comp} describes both computations and the additional checks.
+
+\section{Definitions and first facts}\label{sec:def}
+
+A \emph{$d$-manifold} is a Hausdorff space with a countable base that is locally homeomorphic to $\mathbb R^d$; it has no boundary and need not be compact, connected or orientable. \emph{Closed} means compact. Two convex polytopes have the same \emph{type} if their face lattices are isomorphic; an icosahedron, dodecahedron or cube is any convex polyhedron of the type of the regular one.
+
+\begin{definition}\label{def:strict}
+Let $Q$ be a convex $d$-polytope. A \emph{tile of type $Q$} in a $d$-manifold $M$ is a compact set $t$ with a homeomorphism $h\colon Q\to t$; the \emph{faces} of $t$ are the images of the faces of $Q$, and the faces other than $t$ itself are \emph{proper}. A \emph{strict decomposition} of $M$ into tiles of type $Q$ is a locally finite family of tiles of type $Q$ that covers $M$ such that for any two different tiles $t,t'$ the set $t\cap t'$ is empty or a proper face $F$ of both, and the faces of $t$ inside $F$ are the faces of $t'$ inside $F$.
+\end{definition}
+
+The faces of the tiles are the \emph{cells} of the decomposition. A locally finite face-to-face tiling of $\mathbb E^d$ by convex polytopes is strict, and so is the boundary complex of a convex $(d+1)$-polytope as a decomposition of the $d$-sphere.
+
+\begin{lemma}\label{lem:basic}
+Let $M$ have a strict decomposition into tiles of type $Q$.
+\begin{enumerate}
+\item[(a)] Two cells are disjoint or meet in a single cell.
+\item[(b)] The cells form a regular cell complex, and $M$ is homeomorphic to the simplicial complex of the chains of cells.
+\item[(c)] If $d\ge 2$, every $(d-2)$-cell lies in at least three tiles.
+\item[(d)] The lifts of the tiles to a covering of $M$ form a strict decomposition of it.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $F$ be a face of $t$ and $F'$ a face of $t'$. If $t=t'$, use that two faces of a polytope meet in a face or not at all. If $t\ne t'$ and $G=t\cap t'$ is not empty, then $F\cap G$ and $F'\cap G$ are empty or faces of $G$, and $F\cap F'$ is their intersection.
+
+(b) By (a) every cell is a closed ball whose boundary is a union of cells of lower dimension, and a regular cell complex is homeomorphic to its order complex.
+
+(c) Since $M$ has no boundary, every $(d-1)$-cell lies in exactly two tiles, and the link of a $(d-2)$-cell $g$ in the order complex has the homology of a circle, so it is a circle. Hence the tiles and $(d-1)$-cells at $g$ form one circuit, in which a tile occurs only once. There are at least two tiles in it. If there were exactly two, both $(d-1)$-cells at $g$ in this circuit would lie in both tiles, whose intersection would not be a single face.
+
+(d) Let $\hat t_1,\hat t_2$ be lifts of tiles $t_1,t_2$ with a common point $\hat x$. If $t_1=t_2$, the lifts coincide, because $t_1$ is connected and simply connected. Otherwise let $F=t_1\cap t_2$, and let $\hat F$ be the lift of $F$ through $\hat x$. It is contained in both $\hat t_i$, and it is the only lift of $F$ in $\hat t_i$, because $\hat t_i\to t_i$ is a bijection. So $\hat t_1\cap\hat t_2=\hat F$.
+\end{proof}
+
+\begin{definition}\label{def:ico}
+An \emph{icosahedral complex} is a connected 3-manifold $X$ together with a strict decomposition of its universal cover into icosahedra that is invariant under the deck group. It is \emph{closed} if $X$ is compact.
+\end{definition}
+
+By Lemma~\ref{lem:basic}(d) a strict decomposition of $X$ into icosahedra makes $X$ an icosahedral complex. The vertices of $X$ are the orbits of the vertices upstairs, and links are taken upstairs.
+
+\textbf{Links.} Let $v$ be a vertex of a strict decomposition of a 3-manifold into icosahedra. By Lemma~\ref{lem:basic}(b) the link $L(v)$ is a decomposition of the 2-sphere: the tiles at $v$ give its faces, the triangles at $v$ its edges, and the edges at $v$ its vertices. All faces are pentagons. By Lemma~\ref{lem:basic}(a),(c) the graph of $L(v)$ is simple, two pentagons share nothing, one vertex or one edge, and all degrees are at least 3. We call such a map a \emph{pentagonal map}; by Steinitz's theorem these are the boundary complexes of the convex polyhedra with pentagonal faces. A \emph{circuit} is a simple closed path in the graph. A circuit divides the sphere into two closed discs, its \emph{sides}. For a vertex $x$ of a circuit and one of its sides, $t(x)$ denotes the number of pentagons at $x$ on that side. A 6-circuit is not taut if and only if two consecutive edges of it lie in one pentagon. No circuit of length 3 or 4 is facial, so (C) excludes these lengths.
+
+\textbf{Normal tilings.} A tiling of $\mathbb E^3$ by convex polyhedra is \emph{normal} if there are numbers $0<u<U$ such that every tile contains a ball of radius $u$ and lies in a ball of radius $U$. A tiling with finitely many congruence classes is normal. In a normal tiling the number of tiles that meet a set of diameter $r$ is at most $((r+2U)/u)^3$, by comparing volumes.
+
+Angles, and lengths on the unit sphere, are measured in degrees. The area of a spherical region is measured by its angle excess in degrees, so the whole sphere has area $720$. We write BH for the book of Bridson and Haefliger \cite{BH}.
+
+\section{The link criterion}\label{sec:link}
+
+Give every tile of an icosahedral complex the metric of the regular Euclidean icosahedron with edge length 1. Every isomorphism between two triangles is realized by an isometry, so all identifications are isometries. The metric link $L=L(v)$ is composed of copies of the spherical pentagon $\Pi$ with sides $60$ and angles
+\[
+\theta=\arccos\bigl(-\tfrac{\sqrt5}{3}\bigr)=138.189\ldots,
+\]
+the dihedral angle of the icosahedron. The diagonals of $\Pi$ have length $108$: the five neighbours of a vertex of the icosahedron form a planar regular pentagon, and a diagonal of it is seen from the vertex under the angle $108$. The area of $\Pi$ is $5\theta-540=150.948\ldots$. All cone angles of $L$ are at least $3\theta=414.569\ldots>360$, so $L$ is locally CAT(1).
+
+\begin{theorem}\label{thm:crit}
+A pentagonal map $L$ with this metric is CAT(1) if and only if it satisfies (C).
+\end{theorem}
+
+The proof needs two lemmas.
+
+\begin{lemma}\label{lem:sys}
+If $L$ is not CAT(1), then it contains an isometrically embedded circle $g$ of length $\ell<360$ that passes through a vertex of $L$.
+\end{lemma}
+\begin{proof}
+Since $L$ is compact and locally CAT(1), by BH II.4.16 it contains an isometrically embedded circle $g$ whose length $\ell<360$ is twice the injectivity radius. So two points at distance less than $\ell/2$ are joined by a unique shortest path, and this path depends continuously on them. Suppose that $g$ contains no vertex. Then a closed neighbourhood $N$ of $g$ of some small width is an annulus that is locally isometric to the unit sphere.
+
+For small $\varepsilon>0$ let $g_\varepsilon\subset N$ be the parallel curve at distance $\varepsilon$ on one side of $g$; its length is $\ell\cos\varepsilon<\ell$. Fix $p_\varepsilon\in g_\varepsilon$ and let $q$ run once around $g_\varepsilon$ from $p_\varepsilon$ to $p_\varepsilon$. We have $d(p_\varepsilon,q)\le\frac12\ell\cos\varepsilon<\ell/2$ all the time, so the shortest path $s(q)$ from $p_\varepsilon$ to $q$ is unique and depends continuously on $q$. If $s(q)$ stayed in $N$ during the whole tour, it would remain homotopic in $N$, with fixed ends, to the arc of $g_\varepsilon$ run through so far. At the end $s(q)$ is a point, but the arc is a generator of the fundamental group of $N$, a contradiction. So for some $q=q_\varepsilon$ the path $s(q_\varepsilon)$ lies in $N$, touches the boundary of $N$ and is homotopic in $N$ to an arc of $g_\varepsilon$.
+
+As $\varepsilon\to0$ a subsequence of these paths converges to a geodesic $s$ in $N$ that joins two points of $g$, has length at most $\ell/2<180$, touches the boundary of $N$ and is homotopic in $N$ to an arc of $g$. Develop the universal cover of $N$ on the unit sphere. Then $g$ goes to a great circle $c$ and $s$ to an arc of a great circle, shorter than $180$, that joins two points of $c$. Such an arc lies on $c$. So $s$ lies on $g$ and does not touch the boundary of $N$, a contradiction.
+\end{proof}
+
+A \emph{segment} is a geodesic arc in $L$ that starts and ends at vertices of $L$ and has no vertex in its interior. A segment that is not an edge crosses the interiors of a sequence of pentagons, consecutive ones through a common edge. We develop these pentagons one after the other on the unit sphere and call the result the \emph{strip} of the segment; the segment becomes an arc of a great circle.
+
+\begin{lemma}\label{lem:arcs}
+Up to symmetry, the segments shorter than $360$ are the six in Table~\ref{tab:arcs}. For each of them there is an edge path $w$ in the strip with the same end points, with $k$ edges, that has the following properties.
+\begin{enumerate}
+\item[(T1)] The length of the segment is at least $54k$.
+\item[(T2)] If the segment is not an edge, then $w$ has two consecutive edges in one crossed pentagon, and if $k\ge3$ it has such a pair in two different crossed pentagons.
+\item[(T3)] At both ends the angle between the segment and $w$ is less than $90$.
+\item[(T4)] Two consecutive edges of $w$ are different edges of $L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+length & $k$ & crossed pentagons & with two consecutive edges of $w$ & end angles\\ \hline
+$60$ (edge) & 1 & 0 & -- & $0$\\
+$108$ (diagonal) & 2 & 1 & 1st & $37.38$\\
+$167.3389$ & 3 & 2 & 1st, 2nd & $19.60$\\
+$221.8103$ & 4 & 2 & 1st, 2nd & $69.09$\\
+$275.7567$ & 5 & 4 & 1st, 2nd, 3rd, 4th & $34.07$\\
+$328.7105$ & 5 & 3 & 1st, 3rd & $87.81$
+\end{tabular}
+\caption{The segments shorter than $360$ and their edge paths $w$. The angle between the segment and $w$ is the same at both ends.}\label{tab:arcs}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\draw (0.000,0.000)--(0.951,-0.691)--(1.902,0.000)--(1.539,1.118)--(0.363,1.118)--cycle;
+\draw[line width=1.5pt] (0.000,0.000)--(0.951,-0.691)--(1.902,0.000);
+\draw[densely dashed] (0.000,0.000)--(1.902,0.000);
+\fill (0.000,0.000) circle (1.7pt) (1.902,0.000) circle (1.7pt);
+\node at (0.951,-2.250) {\small $108$};
+\draw (2.252,0.000)--(2.342,-1.172)--(3.485,-1.449)--(4.101,-0.448)--(3.339,0.448)--cycle;
+\draw (3.339,0.448)--(4.101,-0.448)--(5.188,-0.000)--(5.098,1.172)--(3.955,1.449)--cycle;
+\draw[line width=1.5pt] (2.252,0.000)--(3.339,0.448)--(4.101,-0.448)--(5.188,-0.000);
+\draw[densely dashed] (2.252,0.000)--(3.720,-0.000)--(5.188,-0.000);
+\fill (2.252,0.000) circle (1.7pt) (5.188,-0.000) circle (1.7pt);
+\node at (3.720,-2.250) {\small $167.3389$};
+\draw (5.538,0.000)--(6.229,-0.951)--(7.347,-0.588)--(7.347,0.588)--(6.229,0.951)--cycle;
+\draw (7.347,0.588)--(7.347,-0.588)--(8.465,-0.951)--(9.156,-0.000)--(8.465,0.951)--cycle;
+\draw[line width=1.5pt] (5.538,0.000)--(6.229,-0.951)--(7.347,-0.588)--(8.465,-0.951)--(9.156,-0.000);
+\draw[densely dashed] (5.538,0.000)--(7.347,0.000)--(9.156,-0.000);
+\fill (5.538,0.000) circle (1.7pt) (9.156,-0.000) circle (1.7pt);
+\node at (7.347,-2.250) {\small $221.8103$};
+\draw (9.506,0.000)--(10.546,-0.547)--(11.388,0.274)--(10.868,1.328)--(9.705,1.159)--cycle;
+\draw (11.388,0.274)--(10.546,-0.547)--(11.067,-1.601)--(12.230,-1.432)--(12.429,-0.274)--cycle;
+\draw (11.388,0.274)--(12.429,-0.274)--(13.270,0.547)--(12.750,1.601)--(11.587,1.432)--cycle;
+\draw (13.270,0.547)--(12.429,-0.274)--(12.949,-1.328)--(14.112,-1.159)--(14.311,0.000)--cycle;
+\draw[line width=1.5pt] (9.506,0.000)--(10.546,-0.547)--(11.388,0.274)--(12.429,-0.274)--(13.270,0.547)--(14.311,0.000);
+\draw[densely dashed] (9.506,0.000)--(11.314,0.201)--(11.908,0.000)--(12.503,-0.201)--(14.311,0.000);
+\fill (9.506,0.000) circle (1.7pt) (14.311,0.000) circle (1.7pt);
+\node at (11.908,-2.250) {\small $275.7567$};
+\draw (14.661,0.000)--(15.024,-1.118)--(16.200,-1.118)--(16.563,0.000)--(15.612,0.691)--cycle;
+\draw (16.563,0.000)--(16.200,-1.118)--(17.151,-1.809)--(18.102,-1.118)--(17.739,0.000)--cycle;
+\draw (17.739,0.000)--(18.102,-1.118)--(19.278,-1.118)--(19.641,0.000)--(18.690,0.691)--cycle;
+\draw[line width=1.5pt] (14.661,0.000)--(15.612,0.691)--(16.563,0.000)--(17.739,0.000)--(18.690,0.691)--(19.641,0.000);
+\draw[densely dashed] (14.661,0.000)--(16.275,-0.886)--(18.027,-0.886)--(19.641,0.000);
+\fill (14.661,0.000) circle (1.7pt) (19.641,0.000) circle (1.7pt);
+\node at (17.151,-2.250) {\small $328.7105$};
+\end{tikzpicture}
+\caption{The strips of the five segments in Table~\ref{tab:arcs} that are not edges, with the edge paths $w$ (thick) and the segments (dashed). The spherical pentagons are drawn as regular plane pentagons, so the dashed lines are not straight; they cross each edge in the correct proportion.}\label{fig:arcs}
+\end{figure}
+
+\begin{proof}
+Let a segment start at the corner $A$ of a pentagon and run into its interior. Develop the pentagons that it crosses on the unit sphere. The next pentagon of a strip is the mirror image of the last one in the plane of the edge that is crossed. So the possible segments are found by a search through a tree: a node is a strip together with the open interval of the directions at $A$ whose arcs cross exactly this strip; the corners of the last pentagon that are visible in this interval give segments and divide the interval, and each part leaves the last pentagon through one edge and gives the next node. A branch stops when the arcs have reached length $360$. The corners of $\Pi$ are, up to a common factor, the vectors from a vertex of the regular icosahedron to its neighbours. With the coordinates $(0,\pm1,\pm\varphi)$, $(\pm1,\pm\varphi,0)$, $(\pm\varphi,0,\pm1)$, $\varphi=\frac{1+\sqrt5}2$, all corners of all strips are vectors over $\mathbb Q(\sqrt5)$, and every decision in the search is the sign of a number in $\mathbb Q(\sqrt5)$. The search was carried out by computer in exact arithmetic (Section~\ref{sec:comp}). The tree has 26 nodes, and the segments are those in the table. The paths $w$ are drawn in Figure~\ref{fig:arcs}, and (T1) to (T3) are read off. For the diagonal, (T1) is an equality.
+
+For (T4), consecutive edges of $w$ that lie in one pentagon are different edges of it. In the remaining cases, one in the fourth and two in the last row of the table, the two edges at an inner vertex $y$ of $w$ are the outer edges of two adjacent pentagons at $y$; they are different because the degree of $y$ is at least 3.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crit}]
+Suppose that $L$ satisfies (C) but is not CAT(1). Let $g$ be the circle of Lemma~\ref{lem:sys}. The vertices on $g$ divide it into segments of total length $\ell<360$. At every vertex on $g$ the angle between the two segments is at least 180 on both sides, since $g$ is a local geodesic. Replace every segment by its path $w$ of Lemma~\ref{lem:arcs}. This gives a closed edge path $W$ with $n$ edges, and $54n\le\ell<360$ by (T1), so $n\le6$.
+
+The path $W$ does not run back along an edge. Inside a path $w$ this is (T4). If it happened at the common end $A$ of two segments, the edge would form an angle less than $90$ with both of them by (T3), and the two segments would form an angle less than $180$ at $A$. So $n\ge3$. If $W$ visited a vertex twice, it would split into two closed paths. As the graph is simple and $W$ does not run back, each of them would have length at least 3, so both would be 3-circuits, which (C) excludes. Hence $W$ is a circuit with $3\le n\le6$ edges, and $n\in\{5,6\}$ by (C).
+
+Let $n=6$. If some segment is not an edge, then by (T2) two consecutive edges of $W$ lie in one pentagon, so $W$ is not taut. If all segments are edges, then $\ell=360$. Both are impossible.
+
+Let $n=5$, so that $W$ bounds a pentagon $\Pi_0$. Two different pentagons share at most one edge. So a crossed pentagon that contains two consecutive edges of $W$ is $\Pi_0$. If $k\ge3$ for some segment, then by (T2) two different crossed pentagons of its strip would be the pentagon $\Pi_0$ in $L$. For neighbours in the strip this is impossible, since two pentagons with a common edge in $L$ are different. In the last row of the table, the 1st and the 3rd pentagon are neighbours of the 2nd across two different edges; if both were $\Pi_0$, then $\Pi_0$ and the 2nd pentagon would share two edges. So $k\le2$ for all segments, and every segment is an edge or a diagonal of $\Pi_0$. Then $g$ is a closed polygon in the convex pentagon $\Pi_0$, and at each of its vertices the angle inside $\Pi_0$ is at most $\theta<180$, a contradiction.
+
+Conversely, let $L$ be CAT(1), and let $c$ be a simple closed curve in $L$ of length $m<360$. By Reshetnyak's majorization theorem (BH III.H.2.18) there are a convex region $V$ on the unit sphere with perimeter $m$ and a map $V\to L$ that does not increase distances and maps the boundary of $V$ onto $c$ by arc length. The image contains one of the two sides of $c$, because otherwise $c$ would be contractible in a sphere without two points that it separates. So one side of $c$ has at most the area of $V$, and by the isoperimetric inequality on the sphere this is at most
+\[
+a(m)=360\Bigl(1-\sqrt{1-(m/360)^2}\,\Bigr),
+\]
+the area of a round cap with perimeter $m$.
+
+Let $c$ be a circuit with $n\le5$ edges. Then $m=60n\le300$ and $a(m)\le a(300)=161.0\ldots<2\cdot150.9$. So one side of $c$ is a single pentagon, and $c$ is facial.
+
+Let $c$ be a 6-circuit that is not taut. Then two consecutive edges $xy$, $yz$ of $c$ lie in a pentagon $\Pi_1$ on one side, say side $A$. If a side of $c$ has $F$ pentagons, then $5F+6$ is even, so $F$ is even. Two pentagons with a common edge have a boundary of 8 edges, so side $A$ has at least 4 pentagons, and the other side has at least 2. Replace $xy$ and $yz$ in $c$ by the diagonal $xz$ of $\Pi_1$. The new curve is simple, because $c$ does not enter the interior of $\Pi_1$, and its length is $4\cdot60+108=348$. The triangle $xyz$ has area less than $33$. So the two sides of the new curve have area at least $4\cdot150.9-33$ and at least $2\cdot150.9$, both greater than $a(348)=267.8\ldots$, a contradiction.
+\end{proof}
+
+\subsection*{The number of pentagons}
+
+\begin{lemma}\label{lem:iso}
+Let $D$ be a closed disc with a metric that is locally isometric to the unit sphere except at finitely many interior cone points of angle greater than $360$, and with piecewise geodesic boundary. Its area $A$ and perimeter $\Lambda$ satisfy $\Lambda^2\ge A(720-A)$.
+\end{lemma}
+\begin{proof}
+For a disc in a smooth surface with Gauss curvature at most 1 this is the inequality of Bol and Fiala; see \cite[inequalities (2) and 2.4]{MHH}. We round off the cone points. Near a cone point the metric is $dr^2+c^2\sin^2\!r\,d\phi^2$ with $c>1$. Replace a small disc around it by a disc with metric $dr^2+f(r)^2d\phi^2$, where $f$ is smooth, $f(r)=r$ near $0$, the slope of $f$ then increases until $f$ has the same value and slope as $c\sin$ at some small radius, and from there on $f$ is $c\sin$ of the shifted radius. This is possible with $f''\ge-f$, so the curvature $-f''/f$ is at most $1$. The perimeter of $D$ is unchanged and its area changes as little as we like. Finally replace the boundary by a smooth curve in the interior of $D$ whose length and enclosed area are as close to $\Lambda$ and $A$ as we like.
+\end{proof}
+
+\begin{theorem}\label{thm:count}
+Let $D$ be one side of a circuit with $n$ edges in a pentagonal map, and let $F$ be the number of its pentagons.
+\begin{enumerate}
+\item[(a)] If $n=3$, then $F$ is odd and $F\ge13$. If $n=4$, then $F$ is even and $F\ge12$. If $n=6$, then $F$ is even and $F\ge12$.
+\item[(b)] If $n=5$, then $F=1$, or $F=11$ and $D$ is the dodecahedron without one face, or $F\ge13$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Counting edges, $5F+n$ is even; this gives the parities. For the inequalities give every pentagon the metric of the face of the regular spherical dodecahedron, with angle $120$, area $60$ and side $a=\arccos(\sqrt5/3)=41.8103\ldots$. Inner vertices of $D$ have cone angle at least $360$. Lemma~\ref{lem:iso} gives $60F(720-60F)\le n^2a^2$, that is,
+\[
+F(12-F)\le n^2a^2/3600,
+\]
+and the right side is less than $4.4$, $7.8$, $12.2$, $17.5$ for $n=3,4,5,6$. For $1\le F\le11$ the left side is at least $11$, and for $2\le F\le10$ it is at least $20$. So $F\ge12$, or $F\in\{1,11\}$ and $n\in\{5,6\}$. With the parities this proves (a) and leaves $F\in\{1,11\}$ or $F\ge13$ for $n=5$.
+
+Let $n=5$ and $F=11$. Suppose that some vertex $y$ of the boundary of $D$ lies in only one pentagon $\Pi_0$ of $D$. Then $\Pi_0$ contains $j\ge2$ edges of the boundary, among them the two at $y$. Remove $\Pi_0$. The other 10 pentagons form discs, each bounded by an arc of the boundary of $D$ and an arc of the boundary of $\Pi_0$, and the total length of their boundaries is $(5-j)+(5-j)\le6$. Every boundary has length at least 3, as the graph is simple. So there is one disc with 10 pentagons and boundary length at most 6, or there are two discs with boundary length 3 and at most 9 pentagons each. The inequalities above exclude both. Hence every boundary vertex lies in at least two pentagons of $D$. Put one more pentagon on the outside of $D$. The result is a map on the sphere with 12 pentagons and all degrees at least 3. It has 30 edges, so 20 vertices by Euler's formula, and the degrees sum to 60. So all degrees are 3. With the metric above this sphere is locally isometric to the unit sphere, so it is the regular dodecahedron.
+\end{proof}
+
+\begin{corollary}\label{cor:22}
+A link with a violating circuit has at least $26$, $24$, $22$ or $24$ pentagons if the circuit is a 3-circuit, a 4-circuit, a non-facial 5-circuit or a 6-circuit that is not taut, respectively. There is exactly one violating link with at most $23$ pentagons. It has $22$ pentagons and consists of two dodecahedra without a face, glued along the boundary (Figure~\ref{fig:link}).
+\end{corollary}
+\begin{proof}
+Add the numbers of Theorem~\ref{thm:count} for the two sides. For a non-facial 5-circuit both sides have at least 11 pentagons, and a total of at most 23 is possible only as $11+11$. The gluing is unique, because the dodecahedron without a face has the full dihedral symmetry of its boundary.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\fill[black!10] (0.000,1.250)--(1.189,0.386)--(0.735,-1.011)--(-0.735,-1.011)--(-1.189,0.386)--cycle;
+\draw (0.000,1.250)--(0.000,0.912);
+\draw (0.000,1.250)--(0.000,1.650);
+\draw (0.441,0.607)--(0.250,0.344);
+\draw (1.176,1.618)--(1.653,2.275);
+\draw (0.000,0.912)--(0.441,0.607);
+\draw (0.000,1.650)--(1.176,1.618);
+\draw (0.441,0.607)--(0.868,0.282);
+\draw (1.176,1.618)--(1.569,0.510);
+\draw (0.250,0.344)--(0.404,-0.131);
+\draw (1.653,2.275)--(2.675,-0.869);
+\draw (1.189,0.386)--(0.868,0.282);
+\draw (1.189,0.386)--(1.569,0.510);
+\draw (0.713,-0.232)--(0.404,-0.131);
+\draw (1.902,-0.618)--(2.675,-0.869);
+\draw (0.868,0.282)--(0.713,-0.232);
+\draw (1.569,0.510)--(1.902,-0.618);
+\draw (0.713,-0.232)--(0.536,-0.738);
+\draw (1.902,-0.618)--(0.970,-1.335);
+\draw (0.404,-0.131)--(0.000,-0.425);
+\draw (2.675,-0.869)--(0.000,-2.812);
+\draw (0.735,-1.011)--(0.536,-0.738);
+\draw (0.735,-1.011)--(0.970,-1.335);
+\draw (0.000,-0.750)--(0.000,-0.425);
+\draw (0.000,-2.000)--(0.000,-2.812);
+\draw (0.536,-0.738)--(0.000,-0.750);
+\draw (0.970,-1.335)--(0.000,-2.000);
+\draw (0.000,-0.750)--(-0.536,-0.738);
+\draw (0.000,-2.000)--(-0.970,-1.335);
+\draw (0.000,-0.425)--(-0.404,-0.131);
+\draw (0.000,-2.812)--(-2.675,-0.869);
+\draw (-0.735,-1.011)--(-0.536,-0.738);
+\draw (-0.735,-1.011)--(-0.970,-1.335);
+\draw (-0.713,-0.232)--(-0.404,-0.131);
+\draw (-1.902,-0.618)--(-2.675,-0.869);
+\draw (-0.536,-0.738)--(-0.713,-0.232);
+\draw (-0.970,-1.335)--(-1.902,-0.618);
+\draw (-0.713,-0.232)--(-0.868,0.282);
+\draw (-1.902,-0.618)--(-1.569,0.510);
+\draw (-0.404,-0.131)--(-0.250,0.344);
+\draw (-2.675,-0.869)--(-1.653,2.275);
+\draw (-1.189,0.386)--(-0.868,0.282);
+\draw (-1.189,0.386)--(-1.569,0.510);
+\draw (-0.441,0.607)--(-0.250,0.344);
+\draw (-1.176,1.618)--(-1.653,2.275);
+\draw (-0.868,0.282)--(-0.441,0.607);
+\draw (-1.569,0.510)--(-1.176,1.618);
+\draw (-0.441,0.607)--(-0.000,0.912);
+\draw (-1.176,1.618)--(-0.000,1.650);
+\draw (-0.250,0.344)--(0.250,0.344);
+\draw (-1.653,2.275)--(1.653,2.275);
+\draw[line width=1.8pt] (0.000,1.250)--(1.189,0.386)--(0.735,-1.011)--(-0.735,-1.011)--(-1.189,0.386)--cycle;
+\end{tikzpicture}
+\caption{The violating link with 22 pentagons; one pentagon is the outer region. The thick 5-circuit is not facial. On each side of it (shaded and white) there are 11 pentagons, a dodecahedron without a face. The vertices of the circuit have degree 4, all others degree 3.}\label{fig:link}
+\end{figure}
+
+\section{Global consequences}\label{sec:global}
+
+\begin{proposition}\label{prop:cat0}
+Let $X$ be an icosahedral complex in which all links satisfy (C). Then the universal cover $\widetilde X$ with the metric of regular Euclidean icosahedra is a complete CAT(0) space. In particular it is contractible. So $X$ is not the 3-sphere, and if $X$ is closed, it is aspherical.
+\end{proposition}
+\begin{proof}
+$\widetilde X$ is a Euclidean polyhedral complex with one shape of cell, so it is a complete geodesic space (BH I.7.50). By Theorem~\ref{thm:crit} its vertex links are CAT(1), so it is locally CAT(0) (BH II.5.2), and since it is simply connected, it is CAT(0) by the Cartan--Hadamard theorem (BH II.4.1).
+\end{proof}
+
+\begin{proposition}\label{prop:qi}
+Let $Y$ be a simply connected icosahedral complex in which all links satisfy (C). Then $Y$ is not quasi-isometric to $\mathbb E^3$.
+\end{proposition}
+\begin{proof}
+Let $h\colon\mathbb E^3\to Y$ be a quasi-isometry. For $i\in\mathbb N$ and $p,q\in\mathbb Q^3$ put $\delta_i(p,q)=\frac1i\,d(h(ip),h(iq))$. There is a constant $K$ with
+\[
+\tfrac1K|p-q|-\tfrac Ki\le\delta_i(p,q)\le K|p-q|+\tfrac Ki .
+\]
+Pass to a subsequence for which $\delta_i(p,q)$ converges for all $p,q\in\mathbb Q^3$. The limit extends to a metric $\delta$ on $\mathbb R^3$ with $\frac1K|p-q|\le\delta(p,q)\le K|p-q|$. The space $Z=(\mathbb R^3,\delta)$ is the pointed Gromov--Hausdorff limit of the rescaled spaces $(Y,h(0),\frac1i d)$, since finite nets of rational points of a ball give nets on both sides. The spaces $\frac1iY$ are CAT(0) by Proposition~\ref{prop:cat0}, so $Z$ is CAT(0) (BH II.3.10).
+
+\emph{Claim.} At every point $z$ of $Z$ start five geodesics $p_+,p_-,q_1,q_2,q_3$ of length 1 such that for any two of them the points at distances $r$ and $s$ from $z$ have a distance $e$ with
+\[
+e^2\ge r^2+s^2-2rs\cos\alpha,
+\]
+where $\alpha=180$ for the pair $p_+,p_-$, $\alpha=90$ for a pair $p_\pm,q_j$, and $\alpha=\theta$ for a pair $q_j,q_l$.
+
+To prove this, note that every point of $Y$ is within distance 2 of the interior of an edge. So $z$ is a limit of points $x_i\in\frac1iY$ in the interiors of edges. The link of $x_i$ is the spherical suspension of a circle of length $m\theta$, where $m\ge3$ is the number of tiles at the edge. Let $p_\pm$ be the poles, which are the two directions of the edge, and let $q_1,q_2,q_3$ be points on the circle with mutual distances at least $\theta$. Since $Y$ is a complete CAT(0) space and a manifold, every geodesic can be extended without end (BH II.5.12). Extend the five directions to geodesics of length $i$ in $Y$. The angle between two of them is at least $\alpha$, and the comparison of angles in CAT(0) spaces (BH II.1.7) gives the inequality in $\frac1iY$. The limits of these geodesics for a subsequence prove the claim.
+
+By a theorem of Kirchheim \cite{Kir} there is a point $z\in\mathbb R^3$ and a seminorm $N$ on $\mathbb R^3$ with
+\[
+\delta(y,w)=N(y-w)+o(|y-z|+|w-z|)\qquad(y,w\to z);
+\]
+in fact almost every $z$ is such a point, because the identity $\mathbb E^3\to Z$ is a Lipschitz map. Since this map is bi-Lipschitz, $N$ is a norm. So the spaces $(Z,z,\lambda\delta)$ converge to $(\mathbb R^3,N)$ for $\lambda\to\infty$. The limit is a CAT(0) space, so $N$ comes from an inner product (BH II.1.14). The claim for this point $z$, at the scales $1/\lambda$, gives in the limit five unit vectors of a Euclidean 3-space. The vectors $p_+$ and $p_-$ are opposite. Every $q_j$ has an angle at least $90$ with both, so exactly $90$. Hence $q_1,q_2,q_3$ lie in a plane, and their mutual angles are at least $\theta>120$. This is impossible.
+\end{proof}
+
+\begin{theorem}\label{thm:excl}
+Let $X$ be an icosahedral complex in which all links satisfy (C).
+\begin{enumerate}
+\item[(a)] $X$ is not a normal tiling of $\mathbb E^3$, in particular not a tiling with finitely many congruence classes.
+\item[(b)] $X$ is not homeomorphic to a closed flat manifold.
+\item[(c)] $X$ is not homeomorphic to a closed Seifert fibred manifold or to a closed manifold with Sol geometry.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Suppose that $X$ is a normal tiling. Send every regular icosahedron to the corresponding tile. The number of tiles that meet a given tile is bounded. A path of length $r$, in $X$ or in $\mathbb E^3$, meets at most $K(r+1)$ tiles, and consecutive ones have a common point. So this map is a quasi-isometry between $X$ and $\mathbb E^3$, against Proposition~\ref{prop:qi}.
+
+(b) The fundamental group of a closed flat manifold contains $\mathbb Z^3$ with finite index and acts properly and cocompactly on $\widetilde X$, so $\widetilde X$ is quasi-isometric to $\mathbb E^3$ (BH I.8.19), again against Proposition~\ref{prop:qi}.
+
+(c) Let $X$ be closed. By Proposition~\ref{prop:cat0} it is aspherical. A solvable group that acts properly and cocompactly on a CAT(0) space is virtually abelian (BH II.7.8). A closed Sol manifold has a finite cover with fundamental group $\mathbb Z^2\rtimes_A\mathbb Z$, where $A$ is hyperbolic. This group is solvable and not virtually abelian, so $X$ is not a Sol manifold.
+
+Suppose that $X$ is Seifert fibred. Its fundamental group is infinite, and a regular fibre generates an infinite cyclic normal subgroup $\langle\gamma\rangle$ (see \cite[Theorem~5]{Pre}). The centralizer $G$ of $\gamma$ has index at most 2, so it acts cocompactly on $\widetilde X$. Let $\operatorname{Min}(\gamma)$ be the set of points that $\gamma$ moves by the smallest distance. It is not empty (BH II.6.10), and it is closed, convex and invariant under $G$ (BH II.6.2). The distance to $\operatorname{Min}(\gamma)$ is a convex function on $\widetilde X$ (BH II.2.5) and invariant under $G$, so it is bounded. A bounded convex function is constant along every geodesic line. Every geodesic that starts in $\operatorname{Min}(\gamma)$ extends to a line (BH II.5.12), so the function is $0$ and $\operatorname{Min}(\gamma)=\widetilde X$. By BH II.6.8, $\widetilde X$ is isometric to a product $Y\times\mathbb R$, where $\gamma$ translates the second factor. We call the lines $\{y\}\times\mathbb R$ the \emph{$\mathbb R$-lines}. Inside every tile they are parallel straight segments.
+
+Let $x$ be a point inside an edge $e$, and let $u,-u$ be the two directions of the $\mathbb R$-line at $x$. By the product structure, every direction $\xi$ at $x$ satisfies
+\begin{equation}\label{eq:prod}
+d(u,\xi)+d(\xi,-u)=180 .
+\end{equation}
+The link of $x$ is the suspension of a circle of length $\ell\ge414.5$; its poles $p_\pm$ are the directions of $e$. Suppose that $u\ne p_\pm$. Exchange the poles if necessary, so that $b=d(u,p_+)$ satisfies $0<b\le90$. The points $\xi$ of the equator whose longitude differs from that of $u$ by at least $180$ on both sides form an arc of positive length. For them the shortest path from $u$ runs through a pole, so $d(u,\xi)=b+90$, and $d(\xi,-u)=90-b<90$ by (\ref{eq:prod}). But the distance of $-u$ from the points of the equator is $90$ if $-u$ is a pole. Otherwise it is at least $90$ at a longitude difference of at least $90$, and it is strictly monotone in the longitude difference below $90$. So it is not constant and less than $90$ on an arc, a contradiction. Hence $u\in\{p_+,p_-\}$, and the $\mathbb R$-line through $x$ runs along $e$. This holds for every edge. Then all edges of a tile are parallel, which is absurd.
+\end{proof}
+
+By the geometrization theorem \cite{Per1,Per2,Per3} it follows that a closed orientable $X$ as in Theorem~\ref{thm:excl} is hyperbolic or contains an incompressible torus.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:must}]
+Part (a) of the theorem is Theorem~\ref{thm:crit}, part (b) is Proposition~\ref{prop:cat0} and Theorem~\ref{thm:excl}, and part (c) is Corollary~\ref{cor:22}. The three kinds of objects in the corollary are icosahedral complexes, and by (b) they have a violating link. The rest is (c) and the remark that a 6-circuit is not taut if and only if two consecutive edges of it lie in one pentagon. The link of a vertex in the boundary complex of a convex 4-polytope is the boundary complex of the vertex figure.
+\end{proof}
+
+In terms of the tiling, a violating circuit at $v$ is a cycle of $n\le6$ neighbours $w_1,\dots,w_n$ of $v$ such that all triangles $vw_iw_{i+1}$ (indices modulo $n$) are faces of tiles, the triangles do not all belong to one tile, and for $n=6$ some two consecutive ones belong to one tile. In the case of 22 tiles there are five such triangles, and they separate the tiles at $v$ into 11 and 11.
+
+\begin{theorem}\label{thm:density}
+For all $0<u<U$ there is a number $R$ with the following property. In every face-to-face tiling of $\mathbb E^3$ by convex icosahedra that contain balls of radius $u$ and lie in balls of radius $U$, every ball of radius $R$ contains a vertex whose link violates (C).
+\end{theorem}
+\begin{proof}
+Suppose that this is false for $u<U$. Then for every $i$ there are a tiling $T_i$ with these constants and a ball of radius $i$ without violating vertices. Let $t_i$ be a tile that contains the centre of the ball. Call two tiles adjacent if they meet. The number of tiles adjacent to a tile is bounded by a constant that depends only on $u$ and $U$. For a tile $t$ let $N_k(t)$ be the union of the tiles that are reached from $t$ in at most $k$ steps, as a cell complex. For fixed $k$ there are only finitely many types of $N_k(t_i)$. So after passing to a subsequence there is an icosahedral decomposition $Y$ of a 3-manifold with a base tile $t$ such that $N_k(t)$ is isomorphic to $N_k(t_i)$ for all $i\ge k$, compatibly for all $k$. It is a strict decomposition, because this concerns only tiles that meet. Since $N_k(t_i)$ lies in the ball of radius $2U(k+1)$ around a point of $t_i$, for fixed $k$ and large $i$ it contains no violating vertex, so all links of $Y$ satisfy (C).
+
+$Y$ is simply connected. A loop in $Y$ lies in some $N_k(t)$. In $T_i$ its image contracts in a convex ball of radius $2U(k+1)$. This ball is covered by the tiles within $k'$ steps of $t_i$, where $k'$ depends only on $k,u,U$. For $i\ge k'$ the set $N_{k'}(t_i)$ is a copy of $N_{k'}(t)$, so the loop contracts in $Y$.
+
+$Y$ is quasi-isometric to $\mathbb E^3$. Choose a point $c_i(s)$ in every tile $s$ of $T_i$. The distance $|c_i(s)-c_i(s')|$ and the number of steps from $s$ to $s'$ bound each other by linear functions that depend only on $u$ and $U$. The maps $s\mapsto c_i(s)-c_i(t_i)$, regarded as maps on the tiles of $N_k(t)$ for $i\ge k$, converge for a subsequence for all tiles of $Y$. The limit satisfies the same linear bounds, and every point of $\mathbb E^3$ is within distance $2U$ of its image. The set of tiles of $Y$ with the number of steps as distance is quasi-isometric to $Y$, because the number of tiles at a vertex is bounded. This contradicts Proposition~\ref{prop:qi}.
+\end{proof}
+
+\section{Violating links exist}\label{sec:limits}
+
+Theorem~\ref{thm:A} would answer both questions of the introduction negatively if violating links were impossible. They are not excluded by convexity at one vertex, nor by the topology of closed manifolds in general.
+
+\begin{proposition}\label{prop:local}
+Let $L$ be a pentagonal map. There are convex icosahedra, one for each face of $L$, with a common vertex $v$ in the interior of their union, that meet face to face and have link $L$ at $v$.
+\end{proposition}
+\begin{proof}
+By Steinitz's theorem $L$ is the boundary complex of a convex polyhedron $K$ with pentagonal faces. Put $v$ into the interior of $K$. The pyramids with apex $v$ over the faces of $K$ fill $K$ and have link $L$ at $v$. We add a cap to each pyramid.
+
+Let $G$ be a face of $K$. Take an icosahedron and replace the star of one vertex by a pentagon. By the theorem of Barnette and Gr\"unbaum \cite{BG} on preassigned faces there is a convex polyhedron $H$ of this type whose pentagonal face is $G$. Choose a point $q$ outside $H$ from which only the face $G$ is visible. Then $H$ lies in the cone with apex $q$ over $G$. A projective map that fixes the plane of $G$ pointwise and sends $q$ to infinity in the normal direction carries $H$ into the prism over $G$, and the angles of the image at the edges of $G$ are less than $90$, since $q$ lies strictly on the inner side of the planes of all other faces of $H$. After a reflection, if necessary, and an affine contraction towards the plane of $G$ the image is a cap over $G$ on the outer side of $K$, of small height and with small angles at the edges of $G$. The pyramid over $G$ has angles less than $180$ at these edges. So the union of the pyramid and a sufficiently flat cap is convex. Its boundary complex is that of the icosahedron: the star of $v$, which was replaced by $G$, is put back. As the angles of $K$ at its edges are less than $180$, sufficiently flat caps of different faces meet only in the common edge or vertex of the faces.
+\end{proof}
+
+So an argument that excludes tilings by the convexity of the tiles has to use at least two vertices.
+
+\begin{theorem}\label{thm:consum}
+There is a closed icosahedral complex, a connected sum of two closed hyperbolic 3-manifolds, in which twelve links are the violating link with 22 pentagons and all other links are dodecahedra.
+\end{theorem}
+\begin{proof}
+The regular tessellation $\{3,5,3\}$ of hyperbolic space consists of icosahedra, three at each edge, and its links are dodecahedra. Its symmetry group is a cocompact discrete linear group, so it is residually finite. Only finitely many symmetries $\gamma\neq1$ carry a given tile $t$ to a tile that meets $t$ or meets a common neighbour of $t$. So there is a normal subgroup $\Gamma$ of finite index that contains none of these, and since the group is transitive on the tiles, no $\gamma\in\Gamma\setminus\{1\}$ does this for any tile. Hence $\Gamma$ acts freely, every tile is embedded in the quotient, and two tiles of the quotient meet only in the image of one common face. The quotient $M$ is a closed hyperbolic manifold with a strict decomposition into icosahedra.
+
+Take two such manifolds $M_1,M_2$, remove the interior of one tile from each, and glue along an isomorphism of the two boundary complexes. The result is a connected sum of $M_1$ and $M_2$. Let $S$ be the common sphere. It is a simplicial complex. A tile $s$ of $M_1$ that is left meets the removed tile in a common face or not at all, so $s\cap S$ is empty or a simplex, and the same holds for $M_2$. Two tiles from different sides meet in the intersection of two simplices of $S$, which is empty or a common face of both. So the decomposition is strict. The edges of $S$ lie in $2+2$ tiles, all other edges in 3. The link at each of the twelve vertices of $S$ consists of two dodecahedra without a face, glued along the boundary. The other links have not changed.
+\end{proof}
+
+This manifold is not aspherical, in agreement with Theorem~\ref{thm:A}: the sphere $S$ separates it into two parts with infinite fundamental groups. We do not know whether the 3-sphere or a closed flat manifold has a strict decomposition into icosahedra; by Theorem~\ref{thm:A} it would contain a violating link.
+
+\section{From the 3-sphere to all 3-manifolds}\label{sec:sphere}
+
+\subsection*{Filling a triangulation with blocks}
+
+Let $\Delta$ be a $d$-simplex with corners $0,1,\dots,d$. For a non-empty set $I\subseteq\{0,\dots,d\}$ let $\Delta_I$ be the face spanned by the corners that are not in $I$; it is empty if $I$ contains all corners.
+
+\begin{definition}\label{def:block}
+A \emph{block of type $Q$} is a finite set of tiles of type $Q$ that decompose a ball $C$ into a regular cell complex, together with a homeomorphism $\Delta\to C$ under which the images $R_I$ of the faces $\Delta_I$ are subcomplexes, such that
+\begin{enumerate}
+\item[(F1)] two different tiles are disjoint or meet in one common proper face;
+\item[(F2)] for every tile $t$ and every non-empty $I$ the set $t\cap R_I$ is empty or a single cell;
+\item[(F3)] two cells of an $R_I$ are disjoint or meet in a single cell.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:fill}
+Let $C$ be a block of type $Q$, and let $K$ be a locally finite simplicial complex in which every simplex lies in a $d$-simplex. Suppose that the vertices of $K$ are coloured with $0,\dots,d$ such that the corners of every $d$-simplex have different colours. If the underlying space of $K$ is a $d$-manifold, it has a strict decomposition into tiles of type $Q$, with the same number of tiles in each $d$-simplex.
+\end{lemma}
+\begin{proof}
+Map every $d$-simplex affinely to $\Delta$ by the colours and pull back the cells of $C$. On a face of a $d$-simplex the result depends only on the colours of the corners, so it agrees on common faces. Let $t_1,t_2$ be tiles in different $d$-simplices $s_1,s_2$. If $s_1\cap s_2$ is not empty, it is a common proper face $f$ and carries a copy of $R_I$, where $I$ is the set of the colours that do not occur in $f$. So $t_1\cap t_2=(t_1\cap R_I)\cap(t_2\cap R_I)$. By (F2) this is the intersection of two cells of $R_I$, and by (F3) it is empty or a single cell, which is a common face of $t_1$ and $t_2$; it is proper, because $R_I$ lies in the boundary of $C$. For tiles in the same simplex use (F1).
+\end{proof}
+
+The barycentric subdivision of any simplicial complex has such a colouring: colour the barycentre of a face by the dimension of the face. Every $d$-manifold with $d\le3$ is homeomorphic to a simplicial complex; for $d=3$ this is Moise's theorem \cite{Moi}.
+
+\subsection*{A block from a decomposition of the 3-sphere}
+
+Let $D$ be a strict decomposition of the 3-sphere into tiles of type $Q$. By Lemma~\ref{lem:basic}(b) it is a triangulable cell complex whose vertex links are 2-spheres. So everything below is piecewise linear, and a 2-sphere that is a subcomplex bounds a ball on both sides by Alexander's theorem.
+
+The complement of one tile of $D$ is a ball. It need not be a block. If $Q$ is simple, that is, if all vertices have degree 3, and not a tetrahedron, then there is no suitable division of its boundary into four discs: at an inner vertex of an arc $R_{ij}$ two consecutive edges of the arc would lie in one 2-face, against (F2), so all arcs would be single edges, and the graph of $Q$ would contain a complete graph on four vertices, which is possible for a tetrahedron only. We therefore remove a tile together with its neighbours across the faces, after making room for this.
+
+\begin{lemma}\label{lem:sum}
+Let $t$ be a tile of $D$, and let $D'$ be a strict decomposition of the 3-sphere into tiles of type $Q$ with a tile $t'$ that is a copy of $t$. Remove the interior of $t$ from $D$ and glue in the complement of the interior of $t'$ along the identity of the boundaries. The result is a strict decomposition of the 3-sphere, and the boundary of $t$ is a subcomplex of it.
+\end{lemma}
+\begin{proof}
+The complement of the interior of $t'$ is a ball, so the space is a 3-sphere. Let $A\neq t$ be a tile of $D$ and $B\neq t'$ one of $D'$. Then $A\cap B$ is the intersection of $A\cap t$ and $B\cap t'$, which are empty or proper faces of $t$. So it is empty or a face of $t$ that is a face of $A$ and of $B$. Tiles of the same side meet as before.
+\end{proof}
+
+\textbf{Construction.} Fix a tile $t_0$ of $D$. For each 2-face $p$ of $t_0$ let $t_p$ be the other tile of $D$ at $p$. Since $t_0\cap t_p=p$, different faces have different tiles $t_p$. Starting with $D$, apply Lemma~\ref{lem:sum} once for every $p$ to the decomposition obtained so far, with $t=t_p$ and with a copy of the original $D$ as $D'$, and let $D^*$ be the result. Let $T_p$ be the tile in the region of $t_p$ that has the 2-face $p$. By strictness inside this region
+\begin{equation}\label{eq:Tp}
+T_p\cap\partial t_p=p .
+\end{equation}
+For $p\ne q$ the set $T_p\cap T_q$ lies in $T_p\cap\partial t_p=p$ and in $T_q\cap\partial t_q=q$, so
+\begin{equation}\label{eq:TpTq}
+T_p\cap T_q=p\cap q .
+\end{equation}
+Let $N$ be the union of $t_0$ and all $T_p$. It is $t_0$ with a ball attached along each 2-face, so it is a ball. For a 2-face $p$ let $p^*$ be the union of the 2-faces of $T_p$ other than $p$; it is a disc with the same boundary as $p$. By (\ref{eq:TpTq}) the boundary $S$ of $N$ is the union of the discs $p^*$, and $p^*\cap q^*=p\cap q$. So $S$ contains the graph of $t_0$, and there is a homeomorphism from the boundary of $t_0$ to $S$ that fixes this graph and maps each $p$ to $p^*$. Let $C$ be the complement of the interior of $N$ in $D^*$, a ball with boundary $S$.
+
+\begin{lemma}\label{lem:division}
+The boundary of every convex polyhedron $Q$ is the union of four discs $r_0,r_1,r_2,r_3$, each a union of 2-faces, that meet in the pattern of the faces of a tetrahedron, such that for all non-empty $I$ the set $r_I=\bigcap_{i\in I}r_i$ has the following property.
+\begin{equation}\label{eq:full}
+\text{If both ends of an edge of $Q$ lie in $r_I$, then the edge lies in $r_I$.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $r_0$ and $r_1$ be two 2-faces with a common edge $bc$. The graph of $Q$ is 3-connected, so it stays connected when $b$ and $c$ are removed. The other vertices of $r_0$ and those of $r_1$ form two non-empty disjoint sets. Let $P$ be a shortest path between these sets in the graph without $b$ and $c$, from a vertex $a$ of $r_0$ to a vertex $d$ of $r_1$. Two vertices of $P$ that are joined by an edge are neighbours on $P$, and only the ends of $P$ lie in $r_0\cup r_1$. The rest of the boundary, outside $r_0\cup r_1$, is a disc with $a,b,d,c$ in this order on its boundary, and $P$ divides it into two discs, $r_2$ with $b$ and $r_3$ with $c$ (Figure~\ref{fig:division}). The intersections of two discs are $r_{01}=bc$, $r_{23}=P$ and the four paths $r_{02}$ from $a$ to $b$, $r_{03}$ from $a$ to $c$, $r_{12}$ from $d$ to $b$, $r_{13}$ from $d$ to $c$ on the boundaries of $r_0$ and $r_1$; three discs meet in one of $a,b,c,d$, and all four in nothing.
+
+It is enough to prove (\ref{eq:full}) for a single $i$. A 2-face contains every edge whose ends it contains, which settles $i=0,1$. Let $uw$ be an edge that has both ends in $r_2$ but does not lie in $r_2$. If $uw$ lies in $r_0$, then $u,w$ are on the path $r_{02}$ and the edge is on the complementary path from $b$ over $c$ to $a$. The only vertices that this path shares with $r_{02}$ are its ends $a$ and $b$, and it has at least two edges, a contradiction. The same argument applies to $r_1$. If $uw$ lies in $r_3$, then $u,w$ are on $P$, so $uw$ is an edge of $P$ and lies in $r_2$, a contradiction. The case $i=3$ is the same.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (o0) at (0.000,3.000);
+\coordinate (e0) at (0.000,1.450);
+\coordinate (o1) at (-2.598,-1.500);
+\coordinate (e1) at (-1.256,-0.725);
+\coordinate (o2) at (2.598,-1.500);
+\coordinate (e2) at (1.256,-0.725);
+\coordinate (d0) at (-0.000,-0.950);
+\coordinate (i0) at (-0.000,-0.420);
+\coordinate (d1) at (0.823,0.475);
+\coordinate (i1) at (0.364,0.210);
+\coordinate (d2) at (-0.823,0.475);
+\coordinate (i2) at (-0.364,0.210);
+\fill[black!35] (o1)--(o2)--(d0)--cycle;
+\fill[black!12] (o0)--(d1)--(e2)--(d0)--(o2)--cycle;
+\draw (o0)--(o1);
+\draw (o0)--(o2);
+\draw (o1)--(o2);
+\draw (e0)--(o0);
+\draw (e0)--(i1);
+\draw (e0)--(i2);
+\draw (e1)--(o1);
+\draw (e1)--(i0);
+\draw (e1)--(i2);
+\draw (e2)--(o2);
+\draw (e2)--(i0);
+\draw (e2)--(i1);
+\draw (d0)--(o1);
+\draw (d0)--(o2);
+\draw (d0)--(e1);
+\draw[line width=1.6pt] (d0)--(e2);
+\draw (d0)--(i0);
+\draw[line width=1.6pt] (d1)--(o0);
+\draw (d1)--(o2);
+\draw (d1)--(e0);
+\draw[line width=1.6pt] (d1)--(e2);
+\draw (d1)--(i1);
+\draw (d2)--(o0);
+\draw (d2)--(o1);
+\draw (d2)--(e0);
+\draw (d2)--(e1);
+\draw (d2)--(i2);
+\draw (i0)--(i1);
+\draw (i0)--(i2);
+\draw (i1)--(i2);
+\node[above] at (o0) {$a$};
+\node[left] at (o1) {$c$};
+\node[right] at (o2) {$b$};
+\node[below=0pt,font=\small] at (d0) {$d$};
+\end{tikzpicture}
+\caption{The division of Lemma~\ref{lem:division} for the icosahedron. The face $r_0=abc$ is the outer region. The face $r_1=bcd$ is dark, $P$ is the thick path from $a$ to $d$, and $r_2$ is light; the white triangles form $r_3$.}\label{fig:division}
+\end{figure}
+
+For $i=0,\dots,3$ let $R_i$ be the union of the discs $p^*$ with $p$ in $r_i$. By the homeomorphism from $\partial t_0$ to $S$ the $R_i$ are discs that meet in the pattern of a tetrahedron. For $|I|\ge2$ we have $R_I=r_I$, a part of the graph of $t_0$, and for all $I$ the sets $R_I$ and $r_I$ contain the same part of this graph.
+
+\begin{lemma}\label{lem:meetN}
+For a tile $t$ of $C$ the set $t\cap N$ is empty, or a face of some $T_p$ other than $T_p$ and $p$, or an edge or a vertex of $t_0$.
+\end{lemma}
+\begin{proof}
+Let $t$ lie in the region of $t_p$. Then $t\cap t_0\subseteq t_p\cap t_0=p$. For $q\ne p$ the set $t\cap T_q$ lies in $T_q\cap\partial t_q=q\subseteq t_0$ and hence in $p$. So $t\cap N=t\cap T_p$, a proper face of $T_p$. It is not $p$, because the 2-face $p$ lies only in $t_0$ and $T_p$. Now let $t$ be a tile of $D$ other than $t_0$ and all $t_p$. Then $t\cap T_q\subseteq T_q\cap\partial t_q=q$ for all $q$, so $t\cap N=t\cap t_0$. This is not a 2-face, because $t$ is not a $t_p$.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+$C$ with the discs $R_0,\dots,R_3$ is a block of type $Q$.
+\end{proposition}
+\begin{proof}
+A homeomorphism between the boundary of $\Delta$ and $S$ that carries $\Delta_{\{i\}}$ to $R_i$ extends to the balls. (F1) holds because $D^*$ is strict. (F3) holds because two cells of $D^*$ are disjoint or meet in a single cell, which lies in $R_I$ if both do.
+
+For (F2) let $t$ be a tile of $C$ and $c=t\cap N$, not empty. Then $t\cap R_I=c\cap R_I$. If $c$ is an edge or a vertex of $t_0$, then $c\cap R_I=c\cap r_I$, and by (\ref{eq:full}) this is empty or a single cell. Otherwise $c$ is a proper face of some $T_p$ and $c\neq p$, so $c\subseteq p^*$. Let $r_i$ be the disc that contains $p$. If $I=\{i\}$, then $c\cap R_I=c$. For every other $I$ the set $R_I\cap p^*$ lies in the boundary of $p$, so $c\cap R_I=(c\cap p)\cap r_I$. Since $c$ and $p$ are different proper faces of $T_p$ and $p$ is a 2-face, $c\cap p$ is empty, a vertex or an edge of $p$. By (\ref{eq:full}) its intersection with $r_I$ is empty or a single cell.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(1)$\Rightarrow$(2). A 3-manifold is homeomorphic to a simplicial complex. Fill its barycentric subdivision with the block of Proposition~\ref{prop:block} by Lemma~\ref{lem:fill}. (2)$\Rightarrow$(3) is trivial. (3)$\Rightarrow$(1). The universal cover of the manifold is closed and simply connected, so it is the 3-sphere by the Poincar\'e conjecture, proved by Perelman \cite{Per1,Per2,Per3}. Lift the decomposition by Lemma~\ref{lem:basic}(d). If $Q$ is the only facet type of a convex 4-polytope, its boundary complex shows (1). Finally, a strict decomposition of the 3-torus lifts to one of $\mathbb E^3$ that is invariant under a lattice.
+\end{proof}
+
+Corollary~\ref{cor:torus} is the case of the icosahedron. The construction gives no convex tiles: we do not know whether the block $C$ can be realized in a tetrahedron with flat sides by convex tiles. So Theorem~\ref{thm:B} does not connect question (2) with question (1). If $D$ has $n$ tiles and $Q$ has $f$ faces, the block has $(f+1)n-3f-1$ tiles.
+
+\section{Polytopes with a simple vertex}\label{sec:simple}
+
+Let $P$ be a convex $(d+1)$-polytope, $d\ge2$, all of whose facets are of type $Q$, and let $x$ be a vertex in exactly $d+1$ facets $T_0,\dots,T_d$. We construct a block of type $Q$ from the facets that do not contain $x$. This is Schulte's projection \cite[Theorem~3]{Sch84}; what has to be added is the check of (F2) and (F3).
+
+\begin{proposition}\label{prop:dissect}
+Let $H$ be a hyperplane that separates $x$ from the other vertices of $P$. The radial projection from $x$ to $H$ maps the facets of $P$ that do not contain $x$ to a face-to-face dissection of the simplex $\Delta=P\cap H$ into convex polytopes of type $Q$. With $\Delta_I=\Delta\cap\bigcap_{i\in I}T_i$ this is a block of type $Q$ with $f-d-1$ tiles, where $f$ is the number of facets of $P$.
+\end{proposition}
+\begin{proof}
+The vertex figure $\Delta$ is a $d$-polytope with $d+1$ facets, so it is a simplex. For non-empty $I$ the set $T_I=\bigcap_{i\in I}T_i$ is a face of $P$ of dimension $d+1-|I|$ that contains $x$. Every ray from $x$ through a point of $\Delta$ leaves $P$ at a point of a facet without $x$. So the projection is a homeomorphism from the union of these facets to $\Delta$. On a facet that does not contain $x$ it is the restriction of a projective map that is regular on the facet, so the image is a convex polytope of type $Q$. The preimage $R_I$ of $\Delta_I$ is the union of the faces of $T_I$ that do not contain $x$.
+
+(F1) Two facets of $P$ are disjoint or meet in one proper face. (F2) Let $t$ be a facet without $x$. Then $t\cap R_I=t\cap T_I$, which is empty or a face of $P$. (F3) Two cells of $R_I$ are faces of $T_I$, so they are disjoint or meet in a face of $T_I$, and this face does not contain $x$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw (4.854,1.985)--(6.000,0.000);
+\draw (4.854,1.985)--(3.927,1.606);
+\draw (4.854,1.985)--(4.146,3.211);
+\draw (1.854,3.211)--(3.000,5.196);
+\draw (1.854,3.211)--(2.646,2.598);
+\draw (1.854,3.211)--(1.146,1.985);
+\draw (3.354,2.598)--(2.646,2.598);
+\draw (3.354,2.598)--(4.146,3.211);
+\draw (3.354,2.598)--(3.438,1.985);
+\draw (2.292,0.000)--(0.000,0.000);
+\draw (2.292,0.000)--(2.427,0.992);
+\draw (2.292,0.000)--(3.708,0.000);
+\draw (3.573,0.992)--(3.927,1.606);
+\draw (3.573,0.992)--(3.708,0.000);
+\draw (3.573,0.992)--(3.000,1.227);
+\draw (2.073,1.606)--(2.427,0.992);
+\draw (2.073,1.606)--(1.146,1.985);
+\draw (2.073,1.606)--(2.562,1.985);
+\draw (3.000,1.732)--(3.438,1.985);
+\draw (3.000,1.732)--(2.562,1.985);
+\draw (3.000,1.732)--(3.000,1.227);
+\draw (0.000,0.000)--(1.146,1.985);
+\draw (6.000,0.000)--(3.708,0.000);
+\draw (3.000,5.196)--(4.146,3.211);
+\draw (3.927,1.606)--(3.438,1.985);
+\draw (2.646,2.598)--(2.562,1.985);
+\draw (2.427,0.992)--(3.000,1.227);
+\begin{scope}[xshift=8.2cm]
+\coordinate (A) at (0,0.4);\coordinate (B) at (4.2,-0.5);\coordinate (C) at (6.2,1.5);\coordinate (E) at (3.1,5.2);
+\foreach \x/\y in {A/B,A/C,A/E,B/C,B/E,C/E}{\coordinate (\x\y) at (barycentric cs:\x=1,\y=1);}
+\foreach \x/\y/\z in {A/B/C,A/B/E,A/C/E,B/C/E}{\coordinate (\x\y\z) at (barycentric cs:\x=1,\y=1,\z=1);}
+\coordinate (O) at (barycentric cs:A=1,B=1,C=1,E=1);
+\fill[black!15] (B)--(AB)--(ABE)--(BE)--cycle;
+\fill[black!25] (B)--(BC)--(BCE)--(BE)--cycle;
+\draw (A)--(B)--(C)--(E)--cycle (B)--(E);
+\draw[densely dotted] (A)--(C);
+\foreach \x in {AB,AE,BE}{\draw (\x)--(ABE);}
+\foreach \x in {BC,BE,CE}{\draw (\x)--(BCE);}
+\foreach \x in {AB,BC,AC}{\draw[densely dotted] (\x)--(ABC);}
+\foreach \x in {AC,AE,CE}{\draw[densely dotted] (\x)--(ACE);}
+\foreach \x in {ABC,ABE,ACE,BCE}{\draw[densely dashed] (O)--(\x);}
+\fill (O) circle (1.3pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Two blocks of Proposition~\ref{prop:dissect}. Left: $P$ is the regular dodecahedron, and its $12-3=9$ faces that do not contain $x$ dissect a triangle into pentagons. Right: $P$ is the 4-cube, and its $8-4=4$ facets that do not contain $x$ dissect a tetrahedron into cubes, one at each corner; the outer sides of one of them are shaded, hidden lines are dotted, and the edges at the centre are dashed. The 120-cell gives in the same way 116 dodecahedra in a tetrahedron.}\label{fig:dissect}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(a)]
+If the $d$-manifold $M$ is homeomorphic to a simplicial complex $K$, then $K$ is locally finite and every simplex lies in a $d$-simplex. Fill the barycentric subdivision of $K$ with the block of Proposition~\ref{prop:dissect} by Lemma~\ref{lem:fill}. The converse is Lemma~\ref{lem:basic}(b).
+\end{proof}
+
+No condition on the links of the simplicial complex is needed. For $d\le3$ every $d$-manifold satisfies the condition in (a). For every $d\ge4$ there are closed $d$-manifolds that do not: for $d=4$ the $E_8$-manifold of Freedman, by a theorem of Casson, and for $d\ge5$ by a theorem of Manolescu; see \cite{Man}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(b)]
+Let $M$ be a connected complete Riemannian $d$-manifold of constant curvature. After scaling, the curvature is $1$, $0$ or $-1$, and the universal cover is $\mathbb S^d$, $\mathbb E^d$ or $\mathbb H^d$. In this proof lengths are in radians.
+
+\emph{A geodesic triangulation.} Let $r(y)=\frac1{20}\min(1,\operatorname{inj}(y))$, where $\operatorname{inj}(y)$ is the injectivity radius of $M$ at $y$. The function $r$ has Lipschitz constant $\frac1{20}$. Let $A$ be a maximal set of points of $M$ for which the balls with radius $r(y)$ around $y\in A$ are pairwise disjoint. It is locally finite. For every $y\in M$ there is $z\in A$ with $d(y,z)\le r(y)+r(z)\le2r(y)+\frac1{20}d(y,z)$, so $d(y,z)\le2.2\,r(y)$. Let $\widetilde A$ be the preimage of $A$ in the universal cover, and take the Dirichlet--Voronoi cells of $\widetilde A$. If $y$ is in the cell of $z$, then $d(y,z)\le2.2\,r(y)\le2.2\,r(z)+0.11\,d(y,z)$, so $d(y,z)<3r(z)$. So the cells are compact convex polytopes that meet face to face. The cell of $z$ lies in the ball of radius $3r(z)$ around $z$. A deck transformation $\gamma\ne1$ moves $z$ by at least $2\operatorname{inj}(z)\ge40\,r(z)$, so it maps no cell to a cell that meets it. Choose a point in the relative interior of every face of the cells, equivariantly under the deck group; for a cell itself any inner point may be taken. The chains of faces give geodesic simplices with these points as corners, which subdivide the cells. In $M$ the cells form a regular cell complex, and the simplices form the simplicial complex of its chains. Colour a corner by the dimension of its face. So $M$ has a triangulation $K'$ by non-degenerate geodesic simplices that is a simplicial complex with a colouring as in Lemma~\ref{lem:fill}.
+
+\emph{Filling.} Regard the universal cover as a subset of $\mathbb R^{d+1}$: the unit sphere, the hyperplane $x_0=1$, or the sheet $x_0>0$ of the hyperboloid $x_0^2-x_1^2-\dots-x_d^2=1$. Isometries are restrictions of linear maps, and totally geodesic subspaces are the sections with linear subspaces. Let $v_0,\dots,v_d$ be the corners of a lifted simplex $s$ of $K'$, with their colours as indices. They are linearly independent. Let $\Delta$ be the standard simplex with corners $e_0,\dots,e_d$, dissected by an affine image of the dissection of Proposition~\ref{prop:dissect}, and let $\Lambda_s$ be the linear map with $\Lambda_s(e_i)=v_i$. It maps the cone over a tile of $\Delta$ to a convex cone in the cone spanned by $v_0,\dots,v_d$. Every ray of the latter cone meets the model space in one point; in the hyperbolic case this holds because positive combinations of timelike vectors with $x_0>0$ are timelike with $x_0>0$. So the section of the cone over a tile with the model space is a compact convex geodesic polytope of type $Q$, and these sections dissect $s$. For an isometry $\gamma$ we have $\Lambda_{\gamma s}=\gamma\Lambda_s$, so the construction descends to $M$. On a face of $s$ the dissection depends only on the corners of that face. So neighbouring simplices agree on their common faces, and the proof of Lemma~\ref{lem:fill} applies. The tiles are embedded in $M$, since the simplices of $K'$ are.
+
+If $M$ is compact, there are finitely many tiles.
+\end{proof}
+
+\begin{remark}
+If $M$ is not compact but has finite volume, then the tiles of every such decomposition have infinitely many isometry classes, because there are infinitely many tiles and the sum of their volumes is finite.
+\end{remark}
+
+\begin{corollary}\label{cor:dod}
+\begin{enumerate}
+\item[(a)] Every complete hyperbolic 3-manifold has a strict decomposition into compact convex hyperbolic dodecahedra.
+\item[(b)] A 3-manifold that is homeomorphic to a simplicial complex with $T$ tetrahedra has a strict decomposition into $116\,T$ dodecahedra.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Let $P$ be the regular 120-cell, which has 120 dodecahedral facets, four at each vertex. This gives (a) and, with the barycentric subdivision, $24\cdot116\,T$ dodecahedra in (b). The subdivision is not needed. Since $P$ is regular, the stabilizer of the vertex $x$ in the symmetry group of $P$ acts on the vertex figure, a regular tetrahedron, as the full symmetry group. So the dissection of the regular tetrahedron $\Delta$ into $120-4=116$ dodecahedra is invariant under all 24 permutations of the corners. Map every tetrahedron of the simplicial complex affinely to $\Delta$, with any numbering of its corners. The dissection that is pulled back does not depend on the numbering, so it agrees on common faces, and the proof of Lemma~\ref{lem:fill} applies without colours.
+\end{proof}
+
+For compact manifolds the existence of dodecahedral decompositions is Bandieri's theorem \cite{Ban}. Corollary~\ref{cor:dod} gives a strict one with an explicit number of tiles, also for non-compact manifolds. In the proof of (b) the edges in the interior of a tetrahedron lie in 3 tiles, those in the interior of a triangle in 4, and those on an edge of the triangulation in as many as there are tetrahedra at that edge.
+
+\subsection*{Closed flat 3-manifolds}
+
+For flat manifolds and convex tiles in dimension 3, Theorem~\ref{thm:C}(b) says little more than Schulte's construction. He fills the chambers of the cubical tessellation of $\mathbb E^3$, which are tetrahedra, with the 116 dodecahedra of Corollary~\ref{cor:dod}, by an affine map for one chamber and by reflections for the others. We call the resulting tiling $\mathcal S$. There are ten closed flat 3-manifolds up to homeomorphism \cite{CR}; exactly one of them has a holonomy group of order 6, which is cyclic.
+
+\begin{proposition}\label{prop:flat}
+Let $M$ be a closed flat 3-manifold with any flat metric. If the holonomy group does not have order 6, then $M$ has a strict decomposition into convex dodecahedra that is a quotient of an affine image of $\mathcal S$. If it has order 6, there is no such quotient.
+\end{proposition}
+\begin{proof}
+Let $M=\mathbb E^3/\Gamma$, with translation lattice $\Lambda$ and holonomy group $H$. If $|H|\ne6$, then $H$ is trivial, cyclic of order 2, 3 or 4, or of order 4 and isomorphic to $\mathbb Z_2^2$; a cyclic $H$ is generated by a rotation or, for order 2, possibly by a reflection. A rational representation of such a group on $\mathbb Q\Lambda$ is determined by its character. So there is a linear isomorphism $\alpha\colon\mathbb Q\Lambda\to\mathbb Q^3$ that carries $H$ to a group of signed permutation matrices: diagonal matrices for the orders 1, 2 and for $\mathbb Z_2^2$, a cyclic permutation of the coordinates for order 3, and a rotation of order 4 about a coordinate axis for order 4. The translation parts of $\Gamma$ define a class in $H^1(H;\mathbb R^3/\Lambda)$, which is annihilated by $|H|$. So after a change of the origin all translation parts lie in $\frac1{|H|}\Lambda$. Multiply $\alpha$ by an integer such that $\alpha(\frac1{|H|}\Lambda)\subseteq\mathbb Z^3$. Then $\alpha\Gamma\alpha^{-1}$ consists of symmetries of the cubical tessellation, hence of symmetries of $\mathcal S$. It acts freely and cocompactly, so there is a smallest displacement, which is positive. If we replace $\alpha$ by $k\alpha$ with an integer $k$, the group stays inside the symmetry group of the tessellation, and the displacements are multiplied by $k$. For large $k$ every element other than the identity moves every tile to one that neither meets it nor has a common neighbour with it, and then the quotient of $\mathcal S$ is strict. Its preimage under $k\alpha$ is the decomposition of $M$.
+
+Let $|H|=6$. Then $H$ contains an element of order 6 with determinant 1. Suppose that $\Gamma$ preserves an affine image $\beta\mathcal S$. Then $\beta^{-1}\Gamma\beta$ lies in the group $G$ of all affine maps that preserve $\mathcal S$. The translations by $\mathbb Z^3$ preserve $\mathcal S$ and have finitely many orbits of tiles, and an affine map that fixes all vertices of a tile is the identity. So $\mathbb Z^3$ has finite index in $G$. Hence the translations in $G$ form a lattice $\Lambda'\subset\mathbb Q^3$ that contains $\mathbb Z^3$ with finite index, and the linear parts of $G$ form a finite subgroup of $\mathrm{GL}(3,\mathbb Q)$. It contains the group of all 48 signed permutation matrices. By a theorem of Minkowski the order of a finite subgroup of $\mathrm{GL}(3,\mathbb Q)$ divides 48, so it is equal to this group. A signed permutation matrix of order 6 is a cyclic permutation of the coordinates with an odd number of signs $-1$, and its determinant is $-1$, a contradiction.
+\end{proof}
+
+The tenth manifold also has a strict decomposition into convex dodecahedra. The 115 facets of the 120-cell that do not meet a fixed edge dissect a right prism over an equilateral triangle into 115 convex dodecahedra, face to face and invariant under all 12 symmetries of the prism; this is proved in \cite{Pej}. Reflection in the walls of the prism gives a tiling $\mathcal P$ of $\mathbb E^3$. It is invariant under all symmetries of the tessellation of $\mathbb E^3$ by these prisms, in particular under the rotations of order 6 about the vertical lines through the vertices of the triangular tessellation and under the vertical translation by the height of a prism. The group of the tenth manifold is generated by a hexagonal lattice $\Lambda_0$ in the horizontal plane and a screw motion, a rotation of order 6 about a vertical axis composed with a vertical translation by some $h>0$. Scale $\mathcal P$ horizontally and vertically, which keeps the tiles convex, such that the vertices of the triangular tessellation form the lattice $\frac1k\Lambda_0$, the axis passes through a vertex, and the prisms have height $h/k$. Then $\mathcal P$ is invariant under the group, and for a large integer $k$ the quotient is strict.
+
+\section{Icosahedra that may touch themselves}\label{sec:loose}
+
+In this section we give up the condition that tiles meet in single faces.
+
+\begin{definition}\label{def:gluing}
+A \emph{gluing} of a 3-manifold $N$, with or without boundary, from icosahedra is a family of disjoint icosahedra, the \emph{tiles}, together with a set of disjoint pairs of their faces and an isomorphism between the two triangles of each pair, such that the quotient space is homeomorphic to $N$ and every point of it has a neighbourhood that meets finitely many tiles. The faces that are in no pair are \emph{free}; they form the boundary. The \emph{degree} of an edge of the quotient is the number of tile edges that are identified to it.
+\end{definition}
+
+Two faces of the same tile may form a pair, and different edges of a tile may be identified. In a strict decomposition the degree is the number of tiles at the edge. Theorem~\ref{thm:D} is proved in three steps.
+
+\subsection*{Folding one icosahedron to a tetrahedron}
+
+Let the vertices of an icosahedron be $0,1,\dots,11$, with the 20 triangles
+\[
+\{10,i,i'\},\quad\{i,i',i+5\},\quad\{i',i+5,i'+5\},\quad\{11,i+5,i'+5\}\qquad(i=0,\dots,4,\ i'=i+1\bmod5).
+\]
+Glue 16 of them in pairs as in Table~\ref{tab:folds}; see Figure~\ref{fig:folds}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+step & triangle & glued to & common edges & new identification of vertices\\ \hline
+1 & $10,0,1$ & $10,0,4$ & $\{10,0\}$ & $1=4$\\
+2 & $1,0,5$ & $1,6,5$ & $\{1,5\}$ & $0=6$\\
+3 & $2,1,6$ & $9,4,0$ & $\{1,6\}=\{4,0\}$ & $2=9$\\
+4 & $2,6,7$ & $2,3,7$ & $\{2,7\}$ & $6=3$\\
+5 & $10,2,3$ & $5,9,0$ & $\{2,3\}=\{9,0\}$ & $10=5$\\
+6 & $11,6,5$ & $4,3,10$ & $\{6,5\}=\{3,10\}$ & $11=4$\\
+7 & $10,1,2$ & $5,11,9$ & $\{10,1\}=\{5,11\}$, $\{10,2\}=\{5,9\}$ & --\\
+8 & $11,9,8$ & $4,9,8$ & $\{9,8\}$, $\{11,9\}=\{4,9\}$ & --
+\end{tabular}
+\caption{The folds of the icosahedron. The vertices of the two triangles are identified in the order in which they are listed. The common edges are those that the two triangles share before the step, as a result of the earlier steps.}\label{tab:folds}
+\end{table}
+
+\begin{lemma}\label{lem:tetra}
+The result is a ball $B_1$ whose four free faces form the boundary of a tetrahedron. All 20 faces of the icosahedron have three different corners in $B_1$. The edges of $B_1$ that are not on the boundary have degrees $1,1,1,1,2,3,3,3,3,3$, and the five of degree less than $3$ lie on the triangles $\{10,0,1\}$, $\{1,0,5\}$, $\{2,6,7\}$, $\{10,1,2\}$ and $\{11,9,8\}$, one on each.
+\end{lemma}
+\begin{proof}
+In each step the two triangles lie on the boundary sphere of a ball and meet in an arc that consists of one edge (steps 1 to 6) or of two edges (steps 7 and 8). In the first six steps the corners opposite to the common edge are different before the step, as the last column shows. So the union of the two triangles is a disc, and the gluing folds this disc along the arc. The quotient of the ball by such a fold is a ball again. The final classes of vertices are
+\[
+\{0,3,6\},\quad\{1,4,11\},\quad\{7\},\quad\{8\},\quad\{2,9\},\quad\{5,10\},
+\]
+and every triangle of the icosahedron has its corners in three different classes. The free triangles are $\{11,6,7\}$, $\{11,7,8\}$, $\{3,7,8\}$, $\{3,4,8\}$. Their corners lie in the first four classes, a different three for each triangle, so they form the boundary of a tetrahedron. The classes of edges that contain no edge of a free triangle are
+\begin{gather*}
+\{0,10\};\quad \{1,5\};\quad \{2,7\};\quad \{8,9\};\quad \{2,10\},\{5,9\};\\
+\{1,10\},\{4,10\},\{5,11\};\quad \{0,1\},\{0,4\},\{1,6\};\quad \{0,5\},\{3,10\},\{5,6\};\\
+\{1,2\},\{4,9\},\{9,11\};\quad \{0,9\},\{2,3\},\{2,6\}.
+\end{gather*}
+The sizes are the degrees, and the first five classes meet the five triangles as stated.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.3,lab/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0.5000,1.7321)--(0.0000,0.8660)--(1.0000,0.8660)--cycle;
+\node at (0.5000,1.1547) {$\mathbf{1}$};
+\draw (1.0000,0.8660)--(0.0000,0.8660)--(0.5000,0.0000)--cycle;
+\node at (0.5000,0.5774) {$\mathbf{2}$};
+\draw (1.0000,0.8660)--(0.5000,0.0000)--(1.5000,0.0000)--cycle;
+\node at (1.0000,0.2887) {$\mathbf{2}$};
+\draw (1.0000,-0.8660)--(1.5000,0.0000)--(0.5000,0.0000)--cycle;
+\node at (1.0000,-0.2887) {$6$};
+\draw (1.5000,1.7321)--(1.0000,0.8660)--(2.0000,0.8660)--cycle;
+\node at (1.5000,1.1547) {$\mathbf{7}$};
+\draw (2.0000,0.8660)--(1.0000,0.8660)--(1.5000,0.0000)--cycle;
+\node at (1.5000,0.5774) {$3$};
+\draw (2.0000,0.8660)--(1.5000,0.0000)--(2.5000,0.0000)--cycle;
+\node at (2.0000,0.2887) {$\mathbf{4}$};
+\draw[fill=black!18] (2.0000,-0.8660)--(2.5000,0.0000)--(1.5000,0.0000)--cycle;
+\draw (2.5000,1.7321)--(2.0000,0.8660)--(3.0000,0.8660)--cycle;
+\node at (2.5000,1.1547) {$5$};
+\draw (3.0000,0.8660)--(2.0000,0.8660)--(2.5000,0.0000)--cycle;
+\node at (2.5000,0.5774) {$\mathbf{4}$};
+\draw[fill=black!18] (3.0000,0.8660)--(2.5000,0.0000)--(3.5000,0.0000)--cycle;
+\draw[fill=black!18] (3.0000,-0.8660)--(3.5000,0.0000)--(2.5000,0.0000)--cycle;
+\draw (3.5000,1.7321)--(3.0000,0.8660)--(4.0000,0.8660)--cycle;
+\node at (3.5000,1.1547) {$6$};
+\draw[fill=black!18] (4.0000,0.8660)--(3.0000,0.8660)--(3.5000,0.0000)--cycle;
+\draw (4.0000,0.8660)--(3.5000,0.0000)--(4.5000,0.0000)--cycle;
+\node at (4.0000,0.2887) {$\mathbf{8}$};
+\draw (4.0000,-0.8660)--(4.5000,0.0000)--(3.5000,0.0000)--cycle;
+\node at (4.0000,-0.2887) {$\mathbf{8}$};
+\draw (4.5000,1.7321)--(4.0000,0.8660)--(5.0000,0.8660)--cycle;
+\node at (4.5000,1.1547) {$\mathbf{1}$};
+\draw (5.0000,0.8660)--(4.0000,0.8660)--(4.5000,0.0000)--cycle;
+\node at (4.5000,0.5774) {$3$};
+\draw (5.0000,0.8660)--(4.5000,0.0000)--(5.5000,0.0000)--cycle;
+\node at (5.0000,0.2887) {$5$};
+\draw (5.0000,-0.8660)--(5.5000,0.0000)--(4.5000,0.0000)--cycle;
+\node at (5.0000,-0.2887) {$\mathbf{7}$};
+\node[lab] at (0.0000,0.8660) {0};
+\node[lab] at (0.5000,0) {5};
+\node[lab] at (1.0000,0.8660) {1};
+\node[lab] at (1.5000,0) {6};
+\node[lab] at (2.0000,0.8660) {2};
+\node[lab] at (2.5000,0) {7};
+\node[lab] at (3.0000,0.8660) {3};
+\node[lab] at (3.5000,0) {8};
+\node[lab] at (4.0000,0.8660) {4};
+\node[lab] at (4.5000,0) {9};
+\node[lab] at (5.0000,0.8660) {0};
+\node[lab] at (5.5000,0) {5};
+\node[lab] at (0.5000,1.7321) {10};\node[lab] at (1.0000,-0.8660) {11};
+\node[lab] at (1.5000,1.7321) {10};\node[lab] at (2.0000,-0.8660) {11};
+\node[lab] at (2.5000,1.7321) {10};\node[lab] at (3.0000,-0.8660) {11};
+\node[lab] at (3.5000,1.7321) {10};\node[lab] at (4.0000,-0.8660) {11};
+\node[lab] at (4.5000,1.7321) {10};\node[lab] at (5.0000,-0.8660) {11};
+\end{tikzpicture}
+\caption{The folds of the icosahedron on its net. The small numbers are the vertices. The two triangles with the same large number are glued in the step of Table~\ref{tab:folds} with this number; the pairs with bold numbers become the five faces at which lenses are inserted. The four shaded triangles are free and form the boundary of a tetrahedron.}\label{fig:folds}
+\end{figure}
+
+\subsection*{A lens}
+
+\begin{lemma}\label{lem:P}
+There is a gluing of the 3-sphere from 1158 icosahedra with 3 vertices and 10425 edges, all of degree at least 3, and with a face $a$ that has three different corners.
+\end{lemma}
+\begin{proof}
+The gluing is a list of 11580 pairs of faces, contained in the supplementary material. The following was verified by computer. All faces are paired, no edge is identified with itself in the opposite direction, and there are 3 vertices and 10425 edges; $7590$, $2318$, $432$, $63$, $18$, $2$, $2$ of them have degree $3$, $4$, $5$, $6$, $7$, $8$, $9$. The link of every vertex is connected and has Euler characteristic 2, so the quotient is a closed 3-manifold. The presentation of its fundamental group with the edges as generators and the triangles as relators, where one path to every vertex is made trivial, reduces to the trivial group by successive elimination of generators. So the manifold is the 3-sphere by the Poincar\'e conjecture. The face $a$ has corners in the three different vertices, and its edges have degree $4$, $3$ and $4$.
+\end{proof}
+
+Since the corners of $a$ are different, its three edges are different and the closed triangle $a$ is an embedded disc. Cut the 3-sphere open along this disc. The result is a ball $B_2$, the \emph{lens}, which is glued from 1158 icosahedra. Its boundary consists of two free triangles $a',a''$ with a common boundary circuit. The cut identifies nothing and separates no vertex or edge, so every edge of $B_2$ has degree at least 3, those on the boundary included.
+
+\begin{lemma}\label{lem:lens}
+Let $X$ be a gluing of a 3-manifold, with or without boundary, and let $f$ be a face of $X$ that is not free and has three different corners. Then there is a gluing of the same manifold with $1158$ more tiles in which the degree of each edge of $f$ is larger by at least $3$, the degrees of the other edges of $X$ are the same, and all new edges have degree at least $3$. No vertices of $X$ are identified, no new vertices appear, and the boundary is the same.
+\end{lemma}
+\begin{proof}
+The closed triangle $f$ is an embedded disc. Cut $X$ open along the interior of $f$. This gives a cavity bounded by two copies $f',f''$ of $f$ with a common boundary circuit. Glue the lens $B_2$ into it, $a'$ to $f'$ and $a''$ to $f''$ by the same map of the corners. A homeomorphism between the boundaries of two balls extends to the balls, so the space does not change. The edges of $f$ are identified with the boundary edges of $B_2$, which have degree at least 3 in $B_2$. All other edges of $B_2$ are inner edges, and all three vertices of $B_2$ are on its boundary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Apply Lemma~\ref{lem:lens} to $B_1$ and the five triangles named in Lemma~\ref{lem:tetra}. They belong to five different pairs of Table~\ref{tab:folds}, so they are five different faces of $B_1$, none of them free. A face with three different corners keeps this property when the lemma is applied to another face, so the five applications can be made one after the other, also where the faces have common edges. The result is a ball $B$ with $1+5\cdot1158=5791$ tiles and the same boundary as $B_1$. The inner edges of $B_1$ of degree less than 3 lie on the five faces and have degree at least $4$ in $B$; all other inner edges have degree at least 3.
+
+Let $N$ be a 3-manifold with a locally finite triangulation by a simplicial complex. Put a copy of $B$ into every tetrahedron. The free faces are single triangles, and a gluing of two triangles is determined by the corners, so the copies fit together. An edge inside a copy of $B$ has degree at least 3. An edge of the triangulation lies in at least three tetrahedra, because its link is a circuit in a simplicial complex, and every copy of $B$ contributes at least 1 to its degree.
+\end{proof}
+
+By Moise's theorem \cite{Moi} every 3-manifold has such a triangulation, and closed manifolds need finitely many icosahedra. The gluings are not strict: the tile $B_1$ is glued to itself, and the lens has only three vertices. So Theorem~\ref{thm:D} says nothing about the questions (1) and (2).
+
+\section{The computations}\label{sec:comp}
+
+\textbf{The table of arcs.} The search in the proof of Lemma~\ref{lem:arcs} is complete for the following reasons. Up to the symmetry of the pentagon, a segment that is not an edge starts at a fixed corner $A$ and runs between the two sides at $A$. The directions at $A$ that lead through a given strip form an open interval. In the last pentagon of the strip, the directions to its corners divide this interval; these directions are compared by the signs of determinants $\det(A,y,z)$ of corner vectors. Each part of the interval leaves the pentagon through one side, which is again determined by signs. A counter for the passages through $180$ and $360$, also a sign, stops a branch. All vectors have coordinates in $\mathbb Q(\sqrt5)$, so all signs are determined exactly by rational arithmetic. The search has 26 nodes. The lengths and end angles in Table~\ref{tab:arcs} are the decimal values of the exact results; the inequalities $54k\le$ length and end angle $<90$ hold with a margin of more than $5$ in length, except for the diagonal, where the first one is an equality, and with a margin of more than $2$ in angle. A second program, written independently, follows the strips with 50-digit arithmetic and finds the same six segments.
+
+\textbf{Pentagonal maps with few faces.} Corollary~\ref{cor:22} is proved by hand. As a control we enumerated all maps on the sphere with $F$ pentagons and all degrees at least 3 for $F\le22$, by gluing pentagons one after the other around a boundary vertex. For $F=12,14,16,18,20,22$ there are $1,0,1,1,6,14$ pentagonal maps. Their duals are simple 5-regular planar graphs with $F$ vertices, and the numbers agree with the total numbers of connected graphs of this kind given by Hasheminezhad, McKay and Reeves \cite[Table~1]{HMR}. Of these maps only the one of Figure~\ref{fig:link} violates (C).
+
+\textbf{Examples of filled manifolds.} Theorems~\ref{thm:B} and~\ref{thm:C} are proved by hand. As a control, the conditions (F1) to (F3) were checked by program for the blocks of several types; for the dodecahedron the block of Proposition~\ref{prop:block} has 1523 tiles. For the Platonic solids other than the icosahedron, some prisms and pyramids and the truncated tetrahedron, whole manifolds were filled with this block or with a block of Proposition~\ref{prop:dissect}: triangulations of the 3-sphere, the 3-torus, the projective space or a bundle over the circle with fibre a 2-sphere. For every pair of tiles that meet it was checked that they meet in one common face. The same check was made for divisions that violate (F2), and there it finds pairs of tiles with a bad intersection. For Corollary~\ref{cor:dod}(b) it was confirmed in exact arithmetic that the stabilizer of a vertex of the 120-cell induces all 24 permutations of the four facets at the vertex.
+
+\textbf{The gluing of 1158 icosahedra.} Lemma~\ref{lem:P} rests on the data file and on the verification described there: counting classes of vertices and edges, computing the Euler characteristics of the links and eliminating generators. It was done by two programs that share no code. The programs also confirm the statements of Lemma~\ref{lem:tetra} and carry out the construction of Theorem~\ref{thm:D} for the boundary of the 4-simplex. This gives a gluing of the 3-sphere from $5\cdot5791=28955$ icosahedra with 15 vertices, and its smallest edge degree is 3. If one of the five faces is left unfilled in every tetrahedron, edges of degree less than 3 remain.
+
+\section{Open questions}\label{sec:open}
+
+The results suggest the following steps towards the two questions of the introduction.
+
+\begin{question}
+Does the 3-torus have a strict decomposition into topological icosahedra? By Corollary~\ref{cor:torus} a negative answer would show that the icosahedron is not the only facet type of a convex 4-polytope.
+\end{question}
+
+\begin{question}
+Does the 3-sphere have a strict decomposition into topological icosahedra? By Theorem~\ref{thm:B} this is the same question for any closed 3-manifold with finite fundamental group.
+\end{question}
+
+\begin{question}
+Let $Q$ be a convex polyhedron such that the 3-torus has a strict decomposition into tiles of type $Q$. Does the 3-sphere have one? The same question arises for an arbitrary closed 3-manifold in place of the torus.
+\end{question}
+
+\begin{question}
+Let $D$ be the boundary complex of a convex 4-polytope with all facets of type $Q$. Can the block of Proposition~\ref{prop:block} be realized by convex tiles in a tetrahedron with flat sides? A positive answer for icosahedra would connect question (2) with question (1).
+\end{question}
+
+\begin{question}
+Does Theorem~\ref{thm:B} hold in dimension $d\ge4$, with triangulable $d$-manifolds in (2) and without the assumption of a simple vertex? Our proof uses that the cells of dimension at most $d-2$ are vertices and edges. For $d\ge4$ the analogue of Lemma~\ref{lem:division} fails for every simple polytope $Q$ other than the simplex.
+\end{question}
+
+\begin{question}
+What is the smallest number of icosahedra in a ball as in Theorem~\ref{thm:D}?
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude, found the results of this paper.
+
+\section*{Data availability statement}
+The supplementary material, available at \url{https://github.com/pidzso/gg70} in the folder \texttt{icosahedra}, contains the data and programs described in Section~\ref{sec:comp}: two programs that compute the table of geodesic arcs (Lemma~\ref{lem:arcs}), one of them in exact arithmetic; the enumeration of the pentagonal maps with at most 22 faces, a control for Corollary~\ref{cor:22}; programs that build and check example decompositions for Theorems~\ref{thm:B} and~\ref{thm:C}; the check of the symmetries of the 120-cell at a vertex (Corollary~\ref{cor:dod}); and the gluing of 1158 icosahedra of Lemma~\ref{lem:P} and the folds of one icosahedron of Lemma~\ref{lem:tetra} as data files, with two programs that verify them. The programs include controls that must fail.
+
+{\small\begin{thebibliography}{99}
+
+\bibitem{Ban} P. Bandieri, Platonic decompositions of 3-manifolds, \emph{Boll. Unione Mat. Ital. (7)} \textbf{B 5} (1991), 745--756.
+
+\bibitem{BG} D. W. Barnette and B. Gr\"unbaum, Preassigning the shape of a face, \emph{Pacific J. Math.} \textbf{32} (1970), 299--306.
+
+\bibitem{BH} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem{CR} J. H. Conway and J. P. Rossetti, Describing the platycosms, preprint, 2003, arXiv:math/0311476.
+
+\bibitem{CT} D. Cooper and W. P. Thurston, Triangulating 3-manifolds using 5 vertex link types, \emph{Topology} \textbf{27} (1988), 23--25.
+
+\bibitem{EMM} M. Elder, J. McCammond and J. Meier, Combinatorial conditions that imply word-hyperbolicity for 3-manifolds, \emph{Topology} \textbf{42} (2003), 1241--1259.
+
+\bibitem{Goe} M. Goerner, A census of hyperbolic platonic manifolds and augmented knotted trivalent graphs, \emph{New York J. Math.} \textbf{23} (2017), 527--553.
+
+\bibitem{GMS} B. Gr\"unbaum, P. Mani-Levitska and G. C. Shephard, Tiling three-dimensional space with polyhedral tiles of a given isomorphism type, \emph{J. London Math. Soc. (2)} \textbf{29} (1984), 181--191.
+
+\bibitem{HMR} M. Hasheminezhad, B. D. McKay and T. Reeves, Recursive generation of simple planar 5-regular graphs and pentangulations, \emph{J. Graph Algorithms Appl.} \textbf{15} (2011), 417--436.
+
+\bibitem{HLM} H. M. Hilden, M. T. Lozano and J. M. Montesinos, On the universal group of the Borromean rings, in: \emph{Differential Topology (Siegen, 1987)}, Lecture Notes in Math. 1350, Springer, 1988, 1--13.
+
+\bibitem{HLMW} H. M. Hilden, M. T. Lozano, J. M. Montesinos and W. C. Whitten, On universal groups and three-manifolds, \emph{Invent. Math.} \textbf{87} (1987), 441--456.
+
+\bibitem{Kal} G. Kalai, Polytope skeletons and paths, in: \emph{Handbook of Discrete and Computational Geometry}, 3rd ed., CRC Press, 2017, Chapter 19.
+
+\bibitem{Kir} B. Kirchheim, Rectifiable metric spaces: local structure and regularity of the Hausdorff measure, \emph{Proc. Amer. Math. Soc.} \textbf{121} (1994), 113--123.
+
+\bibitem{Man} C. Manolescu, Pin(2)-equivariant Seiberg--Witten Floer homology and the triangulation conjecture, \emph{J. Amer. Math. Soc.} \textbf{29} (2016), 147--176.
+
+\bibitem{Moi} E. E. Moise, Affine structures in 3-manifolds. V. The triangulation theorem and Hauptvermutung, \emph{Ann. of Math. (2)} \textbf{56} (1952), 96--114.
+
+\bibitem{MHH} F. Morgan, M. Hutchings and H. Howards, The isoperimetric problem on surfaces of revolution of decreasing Gauss curvature, \emph{Trans. Amer. Math. Soc.} \textbf{352} (2000), 4889--4909.
+
+\bibitem{Mos} L. Mosher, Geometry of cubulated 3-manifolds, \emph{Topology} \textbf{34} (1995), 789--814.
+
+\bibitem{Pej} B. Pej\'o, Tilings of space by dodecahedra with few shapes, manuscript, 2026, \url{https://github.com/pidzso/gg70}.
+
+\bibitem{Per1} G. Perelman, The entropy formula for the Ricci flow and its geometric applications, preprint, 2002, arXiv:math/0211159.
+
+\bibitem{Per2} G. Perelman, Ricci flow with surgery on three-manifolds, preprint, 2003, arXiv:math/0303109.
+
+\bibitem{Per3} G. Perelman, Finite extinction time for the solutions to the Ricci flow on certain three-manifolds, preprint, 2003, arXiv:math/0307245.
+
+\bibitem{PS} M. A. Perles and G. C. Shephard, Facets and nonfacets of convex polytopes, \emph{Acta Math.} \textbf{119} (1967), 113--145.
+
+\bibitem{Pre} J.-P. Pr\'eaux, A survey on Seifert fiber space conjecture, preprint, 2012, arXiv:1202.4142.
+
+\bibitem{PSw} P. Przytycki and J. \'Swi{\ooalign{a\crcr\hfil\reflectbox{\char24}}}tkowski, Flag-no-square triangulations and Gromov boundaries in dimension 3, \emph{Groups Geom. Dyn.} \textbf{3} (2009), 453--468.
+
+\bibitem{Sch84} E. Schulte, Nontiles and nonfacets for the Euclidean space, spherical complexes and convex polytopes, \emph{J. Reine Angew. Math.} \textbf{352} (1984), 161--183.
+
+\bibitem{Sch10} E. Schulte, Combinatorial space tiling, \emph{Symmetry: Culture and Science} \textbf{22} (2011), 477--491; arXiv:1005.3836.
+
+\end{thebibliography}}
+
+\end{document}

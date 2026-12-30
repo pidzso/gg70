@@ -1,0 +1,934 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\title{Tilings of space by dodecahedra with few shapes}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Schulte asked for the least number of congruence classes in a face-to-face tiling of space by convex dodecahedra, that is, by convex polyhedra with the face structure of the regular dodecahedron. His construction from the 120-cell gives at most 116. We show that it has exactly 60 classes, and exactly 23 over the chamber of the affine Coxeter group of type $A_3$ that he proposed. We then remove from the 120-cell the five cells that meet an edge and realize the other 115 as a dissection of a triangular prism. Reflection in the walls gives a family of tilings with 56 parameters and at most 20 classes. It contains a tiling with 16 classes, given by 20 rows of four integers, and one with 15 classes and rational vertices. In the other direction, we prove with computer assistance that no group of isometries acts transitively on the tiles of a face-to-face tiling of space by topological dodecahedra, or by topological icosahedra. So a tiling by convex dodecahedra with one class, if there is one, has at least two orbits of tiles. We also describe the edges in more than three tiles and bound the number of vertices per tile.
+\end{abstract}
+
+\noindent\textbf{Keywords:} dodecahedron, monotypic tiling, 120-cell, power diagram, Coxeter group, tile-transitive tiling, Delaney symbol, icosahedron.
+
+\noindent\textbf{MSC 2020:} 52C22 (primary); 52B10, 51M20, 20H15, 05B45 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{dodecahedron} in this paper is a convex polyhedron with the face structure of the regular dodecahedron: twelve pentagons, three at every vertex. The pentagons need not be regular or congruent. The regular dodecahedron does not tile Euclidean space $\mathbb E^3$, since its dihedral angle does not divide $360^\circ$. It is less clear what happens if the shape is free. A tiling is \emph{face to face} if two tiles that meet have exactly one vertex, one edge or one whole face in common, and it is \emph{normal} if the sizes of its tiles are bounded from above and from below. In 1983 Danzer, Gr\"unbaum and Shephard wrote that it would be worth the effort to settle whether dodecahedra admit any normal tiling, and added in a footnote that Danzer had found one \cite{DGS}. Schulte \cite[p.~167]{Sch84} gave a construction in 1984. He removes the four cells at a vertex of the 120-cell, the regular 4-polytope with 120 dodecahedral cells, projects the other 116 cells into a tetrahedron, maps this tetrahedron to a chamber of the cubical tessellation and reflects. The result is a face-to-face tiling with at most 116 congruence classes of tiles.
+
+Congruence classes of tiles are called \emph{shapes} here; a tile and its mirror image have the same shape. In his survey of 2010 Schulte asks for the minimum number of shapes in a face-to-face tiling of $\mathbb E^3$ by dodecahedra \cite[p.~9]{Sch10}. He writes that the number of shapes in his tiling is considerably smaller than 116, that the chamber of the affine Coxeter group of type $A_3$ should give fewer, and that the minimum could be as low as 2 or 3 or even 1. This paper reduces the upper bound to 15 and excludes one shape in the case where the symmetries of the tiling act transitively on the tiles.
+
+\subsection*{Results}
+
+\begin{mainthm}\label{thm:A}
+There is a periodic face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra with exactly $15$ shapes, all of whose vertices are rational in suitable coordinates. A tiling with exactly $16$ shapes is given by the $20$ rows of four integers in Table~\ref{tab:rows}.
+\end{mainthm}
+
+The tilings of Theorem~\ref{thm:A} belong to one family. We remove from the 120-cell the five cells that meet a given edge $e$. The other 115 cells have the combinatorics of a dissected triangular prism, and the 12 symmetries of the 120-cell that preserve $e$ act on them as the symmetry group of the prism.
+
+\begin{mainthm}\label{thm:B}
+\begin{enumerate}
+\item[(a)] Right prisms over an equilateral triangle have dissections into $115$ convex dodecahedra with the combinatorics of the $120$-cell without the five cells at an edge and with the full symmetry group of the prism. Those given by symmetric power diagrams form a family with $56$ parameters. Reflection in the walls of the prism extends each of them to a face-to-face tiling of\/ $\mathbb E^3$ with at most $20$ shapes.
+\item[(b)] If a compact Euclidean Coxeter polyhedron is filled by a connected set of cells of the $120$-cell so that each of its faces is covered by pentagons of one removed cell, then it is a tetrahedron with $116$ tiles or a triangular prism with $115$ tiles.
+\end{enumerate}
+\end{mainthm}
+
+A Coxeter polyhedron is one whose dihedral angles all have the form $\pi/k$ for an integer $k\ge 2$; the compact ones in $\mathbb E^3$ are the fundamental domains of the discrete reflection groups with compact quotient. Definition~\ref{def:fill} states the hypothesis of (b) in full. For the tetrahedra, which are Schulte's case, we determine the number of shapes: it is 60 for the chamber of the cubical tessellation and 23 for the chamber of type $A_3$ (Proposition~\ref{prop:6023}).
+
+The third theorem concerns one shape. A \emph{topological dodecahedron} is a compact set in $\mathbb E^3$ that is a homeomorphic image of the dodecahedron, with the images of the faces as its faces; topological icosahedra are defined in the same way.
+
+\begin{mainthm}\label{thm:C}
+No group of isometries of\/ $\mathbb E^3$ acts transitively on the tiles of a locally finite face-to-face tiling of\/ $\mathbb E^3$ by topological dodecahedra. The same holds for topological icosahedra, and there it holds even if two tiles may have several faces in common, provided that every edge lies in at least three tiles.
+\end{mainthm}
+
+\begin{corollary}\label{cor:two}
+If there is a face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra with one shape, or by convex icosahedra with one shape, then its symmetry group has at least two orbits of tiles.
+\end{corollary}
+
+Both restrictions in Theorem~\ref{thm:C} are needed. If two dodecahedra may have two faces in common, there is a tile-transitive tiling: divide every face of a cube by the segment between the midpoints of two opposite edges, so that the twelve ends of the six segments are the midpoints of the twelve edges, and reflect the cube in its faces. Each half face has five vertices, so the cube has the face structure of the dodecahedron, but each of the segments lies in only two tiles. This is the tiling in Fig.~7(a) of Blatov, Delgado-Friedrichs, O'Keeffe and Proserpio \cite{BDOP}. If the group need not consist of isometries, the regular tessellations $\{5,3,4\}$, $\{5,3,5\}$ and $\{3,5,3\}$ of hyperbolic space by dodecahedra and icosahedra are examples, since hyperbolic space is homeomorphic to $\mathbb E^3$; compare \cite[pp.~9--10]{Sch10}.
+
+The last theorem describes how far a tiling by dodecahedra must be from the 120-cell, where every edge lies in three cells. An edge of a tiling is \emph{heavy} if it lies in at least four tiles. For a periodic tiling let $N$ and $V$ be the numbers of tiles and vertices in a unit cell of the translation lattice.
+
+\begin{mainthm}\label{thm:D}
+Consider a face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra.
+\begin{enumerate}
+\item[(a)] The heavy edges of a tile form a possibly empty subgraph of the graph of the dodecahedron in which every vertex has degree $2$ or $3$. So a tile has no heavy edge or at least five.
+\item[(b)] If the tiling is periodic, then $V/N<5$. If moreover every tile has a heavy edge, then $V/N<55/12$.
+\end{enumerate}
+\end{mainthm}
+
+The tilings of Theorem~\ref{thm:B}(a) have $V/N=559/115=4.86\ldots$
+
+\subsection*{Relation to earlier work}
+
+Schulte's theorem in \cite{Sch84} is more general: if a convex $(d+1)$-polytope with $m$ facets has all its facets of one combinatorial type and has a vertex in exactly $d+1$ facets, then $\mathbb E^d$ has a normal tiling by polytopes of this type with at most $m-d-1$ shapes. The proposal to use the group of type $A_3$ is his as well \cite[p.~9]{Sch10}; in Proposition~\ref{prop:6023} only the numbers are ours. For dodecahedra we know of no smaller published value than 116. The step from a vertex to an edge of the 120-cell, the prism and the merging of orbits in Section~\ref{sec:merge} are, to our knowledge, new.
+
+Tile-transitive tilings of $\mathbb E^3$ by the other topological Platonic solids were classified by Delgado Friedrichs and Huson \cite{DFH}: there are 914 equivariant types for cubes, 58 for octahedra and 46 for tetrahedra. We know of no earlier statement for dodecahedra or icosahedra. Our proof uses the same tool, the Delaney symbols of Dress \cite{Dre}, and our programs reproduce the three numbers. For tilings in which four tiles meet at every vertex, three at every edge and two at every face more is known: Delgado-Friedrichs and O'Keeffe \cite{DFO} found by enumeration that a tile-transitive one has tiles with at least 14 faces. For convex dodecahedra such a tiling does not exist, tile-transitive or not, by a lemma of B\"or\"oczky \cite[Lemma~3]{Bor}, who showed that some vertex lies in more than four tiles. We use this lemma in Section~\ref{sec:heavy}, and we know of no earlier bound on the number of vertices per tile. For tilings by icosahedra, where it is open whether finitely many shapes suffice \cite[p.~6]{Sch10}, and for decompositions of other 3-manifolds see the companion paper \cite{Pej}.
+
+\subsection*{Ideas of the proofs}
+
+A power diagram, also called a weighted Voronoi diagram, divides space according to which of finitely many affine functions is largest \cite{Aur}. Its cells are convex and meet face to face without further conditions. We attach an affine function on the prism to each of the 115 cells and require only the following for each of the 598 vertices of the 120-cell off the edge $e$: the functions of the cells at this vertex are equal at one point, on the walls that correspond to removed cells, and there they are larger than all others. Lemma~\ref{lem:power} shows that each tile is then a dodecahedron. The condition is open, so there is room to impose equations. Two tiles that belong to different orbits of the symmetry group of the prism become congruent if an isometry carries the twelve bounding planes of one to those of the other, and for a fixed isometry and fixed proportionality factors this is a system of linear equations. Four such coincidences give 16 shapes, and five give 15.
+
+For Theorem~\ref{thm:C} the group is shown to be a crystallographic group. A tile-transitive tiling is then encoded by a gluing of the 120 flags of one tile, reduced modulo the stabilizer of the tile, together with rotation orders at the edges. Euler's formula in the vertex links leaves finitely many cases. Each case defines an abstract group, and arithmetic conditions on homomorphisms from this group to finite groups of rational matrices exclude that it is a crystallographic group.
+
+Theorem~\ref{thm:B}(b), Theorem~\ref{thm:D}, the criteria for Theorems~\ref{thm:A} and \ref{thm:B}(a) and the reduction of Theorem~\ref{thm:C} to a finite list are proved by hand, apart from small facts about the graphs of the 600-cell and of the dodecahedron. Computation decides that the numerical data of Theorem~\ref{thm:A} satisfy the criteria, which gives existence in Theorem~\ref{thm:B}(a), counts the shapes, and settles the finite list for Theorem~\ref{thm:C}. Section~\ref{sec:comp} describes what the programs establish.
+
+\section{Tilings, reflections and the 120-cell}\label{sec:prelim}
+
+\subsection*{Tilings}
+
+A tiling of $\mathbb E^3$ is a locally finite family of compact sets, the tiles, that cover space and have disjoint interiors. It is \emph{face to face} if the intersection of two different tiles is empty or a common face, that is, one vertex, one edge or one 2-face of both. In a face-to-face tiling by convex polyhedra every edge lies in at least three tiles, because the angles of the tiles at the edge are smaller than $180^\circ$. The tiling is \emph{periodic} if its symmetry group contains translations in three independent directions. A \emph{dissection} of a polyhedron $Q$ is a finite family of convex polyhedra with disjoint interiors and union $Q$; face to face has the same meaning as for tilings. In both cases it follows that the intersection of any two faces, of the same tile or of different tiles, is empty or a common face.
+
+A discrete group $W$ of isometries of $\mathbb E^3$ generated by reflections divides space into closed \emph{chambers}, and $W$ permutes the chambers simply transitively. If the chambers are compact, each is a Coxeter polyhedron and a product of simplices \cite[Corollary 6.3.11]{Dav}, so it is a tetrahedron, a prism over a triangle or a box. Conversely every compact Coxeter polyhedron in $\mathbb E^3$ is a chamber of the group generated by the reflections in its walls.
+
+\begin{lemma}\label{lem:reflect}
+Let $Q$ be a compact chamber of a reflection group $W$ and $\mathcal D$ a face-to-face dissection of $Q$. Then the polyhedra $gt$ with $g\in W$ and $t\in\mathcal D$ form a periodic face-to-face tiling of\/ $\mathbb E^3$.
+\end{lemma}
+
+\begin{proof}
+The images of $Q$ cover space without overlap, and $W$ contains three independent translations because $Q$ is compact. Let $t,t'\in\mathcal D$ and $g\in W$. The chambers $Q$ and $gQ$ meet in a common face $F$, which may be empty or $Q$ itself, and $g$ fixes $F$ pointwise. So $gt'\cap F=t'\cap F$ and
+\[
+t\cap gt'=t\cap F\cap gt'=(t\cap t')\cap(t\cap F).
+\]
+Here $t\cap t'$ is a common face of $t$ and $t'$ by assumption, or $t=t'$, and $t\cap F$ is a face of $t$ or empty, because $F$ is the intersection of $Q\supseteq t$ with walls of $Q$. So $t\cap gt'$ is a face of $t$ or empty. Exchanging the roles of $t$ and $t'$ shows that it is a face of $t'$, and $g$ fixes it pointwise, so it is a face of $gt'$.
+\end{proof}
+
+\subsection*{The 120-cell}
+
+The 120-cell is the regular convex 4-polytope with 120 dodecahedral cells and 600 vertices, four cells at every vertex, three at every edge and two at every pentagon. We describe it by its dual, the 600-cell. Let $\varphi=(1+\sqrt5)/2$. The 120 vertices of the 600-cell are the 8 vectors $(\pm1,0,0,0)$ with permuted coordinates, the 16 vectors $\frac12(\pm1,\pm1,\pm1,\pm1)$ and the 96 vectors obtained from $\frac12(\pm\varphi,\pm1,\pm\varphi^{-1},0)$ by even permutations of the coordinates. Let $\Gamma$ be the graph on these vertices in which two are adjacent if their inner product is $\varphi/2$. The vertices of $\Gamma$ are the cells of the 120-cell, and we call them cells. The edges, the triangles and the 4-cliques of $\Gamma$ are the pentagons, the edges and the vertices of the 120-cell; for instance, two cells share a pentagon if and only if they are adjacent. We use the following facts, which are classical or can be checked in the coordinates.
+\begin{enumerate}
+\item[(F1)] $\Gamma$ has 600 cliques of four vertices and none of five. Every triangle lies in exactly two 4-cliques.
+\item[(F2)] The 12 neighbours of a cell induce the graph of the icosahedron. The common neighbours of two adjacent cells induce a circuit of length 5.
+\item[(F3)] The symmetry group of the 120-cell has order 14400 and acts simply transitively on the flags, that is, on the sequences of a vertex, an edge, a pentagon and a cell, each contained in the next.
+\end{enumerate}
+The graph of the icosahedron is 5-connected: it stays connected if at most four vertices are removed.
+
+\section{Schulte's construction}\label{sec:schulte}
+
+Let $x$ be a vertex of the 120-cell. The four cells at $x$ span the four facets of a cone with apex $x$, and the neighbours of $x$ on the four edges at $x$ span a regular tetrahedron $T$. The radial projection from $x$ to the hyperplane of $T$ maps the 116 cells that do not contain $x$ to convex dodecahedra that dissect $T$ face to face \cite[p.~8]{Sch10}. In barycentric coordinates of $T$ the image of a vertex $v$ of the 120-cell is proportional to $(h-\langle c_i,v\rangle)_{i=1,\dots,4}$, where $c_1,\dots,c_4$ are the cells at $x$ as vectors and $h=\langle c_i,x\rangle$. An affine map from $T$ to a tetrahedron $T'$ carries this dissection to one of $T'$. If $T'$ is a chamber of a reflection group, Lemma~\ref{lem:reflect} gives a tiling. Schulte takes for $T'$ the chamber with the vertices
+\[
+(0,0,0),\ (1,0,0),\ (1,1,0),\ (1,1,1)
+\]
+of the symmetry group of the cubical tessellation. The chamber of the affine Coxeter group of type $A_3$ is, up to similarity, the tetrahedron with the vertices
+\[
+(0,0,0),\ (2,0,0),\ (1,1,1),\ (1,1,-1),
+\]
+which has two opposite edges of length 2 and four edges of length $\sqrt3$.
+
+\begin{proposition}\label{prop:6023}
+Schulte's tiling over the chamber of the cubical tessellation has exactly $60$ shapes. The tiling over the chamber of type $A_3$ has exactly $23$.
+\end{proposition}
+
+\begin{proof}
+The stabilizer of $x$ in the symmetry group of the 120-cell has order $14400/600=24$ and induces all permutations of the four cells at $x$ by (F3). So the dissection of $T$ is invariant under all 24 symmetries of $T$. The dissection of $T'$ therefore does not depend on the choice of the affine map, and every symmetry of $T'$ permutes its tiles. The cubical chamber has one symmetry apart from the identity, a half-turn, and the chamber of type $A_3$ has a symmetry group of order 8. The half-turn maps 4 of the 116 cells to themselves, so it has $(116+4)/2=60$ orbits of tiles, and the group of order 8 has 23. These are upper bounds.
+
+Two tiles are congruent if and only if one of the 120 isomorphisms between their face structures preserves the distances of all pairs of vertices. The squared distances lie in $\mathbb Q(\sqrt5)$. An exact computation finds that tiles of different orbits are not congruent in either case.
+\end{proof}
+
+\section{A prism with 115 tiles}\label{sec:prism}
+
+\subsection*{Combinatorics}
+
+Let $e$ be an edge of the 120-cell. It is a triangle $m_1m_2m_3$ of $\Gamma$, which by (F1) lies in two 4-cliques $m_1m_2m_3p_+$ and $m_1m_2m_3p_-$, the ends of $e$. So exactly five cells meet $e$: the cells $m_1,m_2,m_3$ contain it, and each of $p_+$, $p_-$ contains one of its ends. The cells $p_+$ and $p_-$ are not adjacent, since there is no 5-clique. Let $B=\{m_1,m_2,m_3,p_+,p_-\}$ and let $R$ be the set of the other 115 cells. The set $B$ induces in $\Gamma$ the graph of a triangular bipyramid, which is dual to a triangular prism (Figure~\ref{fig:prism}). We think of $m_1,m_2,m_3$ as the three side walls and of $p_+,p_-$ as the two end walls of a prism that is filled by the cells in $R$.
+
+\begin{lemma}\label{lem:orbits}
+The stabilizer $D$ of $e$ in the symmetry group of the 120-cell has order $12$ and acts on $B$ as the group of all symmetries of the bipyramid: it permutes $m_1,m_2,m_3$ in all ways, independently of the exchange of $p_+$ and $p_-$. It has $20$ orbits on $R$, of sizes $2,2,3,3,3$, thirteen times $6$, and $12,12$. The stabilizers of cells in orbits of size $6$ are generated by a reflection of the bipyramid.
+\end{lemma}
+
+\begin{proof}
+There are 1200 edges, and the group is transitive on them, so $|D|=12$. An element of $D$ that fixes $m_1,m_2,m_3,p_+$ fixes four linearly independent vectors, so it is the identity. Hence $D$ acts faithfully on $B$, and the bipyramid has 12 symmetries. The orbits are listed by a computation in the coordinates of Section~\ref{sec:prelim}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+\coordinate (a) at (-1.5,-0.25);\coordinate (b) at (0.45,-0.75);\coordinate (c) at (1.4,0.35);\coordinate (p) at (0,2.1);\coordinate (q) at (0,-2.4);
+\draw (p)--(a)--(q)--(b)--(p)--(c)--(q) (a)--(b)--(c);\draw[dashed] (a)--(c);
+\foreach \x in {a,b,c,p,q} \fill (\x) circle (1.6pt);
+\node[left] at (a) {$m_1$};\node[below right] at (b) {$m_2$};\node[right] at (c) {$m_3$};\node[above] at (p) {$p_+$};\node[below] at (q) {$p_-$};
+\end{tikzpicture}\hspace{2.2cm}
+\begin{tikzpicture}[scale=1.0,line join=round]
+\draw (1.599,-1.838)--(1.472,-1.455)--(1.928,0.639)--(1.942,0.655)--(1.942,-1.443)--(1.599,-1.838)--(0.886,-2.660)--(1.013,-1.983)--(1.242,-1.343)--(1.242,1.041)--(1.013,1.152)--(0.557,-0.942)--(0.543,-0.957)--(0.543,-3.055)--(-0.199,-2.747)--(-0.475,-2.102)--(-0.971,-1.520)--(-1.467,-1.689)--(-1.743,-2.104)--(-2.485,-1.796)--(-2.485,0.302)--(-2.485,2.400)--(-1.400,2.487)--(-0.889,2.222)--(-0.913,2.194)--(-1.743,2.092)--(-1.467,1.447)--(-0.971,0.865)--(-0.475,1.034)--(-0.199,1.449)--(0.159,1.748)--(-0.334,1.985)--(0.000,2.098)--(-0.093,2.262)--(0.678,2.346)--(0.730,2.325)--(1.599,2.358)--(0.886,1.536)--(0.543,1.141)--(0.543,-0.957)--(0.514,-0.945)--(-0.475,1.034);
+\draw (1.942,0.655)--(1.942,2.753)--(1.599,2.358)--(1.472,1.681)--(1.928,0.639);
+\draw (1.942,2.753)--(0.857,2.667)--(-1.400,2.487);
+\draw (0.886,-2.660)--(0.543,-3.055);
+\draw (0.159,1.748)--(0.235,1.754)--(0.427,2.046)--(0.730,2.325);
+\draw (-1.467,1.447)--(-2.456,0.290)--(-2.485,0.302);
+\draw (0.427,2.046)--(0.000,2.098);
+\draw (0.557,-0.942)--(1.013,-1.983);
+\draw (-2.456,0.290)--(-1.467,-1.689);
+\draw (0.235,1.754)--(0.886,1.536)--(1.013,1.152);
+\draw (-2.485,2.400)--(-1.743,2.092)--(-0.199,1.449)--(0.543,1.141);
+\draw (-1.743,-2.104)--(-0.199,-2.747);
+\draw (1.472,-1.455)--(1.242,-1.343);
+\draw (-0.971,0.865)--(-0.971,-1.520);
+\draw (1.472,1.681)--(1.242,1.041);
+\draw (-0.913,2.194)--(-0.334,1.985);
+\draw (-0.475,-2.102)--(0.514,-0.945);
+\draw (-0.093,2.262)--(-0.889,2.222);
+\draw (0.857,2.667)--(0.678,2.346);
+\end{tikzpicture}
+\caption{Left: the five removed cells $m_1,m_2,m_3,p_+,p_-$ with their adjacencies, a triangular bipyramid. Right: the prism with the pentagons in three of its walls, for the tiling with 16 shapes of Table~\ref{tab:rows}. The prism has nine edges of equal length.}\label{fig:prism}
+\end{figure}
+
+\subsection*{Power diagrams on the prism}
+
+We write points of $\mathbb E^3$ as $(l_1,l_2,l_3,z)$ with $l_1+l_2+l_3=1$, with the metric
+\[
+|d(l_1,l_2,l_3,z)|^2=dl_1^2+dl_2^2+dl_3^2+g\,dz^2
+\]
+for a constant $g>0$. The set
+\[
+P=\{(l_1,l_2,l_3,z):\ l_1,l_2,l_3\ge0,\ |z|\le1\}
+\]
+is a right prism over an equilateral triangle with side $\sqrt2$, and its height is $2\sqrt g$. The group $D$ acts on $P$ by permuting $l_1,l_2,l_3$ and changing the sign of $z$, and in this way it is the full symmetry group of $P$ as a prism. To the cells in $B$ we attach the wall functions $w_{m_i}=l_i$ and $w_{p_\pm}=1\mp z$. They are positive inside $P$ and each vanishes on one wall.
+
+Let $L=(L_c)_{c\in R}$ be a family of affine functions, one for each cell in $R$. For $c\in R$ let
+\begin{equation}\label{eq:tile}
+t_c=\{q\in P:\ L_c(q)\ge L_d(q)\ \text{for all } d\in R\}.
+\end{equation}
+A family of sets defined in this way is a \emph{power diagram} \cite{Aur}. The vertices of the 120-cell other than the ends of $e$ are the 598 cliques $v$ of four cells with $v\not\subseteq B$. For such a clique $v$ we consider the condition
+\begin{enumerate}
+\item[(N)] There is exactly one point $q_v$ at which the functions $L_c$ with $c\in v\cap R$ have a common value $h_v$ and the functions $w_b$ with $b\in v\cap B$ vanish. Moreover $L_d(q_v)<h_v$ for all $d\in R\setminus v$ and $w_b(q_v)>0$ for all $b\in B\setminus v$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:power}
+Suppose that $L$ satisfies \textup{(N)} for all $598$ cliques $v$. Then the sets $t_c$, $c\in R$, are convex dodecahedra that dissect $P$ face to face. The vertices of $t_c$ are the $20$ points $q_v$ with $c\in v$, and $t_c$ and $t_d$ share a pentagon if and only if $c$ and $d$ are adjacent.
+\end{lemma}
+
+\begin{proof}
+Fix $c\in R$. For $d\in R\setminus\{c\}$ put $s_d=L_c-L_d$, and for $d\in B$ put $s_d=w_d$. Then $t_c$ is the bounded set on which all $s_d$ are non-negative.
+
+Let $v=\{c,d,d',d''\}$. By (N) the functions $s_d,s_{d'},s_{d''}$ vanish at $q_v$ and at no other common point, so their linear parts are independent, and all other functions $s_f$ are positive at $q_v$. So $t_c$ has interior points, $q_v$ is a vertex of $t_c$, and exactly three edges of $t_c$ start at $q_v$. One of them leaves along the line $s_d=s_{d'}=0$ into the half-space $s_{d''}>0$. The triangle $\{c,d,d'\}$ lies in exactly one further clique $v'$ of four cells, and $v'\not\subseteq B$ because $c\in v'$. The point $q_{v'}$ lies on the same line, and $s_{d''}(q_{v'})>0$ because $d''\notin v'$. So $q_{v'}$ is a vertex of $t_c$ in the direction of this edge, and the edge ends there. Hence the set of the points $q_v$ with $c\in v$ contains all neighbours of its elements in the graph of the polytope $t_c$. This graph is connected, so $t_c$ has no other vertices. If $q_v=q_u$ with $c\in v\cap u$, then the functions $s_f$ that vanish at this point are those with $f\in v\setminus\{c\}$ and also those with $f\in u\setminus\{c\}$, so $v=u$. So $t_c$ has 20 vertices, its facets lie in the planes $s_d=0$ for the 12 neighbours $d$ of $c$, and the vertex $q_v$ lies on the facet of $d$ if and only if $d\in v$. These are the incidences of vertices and pentagons of the cell $c$, and they determine the face structure. So $t_c$ is a dodecahedron.
+
+Some function $L_c$ is largest at each point of $P$, so the tiles cover $P$. Let $c\ne d$ be in $R$. The function $L_c-L_d$ is positive at $q_v$ if $c\in v$ and $d\notin v$, so it is not zero, and the interiors of $t_c$ and $t_d$ are disjoint. It is non-negative on $t_c$, and $t_c\cap t_d$ is the part of $t_c$ where it vanishes. So $t_c\cap t_d$ is a face of $t_c$ or empty, and in the same way a face of $t_d$ or empty.
+\end{proof}
+
+\subsection*{The symmetric family}
+
+The group $D$ acts on $R$ and on $P$. We say that $L$ is \emph{invariant} if $L_{\gamma c}(\gamma q)=L_c(q)$ for all $\gamma\in D$. An invariant family is determined by one function for each orbit of $D$ on $R$, and this function must be invariant under the stabilizer of the cell. We write a function as $a_1l_1+a_2l_2+a_3l_3+bz$; since $l_1+l_2+l_3=1$, these are all affine functions, each written in one way. The function is free for the two orbits of size 12, which gives 4 coefficients each. For the thirteen orbits of size 6 the stabilizer is generated by a reflection, so either $b=0$ or two of the $a_i$ are equal, which leaves 3 coefficients. For the orbits of size 3 it has the form $(a,a,a',0)$ up to a permutation, and for the orbits of size 2 the form $(a,a,a,b)$, which leaves 2 coefficients each. So the invariant families form a linear space of dimension $2\cdot4+13\cdot3+5\cdot2=57$.
+
+\begin{theorem}\label{thm:family}
+Let $\Omega$ be the set of invariant families that satisfy \textup{(N)} for all $598$ cliques.
+\begin{enumerate}
+\item[(a)] $\Omega$ is a nonempty open subset of the space of dimension $57$. For every $L\in\Omega$ and every $g>0$ the images of the tiles $t_c$ under the group generated by the reflections in the walls of $P$ form a periodic face-to-face tiling of\/ $\mathbb E^3$ by dodecahedra with at most $20$ shapes.
+\item[(b)] Two families $L,L'\in\Omega$ give the same tile $t_c$ for every $c\in R$ if and only if $L'=\mu L+a$ with constants $\mu>0$ and $a$.
+\end{enumerate}
+So the dissections depend on $57-2$ parameters for $L$ and one for $g$, together $56$.
+\end{theorem}
+
+\begin{proof}
+(a) Condition (N) consists of finitely many strict inequalities, among them the independence of three linear functions, so $\Omega$ is open. The two families in Table~\ref{tab:rows} belong to $\Omega$ (Theorem~\ref{thm:16}), so it is not empty. The five reflections in the walls of $P$ generate the product of the affine reflection group of an equilateral triangle and that of an interval, for every $g>0$, and $P$ is a chamber of this group. So Lemma~\ref{lem:reflect} applies. Since $L$ is invariant, an element of $D$ maps tiles to tiles, so tiles of cells in one orbit are congruent, and by Lemma~\ref{lem:orbits} there are 20 orbits.
+
+(b) The families $L$ and $\mu L+a$ give the same tiles by \eqref{eq:tile}. Conversely, let $L$ and $L'$ give the same tiles. If $c,d\in R$ are adjacent, then $L_c-L_d$ and $L'_c-L'_d$ vanish on the plane of the common pentagon and are positive on the same side, so $L'_c-L'_d=\mu_{cd}(L_c-L_d)$ with $\mu_{cd}>0$. Let $c,d,d'\in R$ be pairwise adjacent. The three differences $L_c-L_d$, $L_d-L_{d'}$, $L_{d'}-L_c$ add up to 0, and so do those of $L'$. Any two of them are linearly independent, so $\mu_{cd}=\mu_{dd'}=\mu_{d'c}$. The neighbours of $c$ in $\Gamma$ induce the graph of the icosahedron. At most four of them are in $B$: a cell adjacent to $m_1$, $m_2$ and $m_3$ is $p_+$ or $p_-$ by (F1), so $c$ is adjacent to at most two of the $m_i$. So the neighbours of $c$ in $R$ induce a connected graph, and $\mu_{cd}$ depends on $c$ only. The tiles fill the convex set $P$, so any two of them are joined by a chain in which consecutive tiles share a pentagon, and all $\mu_{cd}$ are equal to one constant $\mu$. Hence $L'_c-\mu L_c$ is the same affine function for all $c$. It is invariant under $D$, so it is constant.
+\end{proof}
+
+Let $L\in\Omega$. The tiling of Theorem~\ref{thm:family} has 115 tiles in each prism. We count vertices and edges per prism, so that one shared by $j$ prisms counts $1/j$ in each of them. Then there are 559 vertices and 1134 edges. Of the edges 1088 lie in three tiles, 45 in four and one in six; the last are the edges on the lines where two side walls meet. So $V/N=559/115$. Euler's formula on the 3-torus holds with these numbers: $559-1134+6\cdot115-115=0$.
+
+\section{Congruent tiles in different orbits}\label{sec:merge}
+
+In a general member of the family the 20 orbits give 20 different shapes. We look for members in which tiles of different orbits are congruent. In homogeneous form an affine map $M$ is a linear map of $(l_1,l_2,l_3,z)$ that preserves $l_1+l_2+l_3$.
+
+\begin{lemma}\label{lem:merge}
+Let $L\in\Omega$, let $a,b\in R$ and let $M$ be an isometry of the metric with constant $g$. For $n$ adjacent to $a$ let $f_{a,n}$ be $L_a-L_n$ if $n\in R$ and $w_n$ if $n\in B$, and define $f_{b,n}$ for $n$ adjacent to $b$ in the same way. If there are a bijection $n\mapsto n'$ from the neighbours of $a$ to the neighbours of $b$ and numbers $\mu_n>0$ with
+\begin{equation}\label{eq:merge}
+f_{b,n'}\circ M=\mu_n f_{a,n}\qquad\text{for all 12 neighbours } n \text{ of } a,
+\end{equation}
+then $M$ maps the tile $t_a$ onto the tile $t_b$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:power} the tile $t_a$ is the intersection of the 12 half-spaces $f_{a,n}\ge0$, and $t_b$ is that of the 12 half-spaces $f_{b,n'}\ge0$. By \eqref{eq:merge} a point $q$ lies in the first intersection if and only if $M(q)$ lies in the second.
+\end{proof}
+
+For fixed $g$, $M$ and $\mu_n$ the equations \eqref{eq:merge} are linear in the coefficients of $L$. If all these numbers are rational and the solution space meets the open set $\Omega$, then it contains rational families in $\Omega$. The condition (N) and the congruence of tiles are then decided in exact arithmetic.
+
+\begin{remark}
+A count of parameters suggests how many orbits can be merged. The shape of a dodecahedron has $3\cdot12-6=30$ parameters, one with a mirror symmetry 17, and the tiles in the orbits of size 3 and 2 have 10 and 7. Making the three orbits of size 3 congruent and the two orbits of size 2 congruent should therefore cost $2\cdot10+7=27$ of the 56 parameters, and one more pair of orbits of size 6 should cost 17. This would give 16 shapes. The count is only heuristic, because neighbouring tiles share faces and the conditions are not independent; the merges below follow a different pattern.
+\end{remark}
+
+\subsection*{Sixteen shapes}
+
+Table~\ref{tab:rows} contains two families. A row with the entries $(a_1,a_2,a_3,b)$ stands for the function $a_1l_1+a_2l_2+a_3l_3+bz$. The images of the 20 rows of one family under the group $D$, that is, under permutations of $a_1,a_2,a_3$ and changes of the sign of $b$, are 115 different functions. The constant $g$ is $1/2$, so all nine edges of $P$ have the length $\sqrt2$. The tile of a function is the set of points of $P$ where it is the largest of the 115. The rule needs no labels from the 120-cell: the row numbers are names of the orbits, and the combinatorial type of the tiles is a result of the computation.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{r@{\quad}r@{\qquad}rrrr@{\qquad\quad}rrrr}
+\hline
+\rule{0pt}{2.6ex} & & \multicolumn{4}{c}{16 shapes\hspace*{2em}} & \multicolumn{4}{c}{20 shapes}\\
+\rule[-1ex]{0pt}{0pt}row & tiles & $a_1$ & $a_2$ & $a_3$ & $b$ & $a_1$ & $a_2$ & $a_3$ & $b$\\
+\hline
+\rule{0pt}{2.6ex}0 & 6 & 245 & 245 & 747 & 90 & 28 & 28 & 118 & 7\\
+1 & 6 & 0 & 443 & 443 & 271 & 16 & 73 & 73 & 41\\
+2 & 6 & 1 & 449 & 745 & 0 & 0 & 90 & 117 & 0\\
+3 & 6 & 491 & 491 & 527 & 112 & 62 & 62 & 77 & 36\\
+4 & 3 & 425 & 425 & 657 & 0 & 57 & 57 & 117 & 0\\
+5 & 12 & 390 & 460 & 652 & 65 & 37 & 84 & 110 & 6\\
+6 & 6 & 357 & 596 & 596 & 1 & 34 & 102 & 102 & 1\\
+7 & 6 & 461 & 539 & 539 & 91 & 58 & 81 & 81 & 26\\
+8 & 6 & 403 & 543 & 621 & 0 & 38 & 89 & 112 & 0\\
+9 & 2 & 518 & 518 & 518 & 84 & 77 & 77 & 77 & 25\\
+10 & 6 & 493 & 493 & 571 & 77 & 72 & 72 & 93 & 17\\
+11 & 6 & 471 & 471 & 625 & 49 & 69 & 69 & 110 & 2\\
+12 & 12 & 445 & 510 & 608 & 56 & 53 & 90 & 104 & 4\\
+13 & 3 & 398 & 590 & 590 & 0 & 47 & 100 & 100 & 0\\
+14 & 6 & 503 & 539 & 539 & 56 & 77 & 85 & 85 & 14\\
+15 & 6 & 442 & 540 & 605 & 0 & 63 & 84 & 106 & 0\\
+16 & 6 & 505 & 505 & 583 & 35 & 79 & 79 & 98 & 5\\
+17 & 6 & 481 & 559 & 559 & 21 & 71 & 93 & 93 & 3\\
+18 & 2 & 534 & 534 & 534 & 28 & 86 & 86 & 86 & 5\\
+19 & 3 & 523 & 523 & 559 & 0 & 84 & 84 & 92 & 0\\
+\hline
+\end{tabular}
+\caption{Two members of the family of Theorem~\ref{thm:family}, both with $g=1/2$. The second column gives the number of tiles of the row in one prism. In the tiling with 16 shapes the tiles of the rows 4, 14, 19 are congruent, those of 9 and 18, and those of 16 and 17.}\label{tab:rows}
+\end{table}
+
+\begin{theorem}\label{thm:16}
+Both families of Table~\ref{tab:rows} belong to $\Omega$. For $g=1/2$ the tiling of the first has exactly $16$ shapes and that of the second has exactly $20$.
+\end{theorem}
+
+\begin{proof}
+For each of the 20 rows the set \eqref{eq:tile} is a polytope defined by 114 inequalities between functions and five wall inequalities with integer coefficients. An exact computation finds that it has 20 vertices, that exactly three of the inequalities are equalities at each vertex, and that it has 12 facets, all pentagons. The regular dodecahedron is the only polyhedron type with 12 pentagons and three at every vertex, so all tiles are dodecahedra. The tiles and the walls that meet at a vertex form 598 sets of four, and together with the two sets $\{m_1,m_2,m_3,p_\pm\}$ these are the 4-cliques of a graph isomorphic to $\Gamma$. The group $D$ permutes the 115 functions and the walls, so it acts on this graph as the stabilizer of an edge of the 120-cell, and the family is invariant. So (N) holds. The tilings exist by Theorem~\ref{thm:family}.
+
+In the first family the following maps are isometries for $g=1/2$, and each maps the tile of the first row onto the tile of the second.
+\begin{align*}
+9\to18:&\quad (l_1,l_2,l_3,z)\mapsto\bigl(\tfrac23-l_1,\ \tfrac23-l_2,\ \tfrac23-l_3,\ z-\tfrac27\bigr),\\
+14\to19:&\quad (l_1,l_2,l_3,z)\mapsto\bigl(\tfrac13(2l_1-l_2+2l_3),\ \tfrac13(2l_1+2l_2-l_3),\ \tfrac13(-l_1+2l_2+2l_3),\ z-\tfrac27\bigr),\\
+16\to17:&\quad (l_1,l_2,l_3,z)\mapsto\bigl(\tfrac13(2l_1+2l_2-l_3),\ \tfrac13(-l_1+2l_2+2l_3),\ \tfrac13(2l_1-l_2+2l_3),\ \tfrac27-z\bigr),\\
+4\to19:&\quad (l_1,l_2,l_3,z)\mapsto\bigl(\tfrac12(l_3-z),\ \tfrac12(l_3+z),\ l_1+l_2,\ l_2-l_1\bigr).
+\end{align*}
+The equations \eqref{eq:merge} hold with $\mu_n=1$ for all neighbours in the first two cases. In the third case $\mu_n=3/2$ for the neighbour of row 11, which goes to a neighbour of row 13, and $\mu_n=1$ otherwise. In the last case $\mu_n$ is $1/5$, $1/8$, $3/5$, $1/2$ and $1$ for the neighbours of rows 0, 2, 5, 8 and 11, which go to neighbours of rows 19, 18, 17, 16 and 15. So there are at most $20-4=16$ shapes. Comparing the squared distances of vertices under all 120 isomorphisms between the face structures shows that no other tiles of the 20 rows are congruent, and that the second family has no congruent rows.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.1,line join=round,every node/.style={font=\footnotesize}]
+\draw (-1.226,-1.388)--(-2.404,-1.388)--(-1.815,-0.368)--(-0.893,-0.468)--(-0.851,-0.539)--(-1.226,-1.388)--(1.226,-1.388)--(0.851,-0.539)--(0.000,-0.477)--(0.000,0.000)--(0.413,0.238)--(0.041,1.007)--(0.589,1.756)--(0.000,2.776)--(-0.589,1.756)--(-0.041,1.007)--(-0.413,0.238)--(0.000,0.000);
+\draw (0.413,0.238)--(0.893,-0.468)--(1.815,-0.368)--(0.589,1.756);
+\draw (1.815,-0.368)--(2.404,-1.388)--(1.226,-1.388);
+\draw (-0.589,1.756)--(-1.815,-0.368);
+\draw (-0.851,-0.539)--(0.000,-0.477);
+\draw (-0.413,0.238)--(-0.893,-0.468);
+\draw (0.851,-0.539)--(0.893,-0.468);
+\draw (0.041,1.007)--(-0.041,1.007);
+\node at (-0.000,1.829) {0};
+\node at (-1.584,-0.915) {0};
+\node at (1.584,-0.915) {0};
+\node at (-0.845,0.488) {1};
+\node at (0.845,0.488) {1};
+\node at (0.000,-0.975) {1};
+\node at (-0.000,0.439) {3};
+\node at (-0.380,-0.219) {3};
+\node at (0.380,-0.219) {3};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}[scale=1.1,line join=round,every node/.style={font=\footnotesize}]
+\draw (2.404,0.000)--(2.357,0.000)--(0.788,1.796)--(1.226,2.404)--(2.404,2.404)--(2.404,0.000)--(2.404,-2.404)--(1.226,-2.404)--(-1.226,-2.404)--(-2.404,-2.404)--(-2.404,0.000)--(-2.357,0.000)--(-0.788,-1.796)--(0.000,-1.366)--(0.000,1.366)--(0.788,1.796);
+\draw (-2.357,0.000)--(-0.788,1.796)--(-1.226,2.404)--(1.226,2.404);
+\draw (0.000,1.366)--(-0.788,1.796);
+\draw (0.000,-1.366)--(0.788,-1.796)--(1.226,-2.404);
+\draw (-2.404,0.000)--(-2.404,2.404)--(-1.226,2.404);
+\draw (0.788,-1.796)--(2.357,0.000);
+\draw (-1.226,-2.404)--(-0.788,-1.796);
+\node at (-1.805,1.508) {0};
+\node at (-1.805,-1.508) {0};
+\node at (1.805,1.508) {0};
+\node at (1.805,-1.508) {0};
+\node at (-0.000,2.021) {1};
+\node at (-0.000,-2.021) {1};
+\node at (-0.889,-0.000) {2};
+\node at (0.889,0.000) {2};
+\end{tikzpicture}
+\caption{The pentagons in an end wall and in a side wall of the prism for the tiling with 16 shapes, with the rows of the tiles behind them. The length scale is the same in both parts.}\label{fig:walls}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.18,line join=round,every node/.style={font=\scriptsize}]
+\draw (-0.045,5.310)--(-0.167,2.694)--(-0.356,2.439)--(-1.180,1.848)--(-2.314,1.336)--(-2.333,1.347)--cycle;
+\draw (-4.622,-2.616)--(-2.417,-1.203)--(-2.290,-0.911)--(-2.191,0.098)--(-2.314,1.336)--(-2.333,1.347)--cycle;
+\draw (0.045,5.310)--(0.167,2.694)--(0.356,2.439)--(1.180,1.848)--(2.314,1.336)--(2.333,1.347)--cycle;
+\draw (-4.576,-2.694)--(-2.250,-1.492)--(-1.934,-1.528)--(-1.011,-1.946)--(0.000,-2.672)--(0.000,-2.694)--cycle;
+\draw (4.622,-2.616)--(2.417,-1.203)--(2.290,-0.911)--(2.191,0.098)--(2.314,1.336)--(2.333,1.347)--cycle;
+\draw (4.576,-2.694)--(2.250,-1.492)--(1.934,-1.528)--(1.011,-1.946)--(0.000,-2.672)--(0.000,-2.694)--cycle;
+\filldraw[fill=black!18] (-0.356,2.439)--(-0.103,2.073)--(0.103,2.073)--(0.356,2.439)--(0.167,2.694)--(-0.167,2.694)--cycle;
+\filldraw[fill=black!18] (-1.934,-1.528)--(-2.250,-1.492)--(-2.417,-1.203)--(-2.290,-0.911)--(-1.846,-0.947)--(-1.744,-1.125)--cycle;
+\filldraw[fill=black!18] (1.934,-1.528)--(2.250,-1.492)--(2.417,-1.203)--(2.290,-0.911)--(1.846,-0.947)--(1.744,-1.125)--cycle;
+\draw (-0.074,1.505)--(-0.103,2.073)--(-0.356,2.439)--(-1.180,1.848)--(-1.060,1.488)--(-0.524,1.024)--cycle;
+\draw (-1.341,-0.688)--(-1.846,-0.947)--(-2.290,-0.911)--(-2.191,0.098)--(-1.819,0.174)--(-1.149,-0.058)--cycle;
+\draw (0.074,1.505)--(0.103,2.073)--(0.356,2.439)--(1.180,1.848)--(1.060,1.488)--(0.524,1.024)--cycle;
+\draw (-1.934,-1.528)--(-1.011,-1.946)--(-0.759,-1.663)--(-0.625,-0.966)--(-1.266,-0.817)--(-1.744,-1.125)--cycle;
+\draw (2.290,-0.911)--(2.191,0.098)--(1.819,0.174)--(1.149,-0.058)--(1.341,-0.688)--(1.846,-0.947)--cycle;
+\draw (1.011,-1.946)--(1.934,-1.528)--(1.744,-1.125)--(1.266,-0.817)--(0.625,-0.966)--(0.759,-1.663)--cycle;
+\draw (-1.060,1.488)--(-0.524,1.024)--(-0.374,0.345)--(-0.486,0.152)--(-1.149,-0.058)--(-1.819,0.174)--cycle;
+\draw (0.524,1.024)--(1.060,1.488)--(1.819,0.174)--(1.149,-0.058)--(0.486,0.152)--(0.374,0.345)--cycle;
+\draw (0.625,-0.966)--(0.111,-0.496)--(-0.111,-0.496)--(-0.625,-0.966)--(-0.759,-1.663)--(0.759,-1.663)--cycle;
+\draw (-0.074,1.505)--(-0.524,1.024)--(-0.374,0.345)--(-0.222,0.380)--(0.000,0.622)--(0.000,1.347)--cycle;
+\draw (-1.341,-0.688)--(-1.149,-0.058)--(-0.486,0.152)--(-0.440,0.003)--(-0.538,-0.311)--(-1.167,-0.674)--cycle;
+\draw (0.074,1.505)--(0.524,1.024)--(0.374,0.345)--(0.222,0.380)--(0.000,0.622)--(0.000,1.347)--cycle;
+\draw (-1.167,-0.674)--(-1.266,-0.817)--(-0.625,-0.966)--(-0.111,-0.496)--(-0.218,-0.383)--(-0.538,-0.311)--cycle;
+\draw (1.341,-0.688)--(1.149,-0.058)--(0.486,0.152)--(0.440,0.003)--(0.538,-0.311)--(1.167,-0.674)--cycle;
+\draw (1.266,-0.817)--(1.167,-0.674)--(0.538,-0.311)--(0.218,-0.383)--(0.111,-0.496)--(0.625,-0.966)--cycle;
+\filldraw[fill=black!18] (0.000,0.622)--(0.222,0.380)--(0.233,0.135)--(0.000,0.000)--(-0.233,0.135)--(-0.222,0.380)--cycle;
+\filldraw[fill=black!18] (-0.233,0.135)--(-0.440,0.003)--(-0.538,-0.311)--(-0.218,-0.383)--(0.000,-0.269)--(0.000,0.000)--cycle;
+\filldraw[fill=black!18] (0.218,-0.383)--(0.538,-0.311)--(0.440,0.003)--(0.233,0.135)--(0.000,0.000)--(0.000,-0.269)--cycle;
+\draw (-0.045,5.310)--(0.000,5.388)--(0.045,5.310) (-4.622,-2.616)--(-4.667,-2.694)--(-4.576,-2.694) (4.622,-2.616)--(4.667,-2.694)--(4.576,-2.694);
+\node at (-0.877,3.010) {2};
+\node at (-3.045,-0.745) {2};
+\node at (0.877,3.010) {2};
+\node at (-2.168,-2.265) {2};
+\node at (3.045,-0.745) {2};
+\node at (2.168,-2.265) {2};
+\node at (0.000,2.405) {4};
+\node at (-2.083,-1.203) {4};
+\node at (2.083,-1.203) {4};
+\node at (-0.560,1.730) {8};
+\node at (-1.779,-0.380) {8};
+\node at (0.560,1.730) {8};
+\node at (-1.219,-1.350) {8};
+\node at (1.779,-0.380) {8};
+\node at (1.219,-1.350) {8};
+\node at (-1.025,0.591) {13};
+\node at (1.025,0.591) {13};
+\node at (0.000,-1.183) {13};
+\node at (-0.224,0.895) {15};
+\node at (-0.887,-0.253) {15};
+\node at (0.224,0.895) {15};
+\node at (-0.663,-0.642) {15};
+\node at (0.887,-0.253) {15};
+\node at (0.663,-0.642) {15};
+\node at (-0.000,0.286) {19};
+\node at (-0.247,-0.143) {19};
+\node at (0.247,-0.143) {19};
+\end{tikzpicture}
+\caption{The section $z=0$ of the prism for the tiling with 16 shapes. It meets the interior of the 27 tiles whose functions have $b=0$; the 12 regions without a number are pentagons that lie in the plane $z=0$. The shaded tiles, rows 4 and 19, are congruent, although their sections are not.}\label{fig:section}
+\end{figure}
+
+The first two isometries are turns by $180^\circ$ and $60^\circ$ about the axis of the prism, followed by a shift along the axis. The third is a turn by $60^\circ$ about the axis followed by the reflection in a horizontal plane. The fourth is a half-turn about a line that makes an angle of $45^\circ$ with the axis, so it exchanges the direction of the axis with a horizontal direction. Figures~\ref{fig:walls} and \ref{fig:section} show the dissection, and Figure~\ref{fig:shapes} shows the 16 shapes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line join=round,hid/.style={black!35,very thin},every node/.style={font=\footnotesize}]
+\begin{scope}[shift={(0.00,0.00)}]
+\draw[hid] (-0.70,0.50)--(0.64,-0.96)--(-0.05,-1.32) (0.68,-0.97)--(0.68,-0.96)--(0.68,1.35) (0.68,-0.96)--(0.64,-0.96);
+\draw (-0.33,1.16)--(-0.70,0.50)--(-0.74,0.38)--(-0.26,0.79)--(-0.16,0.67)--(-0.01,-1.24)--(0.11,-1.30)--(0.65,0.15)--(-0.06,0.75)--(-0.12,0.86)--(-0.19,0.87)--(-0.33,1.16)--(0.68,1.35)--(0.72,0.98)--(0.74,0.26)--(0.65,0.15) (0.11,-1.30)--(0.10,-1.35)--(0.68,-0.97)--(0.74,0.26) (0.10,-1.35)--(-0.05,-1.32)--(-0.09,-1.27)--(-0.74,0.38) (-0.09,-1.27)--(-0.01,-1.24) (-0.16,0.67)--(-0.06,0.75) (0.72,0.98)--(-0.12,0.86) (-0.26,0.79)--(-0.19,0.87);
+\node at (0,-1.62) {0};
+\end{scope}
+\begin{scope}[shift={(3.90,0.00)}]
+\draw[hid] (-0.08,-0.73)--(-0.08,-0.72)--(0.74,-0.06)--(1.19,0.73) (0.74,-0.06)--(0.69,-0.22) (-0.90,-0.38)--(-0.08,-0.72);
+\draw (-0.02,-0.71)--(-0.11,-0.73)--(-0.73,-0.49)--(-0.90,-0.38)--(-1.35,0.24)--(-0.41,0.04)--(-0.41,-0.04)--(-0.14,-0.26)--(0.41,-0.03)--(0.79,-0.08)--(1.27,0.28)--(0.69,-0.22)--(0.01,-0.71)--(0.00,-0.70)--(-0.02,-0.71)--(-0.14,-0.26) (0.41,-0.03)--(0.51,0.19)--(1.35,0.38)--(1.19,0.73)--(-1.35,0.24) (-0.41,-0.04)--(-0.73,-0.49) (-0.11,-0.73)--(-0.08,-0.73)--(0.01,-0.71) (0.51,0.19)--(-0.41,0.04) (1.27,0.28)--(1.35,0.38) (0.00,-0.70)--(0.79,-0.08);
+\node at (0,-1.62) {1};
+\end{scope}
+\begin{scope}[shift={(7.80,0.00)}]
+\draw[hid] ;
+\draw (0.21,-0.13)--(0.13,-0.11)--(-0.27,-0.45)--(-0.28,-0.11)--(-0.78,-0.10)--(-0.79,-1.13)--(-0.73,-1.14)--(-0.29,-1.32)--(0.21,-0.13)--(0.25,-0.08)--(0.79,0.20)--(-0.26,-1.35)--(-0.29,-1.32) (0.25,-0.08)--(0.21,-0.04)--(0.13,-0.08)--(-0.27,0.23)--(-0.73,0.94)--(-0.29,1.25)--(-0.26,1.35)--(-0.79,0.92)--(-0.79,0.92)--(-0.78,-0.10) (0.21,-0.04)--(-0.29,1.25) (-0.79,0.92)--(-0.79,-1.13)--(-0.79,-1.13) (-0.27,-0.45)--(-0.73,-1.14) (-0.26,1.35)--(0.79,0.20) (0.13,-0.11)--(0.13,-0.08) (-0.26,-1.35)--(-0.79,-1.13) (-0.27,0.23)--(-0.28,-0.11) (-0.79,0.92)--(-0.73,0.94);
+\node at (0,-1.62) {2};
+\end{scope}
+\begin{scope}[shift={(11.70,0.00)}]
+\draw[hid] (-0.31,-1.34)--(-0.13,-0.36)--(0.27,-0.26)--(0.51,-0.46) (0.27,-0.26)--(0.50,0.96)--(0.31,1.19)--(0.44,1.35) (0.31,1.19)--(-0.44,0.62)--(-0.13,-0.36) (0.50,0.96)--(0.70,1.13) (-1.04,0.71)--(-0.44,0.62);
+\draw (0.80,0.40)--(-0.26,-1.28)--(-0.25,-1.35)--(-0.31,-1.34)--(-0.47,-1.25)--(-1.04,0.71)--(-0.89,1.05)--(-0.40,0.81)--(0.52,0.82)--(0.58,1.33)--(0.70,1.13)--(1.04,0.38)--(0.80,0.40)--(0.52,0.82) (-0.40,0.81)--(-0.40,-1.24)--(-0.26,-1.28) (-0.47,-1.25)--(-0.40,-1.24) (-0.89,1.05)--(0.44,1.35)--(0.58,1.33) (1.04,0.38)--(0.51,-0.46)--(-0.25,-1.35);
+\node at (0,-1.62) {3};
+\end{scope}
+\begin{scope}[shift={(0.00,-3.45)}]
+\draw[hid] (1.35,-0.39)--(1.20,-0.42)--(1.15,0.18)--(1.20,0.55) (-0.25,-1.07)--(0.24,-0.83)--(-0.45,-0.15)--(-0.12,0.38)--(1.15,0.18) (-0.45,0.82)--(-0.12,0.38) (-1.35,0.05)--(-0.45,-0.15) (0.24,-0.83)--(1.20,-0.42);
+\draw (-0.35,-0.51)--(-1.13,-0.39)--(-1.20,-0.65)--(-1.35,0.05)--(-1.35,0.35)--(-0.45,0.82)--(0.24,1.07)--(1.20,0.55)--(1.35,-0.09)--(1.35,-0.39)--(0.23,-0.89)--(-0.35,-0.51)--(0.23,0.05)--(-0.25,0.74)--(0.24,1.07) (-1.13,-0.39)--(-1.20,0.29)--(-1.35,0.35) (-1.20,-0.65)--(-0.25,-1.07)--(0.23,-0.89) (-0.25,0.74)--(-1.20,0.29) (1.35,-0.09)--(0.23,0.05);
+\node at (0,-1.62) {4, 14, 19};
+\end{scope}
+\begin{scope}[shift={(3.90,-3.45)}]
+\draw[hid] (0.50,1.35)--(-0.11,0.83)--(0.72,-1.27)--(0.82,-1.23) (-0.82,0.32)--(-0.82,0.31)--(-0.11,0.83) (0.72,-1.27)--(0.58,-1.34) (-0.07,-0.84)--(-0.82,0.31);
+\draw (0.21,0.32)--(0.47,0.38)--(0.46,0.11)--(0.75,-1.28)--(0.82,-1.23)--(0.63,1.20)--(0.50,1.35)--(0.00,0.97)--(0.21,0.32)--(0.17,0.21)--(-0.73,0.16)--(-0.82,0.32)--(0.00,0.97) (-0.11,-0.80)--(0.13,-0.98)--(0.60,-1.35)--(0.58,-1.34)--(-0.07,-0.84)--(-0.11,-0.80)--(-0.73,0.16) (0.17,0.21)--(0.33,0.02)--(0.46,0.11) (0.33,0.02)--(0.13,-0.98) (0.47,0.38)--(0.63,1.20) (0.75,-1.28)--(0.60,-1.35);
+\node at (0,-1.62) {5};
+\end{scope}
+\begin{scope}[shift={(7.80,-3.45)}]
+\draw[hid] (-0.79,-1.32)--(-0.36,-0.99)--(-0.36,1.32)--(-0.41,1.31) (0.78,-1.02)--(-0.36,-0.99) (-0.36,1.32)--(-0.23,1.35);
+\draw (-0.46,-1.35)--(-0.79,-1.32)--(-0.80,-0.56)--(-0.45,-0.42)--(-0.43,-0.43)--(-0.46,-1.35)--(0.72,-1.12)--(0.74,-0.20)--(0.74,-0.19)--(0.80,-0.25)--(0.78,-1.02)--(0.72,-1.12) (-0.45,-0.42)--(-0.23,1.11)--(-0.05,0.84)--(0.16,0.23)--(0.74,-0.20) (0.74,-0.19)--(-0.11,1.13)--(-0.24,1.35)--(-0.28,1.34)--(-0.41,1.31)--(-0.80,-0.56) (0.80,-0.25)--(-0.23,1.35)--(-0.24,1.35) (-0.11,1.13)--(-0.05,0.84) (-0.28,1.34)--(-0.23,1.11) (-0.43,-0.43)--(0.16,0.23);
+\node at (0,-1.62) {6};
+\end{scope}
+\begin{scope}[shift={(11.70,-3.45)}]
+\draw[hid] (0.29,-1.35)--(-0.43,-0.22)--(-0.62,0.06)--(-0.68,0.31)--(-0.86,0.99) (0.57,1.27)--(-0.64,0.31)--(-0.50,0.08)--(0.81,0.16)--(0.86,0.32) (-0.64,0.31)--(-0.68,0.31) (-0.50,0.08)--(-0.43,-0.22) (0.81,0.16)--(0.45,-1.28) (-0.59,-0.11)--(-0.62,0.06);
+\draw (-0.62,0.03)--(-0.59,-0.11)--(0.26,-1.32)--(0.45,-1.22)--(0.50,-1.20)--(0.69,-0.63)--(0.54,-0.54)--(-0.01,1.35)--(-0.86,0.99)--(-0.62,0.03)--(0.36,-0.70)--(0.54,-0.54) (-0.01,1.35)--(0.57,1.27)--(0.86,0.32)--(0.69,-0.63) (0.26,-1.32)--(0.29,-1.35)--(0.45,-1.28)--(0.50,-1.20) (0.45,-1.22)--(0.36,-0.70);
+\node at (0,-1.62) {7};
+\end{scope}
+\begin{scope}[shift={(0.00,-6.90)}]
+\draw[hid] (-0.63,1.27)--(-0.66,0.16)--(-0.63,-0.95)--(0.67,0.17)--(0.67,0.26)--(-0.63,1.27)--(-0.72,1.35) (0.67,0.26)--(0.72,0.24) (-0.66,0.16)--(-0.74,0.01) (0.67,0.17)--(0.72,-0.05) (-0.63,-0.95)--(-0.72,-1.35);
+\draw (-0.72,1.33)--(-0.74,0.01)--(-0.72,-1.35)--(-0.40,-1.08)--(-0.40,0.55)--(-0.72,1.33)--(-0.72,1.35)--(-0.24,0.99)--(0.72,0.24)--(0.74,0.03)--(0.72,-0.05)--(-0.24,-1.09)--(-0.72,-1.35)--(-0.72,-1.35) (-0.40,0.55)--(-0.35,0.54)--(-0.24,0.99) (-0.40,-1.08)--(-0.35,-1.06)--(-0.24,-1.09) (0.74,0.03)--(0.42,-0.18)--(-0.35,0.54) (0.42,-0.18)--(-0.35,-1.06);
+\node at (0,-1.62) {8};
+\end{scope}
+\begin{scope}[shift={(3.90,-6.90)}]
+\draw[hid] (0.00,-1.35)--(0.18,-1.11)--(-0.30,-0.63)--(-0.47,-0.66)--(-0.73,0.86) (-0.39,-1.22)--(-0.47,-0.66) (-0.30,-0.63)--(0.25,1.05)--(0.43,1.02) (-0.21,1.31)--(0.25,1.05) (0.72,-0.80)--(0.18,-1.11);
+\draw (-0.43,-1.02)--(-0.25,-1.05)--(0.30,0.63)--(0.47,0.66)--(0.73,-0.86)--(0.72,-0.80)--(0.43,1.02)--(0.39,1.22)--(0.00,1.35)--(-0.18,1.11)--(-0.72,0.80)--(-0.43,-1.02)--(-0.39,-1.22)--(0.00,-1.35)--(0.21,-1.31)--(0.73,-0.86) (-0.72,0.80)--(-0.73,0.86)--(-0.21,1.31)--(0.00,1.35) (0.47,0.66)--(0.39,1.22) (-0.18,1.11)--(0.30,0.63) (0.21,-1.31)--(-0.25,-1.05);
+\node at (0,-1.62) {9, 18};
+\end{scope}
+\begin{scope}[shift={(7.80,-6.90)}]
+\draw[hid] (-0.22,0.99)--(0.08,0.62)--(0.35,0.80)--(0.38,1.35) (-0.53,-1.27)--(-0.33,-1.24)--(-0.07,-1.29)--(0.50,0.55)--(0.73,0.84) (-0.07,-1.29)--(-0.02,-1.35) (0.50,0.55)--(0.35,0.80) (-0.33,-1.24)--(0.08,0.62);
+\draw (0.14,-1.15)--(-0.17,-0.98)--(-0.31,-0.12)--(-0.40,-0.11)--(-0.65,-0.90)--(-0.43,-1.12)--(-0.34,-1.35)--(-0.02,-1.35)--(0.14,-1.15)--(0.73,0.84)--(0.71,1.07)--(0.38,1.35)--(-0.15,1.22)--(-0.22,0.99)--(-0.73,-1.01)--(-0.53,-1.27)--(-0.34,-1.35) (-0.65,-0.90)--(-0.73,-1.01) (-0.15,1.22)--(-0.40,-0.11) (0.71,1.07)--(-0.31,-0.12) (-0.43,-1.12)--(-0.17,-0.98);
+\node at (0,-1.62) {10};
+\end{scope}
+\begin{scope}[shift={(11.70,-6.90)}]
+\draw[hid] (-0.23,1.21)--(-0.54,-0.37)--(-0.63,-0.73)--(-0.67,-0.83) (0.42,-1.16)--(0.23,-1.13)--(-0.02,-1.29)--(-0.63,-0.73) (0.56,-1.02)--(0.44,-0.85)--(-0.02,1.35) (-0.03,-1.35)--(-0.02,-1.29) (0.23,-1.13)--(0.21,-0.96)--(0.44,-0.85) (0.21,-0.96)--(-0.54,-0.37);
+\draw (0.67,-0.57)--(0.56,-1.02)--(0.42,-1.16)--(0.11,-1.32)--(-0.03,-1.35)--(-0.28,-1.26)--(-0.67,-0.83)--(-0.55,-0.25)--(-0.35,-0.28)--(-0.02,-0.94)--(0.28,-0.88)--(0.67,-0.57)--(0.10,1.16)--(-0.02,1.35)--(-0.23,1.21)--(-0.55,-0.25) (0.11,-1.32)--(0.28,-0.88) (-0.28,-1.26)--(-0.02,-0.94) (-0.35,-0.28)--(0.10,1.16);
+\node at (0,-1.62) {11};
+\end{scope}
+\begin{scope}[shift={(0.00,-10.35)}]
+\draw[hid] (0.49,-1.23)--(0.44,-1.22)--(0.32,-1.31) (0.44,-1.22)--(0.15,-0.51)--(0.16,-0.49)--(0.59,-0.82) (0.16,-0.49)--(-0.96,1.25) (0.15,-0.51)--(-0.60,0.07);
+\draw (0.45,-1.35)--(0.49,-1.23)--(0.59,-0.82)--(0.96,1.01)--(0.68,1.35)--(-0.96,1.25)--(-0.88,0.87)--(-0.60,0.07)--(-0.12,-0.86)--(0.32,-1.31)--(0.39,-1.34)--(0.45,-1.35)--(0.58,-0.68)--(0.41,-0.70)--(0.22,-0.90)--(0.02,-0.78)--(-0.12,-0.86) (0.68,1.35)--(0.22,-0.46)--(0.02,-0.54)--(-0.88,0.87) (0.41,-0.70)--(0.22,-0.46) (0.02,-0.54)--(0.02,-0.78) (0.22,-0.90)--(0.39,-1.34) (0.58,-0.68)--(0.96,1.01);
+\node at (0,-1.62) {12};
+\end{scope}
+\begin{scope}[shift={(3.90,-10.35)}]
+\draw[hid] (-0.08,-1.35)--(0.44,-0.74)--(0.43,0.12)--(0.44,0.95) (-0.64,-0.09)--(0.43,0.12) (0.64,-0.57)--(0.44,-0.74);
+\draw (-0.24,0.29)--(-0.62,0.75)--(-0.64,-0.09)--(-0.62,-0.94)--(-0.08,-1.35)--(0.25,-1.03)--(0.06,-0.78)--(0.33,-0.26)--(0.06,0.30)--(-0.24,0.29)--(-0.24,-0.74)--(0.06,-0.78) (0.49,-0.23)--(0.56,0.40)--(0.25,0.71)--(-0.08,1.35)--(0.44,0.95)--(0.64,0.46)--(0.64,-0.57)--(0.56,-0.69)--(0.49,-0.23)--(0.33,-0.26) (-0.24,-0.74)--(-0.62,-0.94) (0.64,0.46)--(0.56,0.40) (0.56,-0.69)--(0.25,-1.03) (0.06,0.30)--(0.25,0.71) (-0.62,0.75)--(-0.08,1.35);
+\node at (0,-1.62) {13};
+\end{scope}
+\begin{scope}[shift={(7.80,-10.35)}]
+\draw[hid] (-0.41,-1.28)--(-0.35,-1.03)--(-0.43,-1.06)--(-0.43,1.35) (-0.43,-1.06)--(-0.62,-1.35) (0.79,0.27)--(-0.35,-1.03);
+\draw (-0.21,0.10)--(-0.50,-0.29)--(-0.21,-0.61)--(-0.52,-1.33)--(-0.62,-1.35)--(-0.79,-0.26)--(-0.62,1.20)--(-0.43,1.35)--(-0.35,1.33)--(-0.41,1.14)--(-0.52,1.16)--(-0.21,0.10)--(0.11,-0.03)--(0.11,-0.41)--(0.32,-0.54)--(0.78,0.17)--(0.32,0.34)--(-0.41,1.14) (0.78,0.17)--(0.79,0.27)--(-0.35,1.33) (-0.21,-0.61)--(0.11,-0.41) (-0.52,-1.33)--(-0.41,-1.28)--(0.32,-0.54) (-0.52,1.16)--(-0.62,1.20) (0.11,-0.03)--(0.32,0.34) (-0.50,-0.29)--(-0.79,-0.26);
+\node at (0,-1.62) {15};
+\end{scope}
+\begin{scope}[shift={(11.70,-10.35)}]
+\draw[hid] (0.21,1.27)--(0.94,-0.19)--(0.36,-0.91)--(-0.51,0.04)--(-0.63,0.07)--(-0.26,-1.20) (0.96,-0.20)--(0.94,-0.19) (-0.96,0.92)--(-0.63,0.07) (0.11,-1.35)--(0.36,-0.91) (-0.25,1.35)--(-0.51,0.04);
+\draw (-0.21,-1.03)--(0.03,0.23)--(0.58,0.67)--(0.96,-0.20)--(0.21,-1.28)--(-0.21,-1.03)--(-0.36,-1.01)--(-0.82,0.37)--(-0.42,0.60)--(-0.27,1.17)--(0.30,1.17)--(0.21,1.27)--(-0.25,1.35)--(-0.60,1.31)--(-0.96,0.92)--(-0.82,0.37) (-0.36,-1.01)--(-0.26,-1.20)--(0.11,-1.35)--(0.21,-1.28) (-0.27,1.17)--(-0.60,1.31) (0.30,1.17)--(0.58,0.67) (-0.42,0.60)--(0.03,0.23);
+\node at (0,-1.62) {16, 17};
+\end{scope}
+\end{tikzpicture}
+\caption{The 16 shapes of the first family of Table~\ref{tab:rows}, all seen from the same direction. Each is scaled to the same width or height; the ratio of the largest to the smallest diameter is $9.7$. Hidden edges are grey. The row numbers of congruent tiles are given together, and the tile of the first number is shown.}\label{fig:shapes}
+\end{figure}
+
+\subsection*{Fifteen shapes}
+
+For the tiling with 15 shapes the vertices of the tiles are given as a list of rational numbers. The following lemma says what has to be checked in such a list; it does not refer to the functions $L_c$.
+
+\begin{lemma}\label{lem:list}
+Let $\mathcal D$ be a finite family of convex polyhedra contained in a compact chamber $Q$ of a reflection group $W$. Suppose that every 2-face of a member of $\mathcal D$ either lies in a wall of $Q$ and is a 2-face of no other member, or is a 2-face of exactly two members, which lie on different sides of it, and that the volumes of the members add up to the volume of $Q$. Then the images of the members of $\mathcal D$ under $W$ form a face-to-face tiling of\/ $\mathbb E^3$.
+\end{lemma}
+
+\begin{proof}
+A 2-face in a wall of $Q$ is also a 2-face of the image of its polyhedron under the reflection in this wall. So every 2-face of an image is a 2-face of exactly two images, on different sides. Let $K$ be the union of all edges of the images. For a point $q$ on no 2-face let $n(q)$ be the number of images that contain $q$. If a path crosses 2-faces at a point outside $K$, then for each of these faces it leaves one image and enters another, so $n$ does not change. The set $\mathbb E^3\setminus K$ is connected, because $K$ is a locally finite union of segments. So $n$ is constant, and by the condition on the volumes $n=1$. So the images form a tiling.
+
+Let $Q_0$ and $Q'$ be two tiles, and let $q$ be a point in the relative interior of the convex set $Q_0\cap Q'$. A small ball around $q$ stays connected if $K$ is removed, so there is a chain $Q_0,Q_1,\dots,Q_m=Q'$ of tiles that contain $q$ in which consecutive tiles share a 2-face that contains $q$. If $F$ is the common 2-face of $Q_i$ and $Q_{i+1}$, then the smallest face of $Q_i$ that contains $q$ is the smallest face of $F$ that contains $q$, and the same holds for $Q_{i+1}$. So the smallest face $E$ that contains $q$ is the same for $Q_0$ and for $Q'$. Since $q$ is in the relative interior of the convex set $Q_0\cap Q'\subseteq Q_0$, this set is contained in $E$. So $Q_0\cap Q'=E$.
+\end{proof}
+
+\begin{theorem}\label{thm:15}
+For $g=800/961$ there is a dissection of $P$ into $115$ convex dodecahedra with rational vertices and with the symmetry group $D$ that satisfies the assumptions of Lemma~\ref{lem:list}. The tiling obtained from it has exactly $15$ shapes. In the numbering of rows of Table~\ref{tab:rows} the congruent orbits are $\{4,14,19\}$, $\{9,18\}$ and $\{10,16,17\}$.
+\end{theorem}
+
+\begin{proof}
+The dissection is given by the 20 vertices of one tile for each orbit; the list is part of the supplementary material. An exact computation shows that the 20 point sets are the vertex sets of convex dodecahedra, that their images under $D$ are 115 polyhedra in $P$ with 669 common 2-faces inside $P$ and 42 in the walls as in Lemma~\ref{lem:list}, and that their volumes add up to the volume of $P$. The comparison of distances as in Proposition~\ref{prop:6023} finds 15 classes.
+\end{proof}
+
+The coordinates of the vertices have up to 226 characters, so the list is not printed. The isometries behind it can be given. With $g=800/961$ and the points as column vectors $(l_1,l_2,l_3,z)^{\mathsf T}$, the maps
+\[
+9\to18,\quad 14\to19,\quad 16\to17
+\]
+are those of Theorem~\ref{thm:16} with $2/7$ replaced by $7/33$, and
+\[
+4\to19:\ \begin{pmatrix}
+\frac{23}{36}&\frac{23}{36}&\frac5{36}&-\frac{20}{31}\\[2pt]
+\frac{23}{36}&\frac{23}{36}&\frac5{36}&\frac{20}{31}\\[2pt]
+-\frac5{18}&-\frac5{18}&\frac{13}{18}&0\\[2pt]
+-\frac{31}{40}&\frac{31}{40}&0&0\end{pmatrix},
+\qquad
+10\to16:\ \begin{pmatrix}
+\frac{12}{13}&-\frac1{13}&\frac{2555}{7852}&-\frac{1710}{4681}\\[2pt]
+-\frac1{13}&\frac{12}{13}&\frac{2555}{7852}&-\frac{1710}{4681}\\[2pt]
+\frac2{13}&\frac2{13}&\frac{1371}{3926}&\frac{3420}{4681}\\[2pt]
+\frac{17399}{25740}&\frac{17399}{25740}&-\frac{1991633}{3109392}&\frac{59}{302}\end{pmatrix}.
+\]
+For these isometries and suitable factors $\mu_n$ the equations \eqref{eq:merge} leave a linear space of dimension 8 for $L$, constants included, and the listed dissection comes from a rational point of this space in $\Omega$.
+
+Theorems~\ref{thm:16} and \ref{thm:15} prove Theorem~\ref{thm:A}, since a rational affine change of coordinates does not change which points are rational. Together with Theorem~\ref{thm:family} they prove Theorem~\ref{thm:B}(a). A numerical search in the family for a tiling with 14 shapes found none.
+
+\section{Coxeter polyhedra filled by cells of the 120-cell}\label{sec:coxeter}
+
+Schulte's tetrahedron and the prism of Section~\ref{sec:prism} are filled in the same way: the cells on one side of a sphere of removed cells are kept, and each wall of the polyhedron is covered by pentagons of one removed cell. This section shows that there is no third example. A set of cells of the 120-cell is \emph{connected} if it induces a connected subgraph of $\Gamma$.
+
+\begin{definition}\label{def:fill}
+Let $Q$ be a compact Coxeter polyhedron in $\mathbb E^3$, let $R$ be a connected set of cells of the 120-cell and let $|R|$ be their union. A \emph{filling} of $Q$ by $R$ is a homeomorphism $\eta:|R|\to Q$ such that every 2-face $A$ of $Q$ has a cell $c_A\notin R$ with the following properties. The set $\eta^{-1}(A)$ is a union of pentagons of $c_A$, and if two 2-faces $A$ and $A'$ of $Q$ share an edge, then $c_A$ and $c_{A'}$ are adjacent.
+\end{definition}
+
+The homeomorphism turns the cells into tiles that need not be convex. Reflection in the walls of $Q$ extends every filling to a tiling of $\mathbb E^3$ by topological dodecahedra, in which every edge inside $Q$ lies in three tiles.
+
+\begin{theorem}\label{thm:fill}
+If $Q$ has a filling by $R$, then either $Q$ is a tetrahedron and $R$ consists of the $116$ cells that do not contain a certain vertex, or $Q$ is a triangular prism and $R$ consists of the $115$ cells that do not meet a certain edge.
+\end{theorem}
+
+\begin{proof}
+The polyhedron $Q$ is a tetrahedron, a triangular prism or a box. So a 2-face $A$ of $Q$ shares edges with at most four others.
+
+\emph{Step 1: $\eta^{-1}(A)$ consists of all pentagons of $c_A$ except those shared with the cells $c_{A'}$, where $A'$ shares an edge with $A$.} Let $p$ be a pentagon in $\eta^{-1}(A)$ and $e$ an edge of $p$. The three cells at $e$ are $c_A$, a cell $r\in R$ with $p=c_A\cap r$, and a third cell $s$. The other pentagon of $c_A$ at $e$ is $c_A\cap s$. The surface $\eta^{-1}(\partial Q)$ contains exactly two pentagons at $e$, namely $p$ and a second one, $p'$. If $\eta(e)$ is not contained in an edge of $Q$, then $p'$ is mapped to $A$ too, so $p'$ is a pentagon of $c_A$, and $p'=c_A\cap s$. If $\eta(e)$ lies in the common edge of $A$ and $A'$, then $p'$ is mapped to $A'$ and is a pentagon of $c_{A'}$. The cells $c_A$ and $c_{A'}$ are adjacent, so they are different, both contain $e$, and neither is in $R$. So $s=c_{A'}$ and the other pentagon of $c_A$ at $e$ is $c_A\cap c_{A'}$, which is not in $\eta^{-1}(A)$ because neither of its cells is in $R$. Hence the pentagons in $\eta^{-1}(A)$ form a union of connected components of the graph that arises from the graph of the pentagons of $c_A$, an icosahedron graph, by removing the at most four pentagons $c_A\cap c_{A'}$. The icosahedron graph is 5-connected, so there is only one component.
+
+\emph{Step 2: the cells $c_A$ are different.} This holds by definition if two 2-faces share an edge. Otherwise they are opposite faces $A$ and $A^*$ of a prism or a box. These share edges with the same 2-faces of $Q$. If $c_A=c_{A^*}$, then $\eta^{-1}(A)=\eta^{-1}(A^*)$ by Step 1, but $A$ and $A^*$ are disjoint and not empty.
+
+\emph{Step 3: $R$ is a component of the graph that arises from $\Gamma$ by removing the cells $c_A$.} The cells $c_A$ are not in $R$. If a cell of $R$ is adjacent to a cell outside $R$, then their common pentagon lies in $\eta^{-1}(\partial Q)$, so the cell outside $R$ is one of the $c_A$. As $R$ is connected, the claim follows.
+
+\emph{Tetrahedron.} The four cells $c_A$ are pairwise adjacent, so they are the four cells at a vertex $x$. The other 116 cells are connected, since they are the tiles of a dissection of a tetrahedron (Section~\ref{sec:schulte}). So $R$ consists of these cells.
+
+\emph{Prism.} The cells of the three side faces are pairwise adjacent and form an edge $e$ of the 120-cell. The cells of the two end faces are different and adjacent to all three. By (F1) they are the two cells that contain only one end of $e$. The other 115 cells are connected, since they are the tiles of a dissection of a prism (Theorem~\ref{thm:family}).
+
+\emph{Box.} Let $p,q$ be the cells of two opposite faces and $a,b,c,d$ the cells of the other four faces in cyclic order. These six cells are different, $p$ and $q$ are adjacent to each of $a,b,c,d$, and $abcd$ is a circuit in $\Gamma$. It lies in the graph induced by the neighbours of $p$, an icosahedron graph. Two vertices of the icosahedron graph that are not adjacent have no common neighbour or exactly two, and in the second case these two are adjacent. So $a$ and $c$ are adjacent, or their common neighbours $b$ and $d$ are. Let $a$ and $c$ be adjacent without loss of generality. The cells $p,b,q,d$ are common neighbours of $a$ and $c$, and $pbqd$ is a circuit of length 4. By (F2) the common neighbours of $a$ and $c$ induce a circuit of length 5, which contains no circuit of length 4. So a box has no filling.
+\end{proof}
+
+Theorem~\ref{thm:fill} is Theorem~\ref{thm:B}(b).
+
+\section{Edges in at least four tiles}\label{sec:heavy}
+
+In this section we consider a face-to-face tiling of $\mathbb E^3$ by convex dodecahedra. For a vertex $v$ let $f(v)$ be the number of tiles that contain it. A small sphere around $v$ is divided by the tiles at $v$ into $f(v)$ triangles, one for each tile, because three edges of each tile meet at $v$. We call this the \emph{link} of $v$. Its vertices correspond to the edges of the tiling at $v$, and the degree of a link vertex is the number of tiles at the edge, so it is at least 3. No two vertices of the link are joined by two arcs, because two different 2-faces of the tiling have at most one edge in common. So the link is a triangulated sphere whose graph has no loops and no multiple edges.
+
+\begin{lemma}\label{lem:link}
+Let $v$ be a vertex of a tile $t$. The number of heavy edges among the three edges of $t$ at $v$ is $0$, $2$ or $3$. If it is $0$, then $f(v)=4$ and no edge at $v$ is heavy.
+\end{lemma}
+
+\begin{proof}
+Let $abc$ be the triangle of $t$ in the link and suppose that $a$ and $b$ have degree 3. The neighbours of $a$ form a circuit $b,c,d$, so $abc$, $acd$ and $abd$ are triangles. The vertex $b$ lies in $abc$, $abd$ and in one more triangle, which contains the edges $bc$ and $bd$, so it is $bcd$. The four triangles $abc$, $acd$, $abd$, $bcd$ form a closed surface and hence the whole link. So $c$ and $d$ have degree 3 as well.
+\end{proof}
+
+\begin{corollary}\label{cor:heavy}
+In every tile the heavy edges form a possibly empty subgraph of the graph of the dodecahedron in which every vertex has degree $2$ or $3$. A tile has no heavy edge or at least five. If it has exactly five, they bound one pentagon.
+\end{corollary}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:link}. A nonempty graph with all degrees at least 2 contains a circuit, and the circuits in the graph of the dodecahedron have length at least 5, with equality only for the boundaries of the pentagons.
+\end{proof}
+
+In the tiling with 16 shapes the tiles of row 0 have 12 heavy edges, those of three pentagons with a common vertex, the tiles of row 1 have 9, those of two adjacent pentagons, and the tiles of rows 2 and 3 have 5. All other tiles have none (Figure~\ref{fig:heavy}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.12,line join=round,line cap=round,hv/.style={line width=1.9pt}]
+\begin{scope}[shift={(0.00,0)}]
+\coordinate (d) at (0.000,1.500);\coordinate (n) at (0.362,0.498);\coordinate (b) at (0.882,-1.214);\coordinate (m) at (0.585,-0.190);\coordinate (j) at (-0.819,0.266);\coordinate (t) at (-0.153,0.211);\coordinate (f) at (-0.506,-0.697);\coordinate (q) at (0.000,-0.260);\coordinate (e) at (-1.427,0.464);\coordinate (c) at (1.427,0.464);\coordinate (i) at (0.000,0.861);\coordinate (s) at (0.153,0.211);\coordinate (k) at (-0.585,-0.190);\coordinate (g) at (0.506,-0.697);\coordinate (a) at (-0.882,-1.214);\coordinate (h) at (0.819,0.266);\coordinate (o) at (-0.362,0.498);\coordinate (r) at (0.248,-0.080);\coordinate (p) at (-0.248,-0.080);\coordinate (l) at (0.000,-0.616);\draw (e)--(d) (e)--(j) (c)--(d) (c)--(b) (i)--(d) (i)--(n) (s)--(n) (s)--(t) (k)--(j) (k)--(f) (g)--(b) (g)--(m) (a)--(b) (a)--(f) (a)--(e) (h)--(n) (h)--(m) (h)--(c) (o)--(j) (o)--(t) (o)--(i) (r)--(m) (r)--(q) (r)--(s) (p)--(t) (p)--(q) (p)--(k) (l)--(f) (l)--(q) (l)--(g);
+\draw[hv] (s)--(t) (r)--(q) (r)--(s) (p)--(t) (p)--(q);
+\end{scope}
+\begin{scope}[shift={(3.35,0)}]
+\coordinate (d) at (0.000,1.500);\coordinate (n) at (0.362,0.498);\coordinate (b) at (0.882,-1.214);\coordinate (m) at (0.585,-0.190);\coordinate (j) at (-0.819,0.266);\coordinate (t) at (-0.153,0.211);\coordinate (f) at (-0.506,-0.697);\coordinate (q) at (0.000,-0.260);\coordinate (e) at (-1.427,0.464);\coordinate (c) at (1.427,0.464);\coordinate (i) at (0.000,0.861);\coordinate (s) at (0.153,0.211);\coordinate (k) at (-0.585,-0.190);\coordinate (g) at (0.506,-0.697);\coordinate (a) at (-0.882,-1.214);\coordinate (h) at (0.819,0.266);\coordinate (o) at (-0.362,0.498);\coordinate (r) at (0.248,-0.080);\coordinate (p) at (-0.248,-0.080);\coordinate (l) at (0.000,-0.616);\draw (e)--(d) (e)--(j) (c)--(d) (c)--(b) (i)--(d) (i)--(n) (s)--(n) (s)--(t) (k)--(j) (k)--(f) (g)--(b) (g)--(m) (a)--(b) (a)--(f) (a)--(e) (h)--(n) (h)--(m) (h)--(c) (o)--(j) (o)--(t) (o)--(i) (r)--(m) (r)--(q) (r)--(s) (p)--(t) (p)--(q) (p)--(k) (l)--(f) (l)--(q) (l)--(g);
+\draw[hv] (i)--(n) (s)--(n) (o)--(t) (o)--(i) (r)--(q) (r)--(s) (p)--(t) (p)--(q);
+\end{scope}
+\begin{scope}[shift={(6.70,0)}]
+\coordinate (d) at (0.000,1.500);\coordinate (n) at (0.362,0.498);\coordinate (b) at (0.882,-1.214);\coordinate (m) at (0.585,-0.190);\coordinate (j) at (-0.819,0.266);\coordinate (t) at (-0.153,0.211);\coordinate (f) at (-0.506,-0.697);\coordinate (q) at (0.000,-0.260);\coordinate (e) at (-1.427,0.464);\coordinate (c) at (1.427,0.464);\coordinate (i) at (0.000,0.861);\coordinate (s) at (0.153,0.211);\coordinate (k) at (-0.585,-0.190);\coordinate (g) at (0.506,-0.697);\coordinate (a) at (-0.882,-1.214);\coordinate (h) at (0.819,0.266);\coordinate (o) at (-0.362,0.498);\coordinate (r) at (0.248,-0.080);\coordinate (p) at (-0.248,-0.080);\coordinate (l) at (0.000,-0.616);\draw (e)--(d) (e)--(j) (c)--(d) (c)--(b) (i)--(d) (i)--(n) (s)--(n) (s)--(t) (k)--(j) (k)--(f) (g)--(b) (g)--(m) (a)--(b) (a)--(f) (a)--(e) (h)--(n) (h)--(m) (h)--(c) (o)--(j) (o)--(t) (o)--(i) (r)--(m) (r)--(q) (r)--(s) (p)--(t) (p)--(q) (p)--(k) (l)--(f) (l)--(q) (l)--(g);
+\draw[hv] (i)--(n) (s)--(n) (s)--(t) (o)--(t) (o)--(i) (r)--(q) (r)--(s) (p)--(t) (p)--(q);
+\end{scope}
+\begin{scope}[shift={(10.05,0)}]
+\coordinate (d) at (0.000,1.500);\coordinate (n) at (0.362,0.498);\coordinate (b) at (0.882,-1.214);\coordinate (m) at (0.585,-0.190);\coordinate (j) at (-0.819,0.266);\coordinate (t) at (-0.153,0.211);\coordinate (f) at (-0.506,-0.697);\coordinate (q) at (0.000,-0.260);\coordinate (e) at (-1.427,0.464);\coordinate (c) at (1.427,0.464);\coordinate (i) at (0.000,0.861);\coordinate (s) at (0.153,0.211);\coordinate (k) at (-0.585,-0.190);\coordinate (g) at (0.506,-0.697);\coordinate (a) at (-0.882,-1.214);\coordinate (h) at (0.819,0.266);\coordinate (o) at (-0.362,0.498);\coordinate (r) at (0.248,-0.080);\coordinate (p) at (-0.248,-0.080);\coordinate (l) at (0.000,-0.616);\draw (e)--(d) (e)--(j) (c)--(d) (c)--(b) (i)--(d) (i)--(n) (s)--(n) (s)--(t) (k)--(j) (k)--(f) (g)--(b) (g)--(m) (a)--(b) (a)--(f) (a)--(e) (h)--(n) (h)--(m) (h)--(c) (o)--(j) (o)--(t) (o)--(i) (r)--(m) (r)--(q) (r)--(s) (p)--(t) (p)--(q) (p)--(k) (l)--(f) (l)--(q) (l)--(g);
+\draw[hv] (i)--(n) (s)--(n) (s)--(t) (h)--(n) (h)--(m) (o)--(t) (o)--(i) (r)--(m) (r)--(q) (r)--(s) (p)--(t) (p)--(q);
+\end{scope}
+\end{tikzpicture}
+\caption{Heavy edges of a tile, drawn thick in the Schlegel diagram of the dodecahedron. From left to right: the case of five edges, which occurs in rows 2 and 3 of the tiling with 16 shapes; the two patterns with eight vertices, of which the one with nine edges occurs in row 1; the pattern of row 0.}\label{fig:heavy}
+\end{figure}
+
+A triangulated sphere has an even number of triangles, so $f(v)$ is even. By Lemma~\ref{lem:link} we have $f(v)=4$ if no edge at $v$ is heavy and $f(v)\ge6$ otherwise. Tilings without heavy edges do not exist: B\"or\"oczky \cite[Lemma~3]{Bor} proved that $\mathbb E^3$ has no face-to-face tiling by convex polyhedra with 12 pentagonal faces in which every vertex lies in four tiles.
+
+Two lemmas on tilings with the least possible number of heavy edges prepare the strict inequality in Theorem~\ref{thm:D}(b). If a tile has exactly five heavy edges, we call the pentagon bounded by them the \emph{heavy pentagon} of the tile.
+
+\begin{lemma}\label{lem:six}
+Suppose that every tile has exactly five heavy edges. Let $v$ be a corner of a heavy pentagon. Then either $f(v)=6$, all heavy edges at $v$ lie in four tiles and the link of $v$ is the double pyramid over a triangle whose corners are the heavy edges, or $f(v)\ge12$ and all heavy edges at $v$ lie in at least six tiles. The same alternative holds at all corners of the pentagon.
+\end{lemma}
+
+\begin{proof}
+Since $v$ has a heavy edge, every tile at $v$ has two or three heavy edges at $v$ by Lemma~\ref{lem:link}. They belong to one pentagon of the tile, so there are exactly two. So each triangle of the link has exactly one corner of degree 3. Remove these corners and join the three triangles around each of them to one triangle; the new triangles have three heavy corners. The result is a map $K_0$ on the sphere with $n$ triangles, where $f(v)=3n$, whose vertices are the heavy edges at $v$ and whose graph is a subgraph of the graph of the link, so it has no loops and no multiple edges. The degree of a heavy edge in the link is twice its degree in $K_0$, so the degrees in $K_0$ are at least 2. If $K_0$ has a vertex $a$ of degree 2, then its two triangles have the same corners $a,b,c$, and since the edge $bc$ is unique, these two triangles are all of $K_0$. Then $n=2$, $f(v)=6$, all three heavy edges have degree 4 in the link, and the link is the double pyramid over $abc$. Otherwise all degrees in $K_0$ are at least 3, so $n\ge4$, $f(v)\ge12$, and the heavy edges have degree at least 6. The number of tiles at an edge is the same at both of its ends, so the alternative does not change along the pentagon.
+\end{proof}
+
+\begin{lemma}\label{lem:sphere}
+It is impossible that every tile has exactly five heavy edges and $f(v)=6$ for every corner $v$ of every heavy pentagon.
+\end{lemma}
+
+\begin{proof}
+Suppose that the tiling is of this kind. Let $\Sigma$ be the union of all heavy pentagons. At a corner $v$ of a heavy pentagon let $abc$ be the triangle of heavy edges in the link and let $u,u'$ be the apexes of the double pyramid. The tile $abu$ has the heavy edges $a$ and $b$ at $v$, so its heavy pentagon is the one that contains $a$ and $b$. This is also the heavy pentagon of the tile $abu'$ on its other side. So the heavy pentagons at $v$ are those of the three arcs $ab,bc,ca$, and they form a circuit. At a heavy edge exactly two of the four pentagons are heavy, and there are two tiles on each side of them. So $\Sigma$ is a closed surface, embedded in $\mathbb E^3$ and not necessarily connected, with three pentagons at every vertex. Give each pentagon the metric of a face of the regular dodecahedron projected to the unit sphere. The universal cover of a component is then a complete simply connected surface of curvature 1, so it is the sphere divided into 12 pentagons, and the component is a sphere with 12 pentagons or a projective plane with 6. The projective plane does not embed in $\mathbb E^3$. So every component of $\Sigma$ is a polyhedral sphere with 12 pentagons and bounds a ball.
+
+By local finiteness we can choose a component $\Sigma_0$ whose ball $\beta$ contains no other component. Every tile in $\beta$ has its heavy pentagon in $\Sigma\cap\beta=\Sigma_0$. Every pentagon of $\Sigma_0$ belongs to one tile in $\beta$ and is its heavy pentagon. So $\beta$ contains exactly 12 tiles. No edge inside $\beta$ is heavy and no vertex inside $\beta$ lies on a heavy edge, so these edges lie in three tiles and these vertices in four. At every edge of $\Sigma_0$ there are two tiles of $\beta$ and at every vertex there are three. Glue a thirteenth topological dodecahedron to $\beta$ along $\Sigma_0$. The result is a 3-sphere decomposed into 13 dodecahedra, with three at every edge and four at every vertex. Give each of them the metric of a cell of the 120-cell projected to the unit sphere in $\mathbb R^4$. These cells have dihedral angle $120^\circ$, and four of them fit together at a vertex, so the 3-sphere obtains a metric of constant curvature 1. It is simply connected, so it is isometric to the unit sphere, and the 13 dodecahedra become the cells of a 120-cell. This is a contradiction, because there are 120 of them.
+\end{proof}
+
+\begin{theorem}\label{thm:VN}
+For a periodic face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra $V/N<5$. If every tile has a heavy edge, then $V/N<55/12$.
+\end{theorem}
+
+\begin{proof}
+We count vertices, edges, 2-faces and tiles modulo the lattice of translations. Every tile has 20 vertices, so the sum of $f(v)$ over the $V$ vertices is $20N$. Since $f(v)\ge4$, we get $V\le5N$, with equality only if every vertex lies in four tiles. This is excluded by B\"or\"oczky's lemma.
+
+Let $E$ be the number of edges and let $\deg(e)$ be the number of tiles at the edge $e$. There are $6N$ pentagons, and Euler's formula on the 3-torus gives $V-E+6N-N=0$, so $E=V+5N$. Every tile has 30 edges, so
+\begin{equation}\label{eq:excess}
+\sum_e(\deg(e)-3)=30N-3E=15N-3V.
+\end{equation}
+Give to each of the $\deg(e)$ tiles at $e$ the share $1-3/\deg(e)$ of the left side. This is $0$ for an edge that is not heavy and at least $1/4$ for a heavy edge, with equality if $\deg(e)=4$. If every tile has a heavy edge, then it has at least five by Corollary~\ref{cor:heavy}, so $15N-3V\ge\frac54N$, that is $V/N\le55/12$. Equality holds only if every tile has exactly five heavy edges and all heavy edges lie in four tiles. Then $f(v)=6$ at all corners of heavy pentagons by Lemma~\ref{lem:six}, against Lemma~\ref{lem:sphere}.
+\end{proof}
+
+Corollary~\ref{cor:heavy} and Theorem~\ref{thm:VN} give Theorem~\ref{thm:D}.
+
+\begin{remark}
+The two lemmas restrict a tile-transitive tiling further, without use of Theorem~\ref{thm:C}. In such a tiling $V/N$ is the sum of $1/f(v)$ over the 20 vertices of a tile, and every tile has a heavy edge. If a tile has exactly five heavy edges, then $f(v)\ge12$ at five of its vertices by Lemmas~\ref{lem:six} and \ref{lem:sphere}, so $V/N\le\frac{15}4+\frac5{12}=\frac{25}6$. Otherwise the heavy edges form a subgraph with all degrees at least 2 that is not a pentagon. A check of all sets of at most eight vertices shows that such a subgraph of the dodecahedron graph has at least eight vertices, so $V/N\le\frac{12}4+\frac86=\frac{13}3$. By Theorem~\ref{thm:C} there is no such tiling.
+\end{remark}
+
+\section{Tile-transitive tilings}\label{sec:transitive}
+
+\subsection*{Setting}
+
+In this section $\mathcal K$ is the regular dodecahedron or the regular icosahedron. A \emph{topological polyhedron of type $\mathcal K$} is a compact set $C\subset\mathbb E^3$ with a homeomorphism $\mathcal K\to C$; the images of the vertices, edges and 2-faces of $\mathcal K$ are the faces of $C$. We consider locally finite tilings $\mathcal T$ of $\mathbb E^3$ by topological polyhedra of type $\mathcal K$ in which the intersection of two different tiles is a union of common faces of both, with the same faces inside them. The tiling is \emph{strict} if this intersection is always empty or a single vertex, edge or 2-face. This is the face-to-face condition of Theorem~\ref{thm:C}. In every case we assume
+\begin{enumerate}
+\item[(E)] every edge lies in at least three tiles.
+\end{enumerate}
+A strict tiling satisfies (E): the tiles and the 2-faces at an edge form a circuit, in which each tile occurs once, and if there were only two tiles in it, both 2-faces at the edge would belong to both tiles.
+
+Let $G$ be a group of isometries that preserves $\mathcal T$ and acts transitively on the tiles, let $C$ be a tile and $S$ its stabilizer in $G$. A \emph{flag} of $\mathcal T$ is a sequence of a vertex, an edge, a 2-face and a tile, each contained in the next.
+
+\begin{lemma}\label{lem:cryst}
+$G$ is a crystallographic group, and it acts freely on the flags of $\mathcal T$. The group $S$ is isomorphic to a subgroup of the symmetry group of $\mathcal K$ without elements of order $5$ or $10$. Up to conjugacy there are $15$ such subgroups, of orders $24,12,12,8,6,6,6,4,4,4,3,2,2,2,1$.
+\end{lemma}
+
+\begin{proof}
+All tiles are congruent, so their diameters are bounded and every large ball contains vertices of $\mathcal T$. Let $g_1,g_2,\dots$ be elements of $G$ that converge to the identity. For each tile, $g_i$ maps an interior point of it to an interior point if $i$ is large, so $g_i$ maps the tile to itself, and it fixes its vertices, since it permutes them and moves them by little. Applied to finitely many tiles whose vertices do not lie in one plane, this shows that $g_i$ is the identity for large $i$. So $G$ is discrete. As $G$ is transitive on compact tiles, $\mathbb E^3/G$ is compact, and $G$ is crystallographic.
+
+If $g\in G$ fixes a flag of the tile $C$, then it fixes all flags of $C$, because an automorphism of the face structure of $\mathcal K$ that fixes a flag is the identity. So it fixes flags of every tile that shares a 2-face with $C$, and by induction all flags. Then it fixes all vertices of $\mathcal T$ and is the identity. So $G$ acts freely on the flags, and $S$ embeds in the symmetry group of $\mathcal K$, which has order 120. Let $\Lambda$ be the lattice of translations in $G$. The group $S$ is finite, so $S\cap\Lambda=1$ and $S$ embeds in the point group $G/\Lambda$, a finite subgroup of $\mathrm{GL}(3,\mathbb Z)$, which has no elements of order 5 or 10. The list of subgroups is a direct check.
+\end{proof}
+
+\subsection*{Symbols}
+
+By Lemma~\ref{lem:cryst} every orbit of $G$ on the flags contains flags of $C$, and two flags of $C$ are in one orbit if and only if an element of $S$ maps one to the other. So the set of orbits is
+\[
+X=S\backslash\{\text{flags of }\mathcal K\},\qquad |X|=120/|S|.
+\]
+For a flag $x$ of $\mathcal T$ and $i=0,1,2,3$ let $s_ix$ be the only other flag that differs from $x$ in the vertex, the edge, the 2-face or the tile, respectively. These maps commute with $G$ and act on $X$. The maps $s_0,s_1,s_2$ on $X$ are determined by $\mathcal K$ and $S$. The map $s_3$ describes how the tile is glued to its neighbours; it is an involution or the identity on $X$, and it commutes with $s_0$ and $s_1$. So it is given by a pairing of the orbits of 2-faces under $S$, with a choice of the identification for each pair, where an orbit may be paired with itself. We call $s_3$ a \emph{gluing}.
+
+For $x\in X$ let $m(x)$ be the number of tiles at the edge of a flag in the orbit $x$, and let $r(x)$ be the least $r\ge1$ with $(s_3s_2)^rx=x$ in $X$. Then $m(x)=v(x)r(x)$, where $v(x)$ is the order of the group of rotations in $G$ about this edge. So $v(x)\in\{1,2,3,4,6\}$, and by (E)
+\begin{equation}\label{eq:m}
+m(x)=v(x)\,r(x)\ge3.
+\end{equation}
+The functions $m$ and $v$ are constant on the orbits of the group generated by $s_0,s_2,s_3$. The data $(X;s_0,s_1,s_2,s_3;m)$ are the \emph{Delaney symbol} of the pair $(\mathcal T,G)$. Let $\nu$ be the number of edges of $\mathcal K$ at a vertex, so $\nu=3$ for the dodecahedron and $\nu=5$ for the icosahedron.
+
+\begin{lemma}\label{lem:euler}
+Let $Y\subseteq X$ be an orbit of the group generated by $s_1,s_2,s_3$, and let $n$ be the order of the stabilizer in $G$ of a corresponding vertex. Then
+\begin{equation}\label{eq:euler}
+\sum_{x\in Y}\Bigl(\frac1\nu+\frac1{m(x)}-\frac12\Bigr)=\frac4n,\qquad n\in\{1,2,3,4,6,8,12,16,24,48\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The link of the vertex $y$ is a sphere divided into $\nu$-gons, one for each tile at $y$. The flags at $y$ divide it into $n|Y|$ triangles, because the stabilizer of $y$ acts freely on them with $|Y|$ orbits. A link vertex that lies in $m$ of the $\nu$-gons belongs to $2m$ triangles, an arc to 4 and a $\nu$-gon to $2\nu$. So Euler's formula reads $\sum\bigl(\frac1{2m}-\frac14+\frac1{2\nu}\bigr)=2$, summed over all $n|Y|$ triangles. This is \eqref{eq:euler}. The stabilizer is a finite subgroup of a crystallographic group, and the listed numbers are the orders of such groups.
+\end{proof}
+
+The symbol determines $G$. Let $\pi$ be the group defined by the symbol as follows. Take the groupoid with object set $X$ and one generating arrow $x\to s_ix$ for each $x\in X$ and each $i$. The relations say that the arrows $x\to s_ix\to x$ compose to the identity and that for $i<j$ the closed path that starts at $x$ and applies $s_i,s_j$ alternately, $m_{ij}(x)$ times each, is the identity. Here $m_{01}$ is the number of edges of a 2-face, $m_{12}=\nu$, $m_{23}=m$ and $m_{02}=m_{03}=m_{13}=2$. Then $\pi$ is the group of arrows from one object to itself. Since $\mathbb E^3$ is simply connected, $G$ is isomorphic to $\pi$, and $\mathcal T$ and $G$ are determined by the symbol up to equivariant isomorphism; this is a theorem of Dress \cite{Dre}. So Theorem~\ref{thm:C} follows if no symbol with \eqref{eq:m} and \eqref{eq:euler}, for the dodecahedron in addition with the strict condition, has a group $\pi$ that is a crystallographic group. There are finitely many such symbols, since $X$ and the range of $v$ are finite.
+
+For strict tilings by dodecahedra the vertex links are restricted as in Section~\ref{sec:heavy}. Two different 2-faces $F\subset C_1$ and $F'\subset C_2$ have at most one edge in common: if $C_1\ne C_2$, then $C_1\cap C_2$ is a face $J$, and $F\cap F'$ is the intersection of the two faces $F\cap J$ and $F'\cap J$ of $J$. If it contained two edges, it would be a 2-face, and $F=F'$. So the link is a triangulated sphere without loops and multiple edges, and Lemma~\ref{lem:link} holds with the same proof. In particular, if a corner of a tile has exactly two edges that lie in three tiles, the tiling is not strict.
+
+\subsection*{Mirrors}
+
+The mirror of a reflection in $G$ may contain 2-faces of $\mathcal T$. Three lemmas restrict this case.
+
+\begin{lemma}\label{lem:mirror}
+Let $F$ be a common 2-face of the tiles $C$ and $C'$.
+\begin{enumerate}
+\item[(a)] Let $r\in G$ be a reflection with $rC\ne C$ whose mirror $\Pi$ contains a point in the relative interior of $F$. Then $F\subset\Pi$ and $rC=C'$.
+\item[(b)] Let $x$ be the orbit of a flag of $C$ with the 2-face $F$. If $s_3x=x$, then $F$ lies in the mirror of a reflection $r\in G$ with $rC=C'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $q\in\Pi$ be in the relative interior of $F$. The only tiles that contain $q$ are $C$ and $C'$, so $r$ exchanges them, and it maps $F$, the only common face that has $q$ in its relative interior, to itself. A point of $\Pi$ near $q$ that is not in $F$ is an interior point of $C$ or of $C'$, and since $r$ fixes it, $r$ would map this tile to itself. So a neighbourhood of $q$ in $\Pi$ is contained in $F$, and by invariance of domain it is a neighbourhood of $q$ in $F$. Hence the points of $\Pi$ in the relative interior of $F$ form an open subset, which is also closed and not empty. So the relative interior of $F$ is contained in $\Pi$, and so is $F$.
+
+(b) There is $r\in G$ that maps a flag of $C$ at $F$ to the flag of $C'$ with the same vertex, edge and 2-face. Then $r$ fixes all vertices and edges of $F$ and exchanges $C$ and $C'$, so $r^2$ fixes a flag and $r^2=1$. It reverses the orientation, since it preserves the orientation of $F$ and exchanges its sides, and it fixes more than one point. So it is a reflection. It maps each edge of $F$ to itself with fixed ends, and an increasing involution of an arc is the identity, so the boundary of $F$ lies in the mirror $\Pi$. If no point of the relative interior of $F$ were in $\Pi$, this connected set would lie on one side of $\Pi$, but $r$ maps it to itself. So (a) applies.
+\end{proof}
+
+We call $F$ a \emph{mirror face} of $C$ if it satisfies the condition of (b). Two adjacent mirror faces of $C$ lie in different planes: if they were in one plane, the reflection in it would map $C$ to the other tile at both faces, and their common edge would lie in only two tiles, against (E).
+
+\begin{lemma}\label{lem:allmirrors}
+Not all 2-faces of $C$ are mirror faces.
+\end{lemma}
+
+\begin{proof}
+Suppose that all are. Let $S_{\mathrm{ref}}$ be the subgroup of $S$ generated by the reflections in $S$, and let $W$ be the group generated by $S_{\mathrm{ref}}$ and the reflections in the 2-faces of $C$. It is a discrete reflection group. If the mirror of a reflection $r\in W$ contains an interior point of $C$, then $rC=C$ and $r\in S$. So the chambers of $W$ that meet the interior of $C$ are contained in $C$, and they are separated inside $C$ by mirrors of $S$ only. The interior of $C$ remains connected if finitely many lines are removed. So any two of these chambers are joined by a chain of chambers in $C$ in which consecutive ones are exchanged by a reflection in $S$, and $S_{\mathrm{ref}}$ permutes them simply transitively. Let $U$ be one of them. It is compact, so it is a tetrahedron, a prism or a box, and it has at most 6 walls, with 6 only for a box.
+
+We count the walls of $U$. Some walls lie in mirrors of reflections in $S$; let $k$ be their number. By the chain argument the reflections in these $k$ walls generate $S_{\mathrm{ref}}$, so $k$ is the rank of the finite reflection group $S_{\mathrm{ref}}$. The relative interior of any other wall $A$ contains no interior point of $C$, so it is contained in the boundary of $C$. If it met two 2-faces of $C$, then, being connected, it would contain a point in the relative interior of an edge where two 2-faces of $C$ meet in the plane of $A$, which is excluded. So $A$ is contained in one 2-face of $C$. Let $F$ be a 2-face of $C$. No mirror of $S$ contains $F$, and these mirrors divide $F$ into pieces, each of which is a wall of a chamber $sU$ with $s\in S_{\mathrm{ref}}$. Two neighbouring pieces are exchanged by a reflection in $S_{\mathrm{ref}}$ that exchanges the two chambers, so all pieces correspond to the same wall of $U$. So the walls of $U$ of the second kind correspond to the orbits of $S_{\mathrm{ref}}$ on the 2-faces of $C$, and
+\[
+\#\{\text{walls of }U\}=\operatorname{rank}(S_{\mathrm{ref}})+\#\{\text{orbits of }S_{\mathrm{ref}}\text{ on the 2-faces of }C\}.
+\]
+The reflection subgroups of the symmetry group of $\mathcal K$ without elements of order 5 are of type $1$, $A_1$, $A_1^2$, $A_1^3$ and $A_2$. A reflection fixes 4 of the 12 faces of the dodecahedron and 4 of the 20 faces of the icosahedron, a rotation of order 3 fixes 0 and 2, and a half-turn and the inversion fix none. By Burnside's lemma the numbers of walls are as follows.
+\begin{center}
+\begin{tabular}{lccccc}
+$S_{\mathrm{ref}}$ & $1$ & $A_1$ & $A_1^2$ & $A_1^3$ & $A_2$\\
+\hline
+dodecahedron & 12 & $8+1$ & $5+2$ & $3+3$ & $4+2$\\
+icosahedron & 20 & $12+1$ & $7+2$ & $4+3$ & $6+2$
+\end{tabular}
+\end{center}
+So $\mathcal K$ is the dodecahedron, $U$ is a box and all its dihedral angles are right. For $S_{\mathrm{ref}}$ of type $A_2$ two walls of $U$ meet at an angle of $60^\circ$, a contradiction. Let $S_{\mathrm{ref}}$ be of type $A_1^3$. The mirror of each reflection in $S_{\mathrm{ref}}$ contains two edges of the dodecahedron. Let $e$ be such an edge, $r$ the reflection, and $m$ the number of tiles at $e$. The two 2-faces of $C$ at $e$ are plane, and all tiles at $e$ arise from $C$ by successive reflections in 2-faces, so $C$ has the angle $2\pi/m$ at $e$. The mirror of $r$ halves it, so some image of $U$ under $S_{\mathrm{ref}}$ has the dihedral angle $\pi/m\le\pi/3$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:mirrorlemma}
+Let $\mathcal T$ be a strict tiling by topological dodecahedra, suppose that $S$ contains no reflection and that $C$ has a mirror face. Then
+\begin{enumerate}
+\item[(a)] at no vertex of $C$ all three 2-faces of $C$ are mirror faces;
+\item[(b)] the normals of the mirror faces of $C$ are orthogonal to a common direction;
+\item[(c)] the point group $G/\Lambda$ preserves a line through the origin.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the group generated by all reflections in $G$. No mirror contains an interior point of $C$, since $S$ contains no reflection. So $C$ lies in one chamber $U$ of $W$. Let $H$ be the stabilizer of $U$ in $G$. If a tile $gC$ lies in $U$, then $gU=U$, so $H$ is transitive on the tiles in $U$, and $U/H=\mathbb E^3/G$ is compact. The chamber $U$ is a product of simplices, simplicial cones and a Euclidean space \cite[Corollary 6.3.11]{Dav}. There is no cone: otherwise the distance to the union of the faces of $U$ of lowest dimension would be an unbounded function on $U$ that is invariant under $H$. So $U=\Delta\times\mathbb R^j$, where $\Delta$ is a product of simplices of dimension $3-j$, and $j\le2$, because there is a mirror.
+
+If a 2-face $F$ of $C$ is not a mirror face, then no mirror meets its relative interior by Lemma~\ref{lem:mirror}(a), so the tile on its other side also lies in $U$.
+
+\emph{The case $j=0$.} Then $U$ is compact, $H$ is finite and fixes a point $c$ in the interior of $U$. Some tile in $U$ contains $c$, so all of them do. If $c$ is an interior point of $C$, then $C$ is the only tile in $U$ and $C=U$. All 12 pentagons of $C$ are then mirror faces and lie in walls of $U$. Two adjacent ones lie in different walls, so each wall, being connected, contains only one pentagon, but $U$ has at most 6 walls. So $c$ is on the boundary of $C$. Let $F$ be a 2-face of $C$ that is not a mirror face and $C'$ the tile on its other side. Then $c\in C\cap C'=F$, because $\mathcal T$ is strict. So all 2-faces of $C$ that are not mirror faces contain the point $c$. There are at most three of them, and they contain at most 10 of the 20 vertices of $C$. At each of the other vertices all three 2-faces are mirror faces, and they lie in three different walls of $U$. So $U$ has at least 10 vertices, but a box has 8, a prism 6 and a tetrahedron 4. So the case $j=0$ does not occur.
+
+\emph{The case $j\ge1$.} All walls of $U$ contain the direction of the factor $\mathbb R^j$, which gives (b). Three different walls of $U$ have no common point, since $\Delta$ is a polygon or a segment. This gives (a), since adjacent mirror faces lie in different walls. The group $G$ permutes the mirrors. If $j=1$, then the direction of $\mathbb R^1$ is the only one contained in all mirrors, and if $j=2$, then all mirrors are parallel. In both cases the point group preserves a line.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+Let $\mathcal T$ be a strict tiling by topological dodecahedra, let $S$ be trivial, and let $C$ have $k\ge1$ mirror faces. For a corner of a mirror face, at the vertex $y$, let $\delta$ be the number of 2-faces at $y$ in the boundary of the chamber $U$ that contains $C$. Then the sum of $1/\delta$ over the $5k$ corners of the mirror faces of $C$ is $3k/2$.
+\end{lemma}
+
+\begin{proof}
+With the notation of the last proof, $U=\Delta\times\mathbb R^j$ with $j=1$ or $2$, and $H$ acts simply transitively on the tiles in $U$. The boundary $\partial U$ is a cylinder over a polygon or a pair of planes, and it is divided into mirror faces. A subgroup of finite index in $H$ acts on it by translations, freely and with quotient a union of tori, so the quotient of $\partial U$ by $H$, counted with weights, has Euler characteristic 0. The pentagons of $\partial U$ form $k$ orbits with trivial stabilizers. Each edge of $\partial U$ lies in two of these pentagons, so the orbits of edges, each counted with the reciprocal of the order of its stabilizer, add up to $5k/2$. A vertex $y$ with stabilizer $H_y$ in $\delta$ pentagons of $\partial U$ accounts for $\delta/|H_y|$ corners. So the vertices, counted in the same way, add up to the sum of $1/\delta$ over the corners, and this sum is $5k/2-k$.
+\end{proof}
+
+In terms of the symbol, $\delta$ can be read off from the link. It is at least 3, since the graph of the link has no loops and no multiple edges.
+
+\subsection*{Enumeration}
+
+For each of the 15 groups $S$ the gluings $s_3$ are enumerated by a depth-first search that glues one orbit of 2-faces after another. For a partial gluing let $m^*(x)$ be the least value of $m(x)$ that can still occur: for a closed cycle of $s_3s_2$ it is the least multiple $v\,r(x)\ge3$, and for an open chain of $w$ tiles around an edge it is $\max(3,w)$. A partial gluing is discarded if the sum in \eqref{eq:euler}, taken with $m^*$ over all of $X$ or over a vertex orbit $Y$ that is already closed, is less than $4/48$. Completing a gluing can only increase $m^*$, so no gluing that satisfies \eqref{eq:euler} is lost. Gluings that differ by an automorphism of $(X;s_0,s_1,s_2)$ give isomorphic symbols; the search starts with one representative of each type of the first gluing step and then uses only types that are not smaller. For the dodecahedron the bounds are improved by Lemma~\ref{lem:link}: a corner of a tile cannot have exactly two edges that lie in three tiles. In addition Lemma~\ref{lem:mirrorlemma} is used for the groups $S$ without reflections and Lemma~\ref{lem:boundary} for trivial $S$.
+
+For every complete gluing all choices of the orders $v(x)$ that satisfy \eqref{eq:m} and \eqref{eq:euler} are listed. The result is a finite list of symbols that contains the symbol of every pair $(\mathcal T,G)$ in Theorem~\ref{thm:C}.
+
+\subsection*{The test for crystallographic groups}
+
+Let $(\mathcal T,G)$ be as above, with the lattice $\Lambda$ and the point group $\bar G=G/\Lambda$, and let $\mathbf V=\Lambda\otimes\mathbb Q$. The action of $G$ on $\Lambda$ by conjugation is a homomorphism $\phi:G\to\mathrm{GL}(\mathbf V)$ with image $\bar G$ and kernel $\Lambda$. It has the following properties.
+\begin{enumerate}
+\item[(H1)] In a suitable basis of $\mathbf V$ the image lies in one of two groups of rational matrices, the group $O_h$ of the 48 signed permutation matrices or the symmetry group $D_{6h}$ of a hexagonal lattice, of order 24. Indeed each of the 32 crystallographic point groups is conjugate by an isometry to a subgroup of one of the two, and rational representations with the same character are equivalent over $\mathbb Q$.
+\item[(H2)] $\phi$ is injective on finite subgroups, because $\Lambda$ is torsion-free. So a rotation about an edge of $\mathcal T$ has an image of order $v(x)$. The determinant of $\phi$ is the orientation character of $G$, and a closed arrow $x\to s_ix=x$ is a reflection and is mapped to a reflection: it is an involution that reverses the orientation and fixes more than one point, as in the proof of Lemma~\ref{lem:mirror}(b).
+\item[(H3)] $\dim H^1(G;\mathbf W)=\dim\operatorname{Hom}_{\bar G}(\mathbf V,\mathbf W)$ for every rational representation $\mathbf W$ of $\bar G$. This follows from $H^i(\bar G;\mathbf W)=0$ for $i>0$ and $H^1(\Lambda;\mathbf W)=\operatorname{Hom}(\Lambda,\mathbf W)$. We use it for $\mathbf V$, its direct summands, and the one-dimensional representations with values $\pm1$.
+\item[(H4)] The kernel of $\phi$ is isomorphic to $\mathbb Z^3$. So it is abelian, and each of its subgroups of finite index has the homology of the 3-torus with coefficients in $\mathbb Z$ and in every field.
+\item[(H5)] There is a homomorphism from $G$ to the affine group of $\mathbf V$ with linear part $\phi$ that is injective on $\Lambda$. Let $\psi$ be such a homomorphism, choose a map from $\mathcal T$ to $\mathbf V\otimes\mathbb R$ that is equivariant with respect to $\psi$ and affine on the simplices of the barycentric subdivision, and let $\operatorname{vol}$ be the signed volume of the image of $C$. Then
+\begin{equation}\label{eq:degree}
+\frac{|\bar G|}{|S|}\,|\operatorname{vol}|=|\det\psi(\Lambda)|,
+\end{equation}
+where $\det\psi(\Lambda)$ is the determinant of a basis of the lattice of translations $\psi(\Lambda)$.
+\end{enumerate}
+Equation \eqref{eq:degree} holds for the following reason. The actual action of $G$ on $\mathbb E^3$ and $\psi$ differ on $\Lambda$ by a regular linear map $A$ that commutes with $\bar G$. So there is an affine map with linear part $A$ that is equivariant, and the chosen map is equivariantly homotopic to it along straight lines. It therefore induces a map of degree $\pm1$ from $\mathbb E^3/\Lambda$ to the quotient by $\psi(\Lambda)$. The first torus consists of $|\bar G|/|S|$ tiles, and their images have the same signed volume with respect to the orientation of $\mathcal T$.
+
+For a given symbol all homomorphisms $\phi$ from $\pi$ to $O_h$ and $D_{6h}$ with property (H2) are listed up to conjugation. The images of the generating arrows are chosen one after another, and the relations determine further images. The symbol is discarded if there is no such $\phi$, and a pair of a symbol and a homomorphism is discarded if one of (H3), (H4), (H5) fails. Apart from explicit nonabelian quotients of $\ker\phi$, these conditions are decided by linear algebra over $\mathbb Q$ or modulo a prime. A rank modulo a prime is at most the rational rank, so it is used only where this inequality makes the rejection valid, or on both sides of an equation between integers that must hold. For strict tilings the vertex links are computed from the symbol and $\phi$, which is injective on the stabilizer of a vertex, and a pair is also discarded if a link has a loop or a multiple edge.
+
+We made two programs that carry out this plan. They share no code and differ in the following points.
+
+\emph{First program.} It works with the flags of $\mathcal K$ from coordinates, searches as described above and does not generate the gluing in which all 2-faces are mirror faces, which is excluded by Lemma~\ref{lem:allmirrors}. It discards a pair $(\pi,\phi)$ if (H3) fails, if $H_1(\ker\phi)$ or the homology of a subgroup of index 2, 3 or 5 in $\ker\phi$ is not that of the 3-torus, or if $\ker\phi$ has an explicit nonabelian finite quotient. It discards a whole symbol if $\dim\operatorname{Hom}(\pi,\mathbb F_2)>6$ or $\dim\operatorname{Hom}(\pi,\mathbb F_3)>4$. This is valid because $\dim\operatorname{Hom}(\Lambda,\mathbb F_p)=3$, and for a point group $\bar G$ the dimension of $\operatorname{Hom}(\bar G,\mathbb F_p)$ is at most 3 for $p=2$ and at most 1 for $p=3$. A symbol is accepted if transformations of the presentation show that $\ker\phi\cong\mathbb Z^3$.
+
+\emph{Second program.} It represents the flags of $\mathcal K$ by the elements of a Coxeter group. For trivial $S$ it divides the gluings according to the set of 2-faces that are glued to themselves, and it uses stronger bounds for open chains. The completeness of its lists is checked by counting: for each type of gluing the number of labelled gluings found, with weights, must be the size of the orbit under the automorphisms of $(X;s_0,s_1,s_2)$. For nontrivial $S$ it includes the gluing with mirror faces only, and it uses only part (a) of Lemma~\ref{lem:mirrorlemma}. It also requires $\phi(\sigma)=-1$ for an element $\sigma$ of $S$ that acts on $\mathcal K$ as the inversion; such a $\sigma$ has no fixed point on the boundary of $C$, so it is not a reflection. The flatness test is based on (H3) and on the degree \eqref{eq:degree}. Pairs that pass are tested by the homology of $\ker\phi$ and of its subgroups of index 2 and 3 modulo several primes.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrrrrr}
+\hline
+\rule{0pt}{2.6ex} & & \multicolumn{2}{c}{first program} & \multicolumn{2}{c}{second program} & \\
+\rule[-1ex]{0pt}{0pt}tiles & stabilizer & gluings & symbols & gluings & symbols & remaining\\
+\hline
+\rule{0pt}{2.6ex}icosahedra & all 15 groups & 579 & 1272 & 579 & 1272 & 0\\
+dodecahedra, strict & nontrivial & 3279 & 8682 & 4209 & 10201 & 0\\
+dodecahedra, strict & trivial & 239014 & 1228471 & 246382 & 2042116 & 0\\
+\hline
+\rule{0pt}{2.6ex}cubes & all & & & & & 914\\
+octahedra & all & & & & & 58\\
+tetrahedra & all & & & & & 46\\
+\hline
+\end{tabular}
+\caption{Results of the two programs. The column ``symbols'' counts the symbols that have a homomorphism $\phi$ with (H1) and (H2). For dodecahedra only symbols that pass the test of the links are counted, except by the second program for trivial stabilizer, which makes this test later. The last column gives the number of symbols with a crystallographic group, which is the same for both programs.}\label{tab:trans}
+\end{table}
+
+\begin{theorem}\label{thm:trans}
+No symbol of a tiling by topological icosahedra with \textup{(E)}, and no symbol of a strict tiling by topological dodecahedra, belongs to a crystallographic group.
+\end{theorem}
+
+\begin{proof}
+This is the result of the computation, shown in Table~\ref{tab:trans}: every symbol in the lists is discarded. In both programs a few symbols for dodecahedra with trivial stabilizer pass all homology tests, three in the first and four in the second. For each of them $\ker\phi$ has the alternating group $A_5$ as a quotient, so it is not abelian.
+\end{proof}
+
+Theorem~\ref{thm:C} follows from Theorem~\ref{thm:trans} and Lemmas~\ref{lem:cryst} to \ref{lem:boundary}, and Corollary~\ref{cor:two} is the case of convex tiles.
+
+The two programs count different numbers of gluings for dodecahedra because they discard gluings at different stages. For nontrivial stabilizers the second program finds the first program's number of symbols for each of the groups $S$ if it is run with the same restrictions as the first. For trivial stabilizers 236421 gluings are common to both lists. The 2593 gluings that occur only in the first list violate Lemma~\ref{lem:boundary}, which the first program applies in a weaker form, and the 9961 that occur only in the second have faces glued to themselves. The second program has tested the gluings of both lists.
+
+The same programs were applied to cubes, octahedra and tetrahedra, where two tiles may have several faces in common and every edge lies in at least three tiles. The numbers of crystallographic symbols are 914, 58 and 46. These are the numbers of equivariant types found by Delgado Friedrichs and Huson \cite{DFH}.
+
+\section{The computations}\label{sec:comp}
+
+The computed parts of the numbered statements were obtained by at least two programs that share no code. The numbers in geometric computations are rational or lie in $\mathbb Q(\sqrt5)$ and are handled exactly; floating-point numbers serve only to propose points, which are then computed and tested exactly, and to skip planes that are not planes of a facet.
+
+\emph{The 120-cell.} The programs construct the 600-cell from the coordinates in Section~\ref{sec:prelim}. One of them checks (F1), (F2) and the order in (F3). They list the orbits in Lemma~\ref{lem:orbits} and in Proposition~\ref{prop:6023} and compare the tiles in the two tetrahedra under all 120 isomorphisms. As a control, the same comparison for a tetrahedron without symmetries, with the vertices $(0,0,0)$, $(7,0,0)$, $(1,5,0)$, $(2,1,6)$, gives 116 classes.
+
+\emph{The families of Table~\ref{tab:rows}.} From the 20 rows alone the programs construct the 115 functions, compute the polytopes \eqref{eq:tile} for the 20 rows and check that each has 20 vertices, three facets at each vertex and 12 pentagons. They then compute the congruence classes. A second route starts from the vertices and checks the assumptions of Lemma~\ref{lem:list}: 669 pentagons inside the prism, 42 in its walls, and the volume. As a control, if the first entry of row 13 in the first family is raised by 1, a tile with 22 vertices arises, and the table is rejected.
+
+\emph{The tiling with 15 shapes.} The certificate contains $g$ and 20 lists of 20 points. The checkers read only these data. They compute the convex hulls, match the pentagons, add up the volumes and compute the congruence classes. A list with one changed vertex and a list with one orbit missing are rejected. If $g$ is multiplied by $1.01$, the numbers of classes rise from 16 and from 15 to 17, because the isometries $4\to19$ and $10\to16$ are lost.
+
+\emph{Section~\ref{sec:heavy}.} A check of all sets of at most eight vertices in the graph of the dodecahedron finds that the sets that induce a subgraph with all degrees at least 2 are the vertex sets of the 12 pentagons and of the 30 pairs of adjacent pentagons.
+
+\emph{Section~\ref{sec:transitive}.} The two programs, their differences and the comparison with the known numbers for cubes, octahedra and tetrahedra are described there. In the enumeration the sums of unit fractions in \eqref{eq:euler} are compared with $4/n$ with a tolerance that is larger than the rounding error, so that no admissible symbol is discarded. The decisions on the groups use integers and arithmetic modulo primes.
+
+\section{Open questions}\label{sec:open}
+
+Schulte's question remains open between 1 and 15.
+
+\begin{question}
+Is there a face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra with fewer than $15$ shapes?
+\end{question}
+
+By Theorem~\ref{thm:fill} no other Coxeter polyhedron can be filled by cells of the 120-cell in the way used here. Fewer shapes therefore need more congruences between orbits in the prism or a tiling of another kind.
+
+\begin{question}
+Is there a face-to-face tiling of\/ $\mathbb E^3$ by convex dodecahedra with one shape? By Corollary~\textup{\ref{cor:two}} its symmetry group would have at least two orbits of tiles.
+\end{question}
+
+A negative answer would say that at least two shapes are needed. We know of no lower bound for the number of shapes beyond the trivial one.
+
+\begin{question}
+Which numbers occur as $V/N$ for periodic face-to-face tilings by convex dodecahedra, and is $5$ their supremum?
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude, found the results of this paper.
+
+\section*{Data availability statement}
+The supplementary material, available at \url{https://github.com/pidzso/gg70} in the folder \texttt{dodecahedra}, contains the exact check of Table~\ref{tab:rows}, which computes the tiles, the graph of the 600-cell, the four isometries and the numbers 16 and 20 of shapes from the printed rows (Theorem~\ref{thm:16}); the certificate of the tiling with 15 shapes, its checker and the computation of the five isometries and the dimension 8 (Theorem~\ref{thm:15}); the check of (F1) to (F3) and of the orbits in Lemma~\ref{lem:orbits}; the programs for the numbers 60 and 23 (Proposition~\ref{prop:6023}); the two independent programs for the tile-transitive case with the controls for cubes, octahedra and tetrahedra (Theorem~\ref{thm:trans}); and the check of small subgraphs of the graph of the dodecahedron in Section~\ref{sec:heavy}. The checkers of the tilings read only the printed rows or the vertex lists, and they come with altered data that they must reject.
+
+{\small\begin{thebibliography}{99}
+
+\bibitem{Aur} F. Aurenhammer, Power diagrams: properties, algorithms and applications, \emph{SIAM J. Comput.} \textbf{16} (1987), 78--96.
+
+\bibitem{BDOP} V. A. Blatov, O. Delgado-Friedrichs, M. O'Keeffe and D. M. Proserpio, Three-periodic nets and tilings: natural tilings for nets, \emph{Acta Cryst. A} \textbf{63} (2007), 418--425.
+
+\bibitem{Bor} K. B\"or\"oczky, Closest packing and loosest covering of the space with balls, \emph{Studia Sci. Math. Hungar.} \textbf{21} (1986), 79--89.
+
+\bibitem{DGS} L. Danzer, B. Gr\"unbaum and G. C. Shephard, Does every type of polyhedron tile three-space?, \emph{Structural Topology} \textbf{8} (1983), 3--14.
+
+\bibitem{Dav} M. W. Davis, \emph{The Geometry and Topology of Coxeter Groups}, Princeton University Press, Princeton, 2008.
+
+\bibitem{DFH} O. Delgado Friedrichs and D. H. Huson, Tiling space by Platonic solids. I, \emph{Discrete Comput. Geom.} \textbf{21} (1999), 299--315.
+
+\bibitem{DFO} O. Delgado-Friedrichs and M. O'Keeffe, Isohedral simple tilings: binodal and by tiles with $\le16$ faces, \emph{Acta Cryst. A} \textbf{61} (2005), 358--362.
+
+\bibitem{Dre} A. W. M. Dress, Presentations of discrete groups, acting on simply connected manifolds, in terms of parametrized systems of Coxeter matrices -- a systematic approach, \emph{Adv. Math.} \textbf{63} (1987), 196--212.
+
+\bibitem{Pej} B. Pej\'o, Decompositions of 3-manifolds into icosahedra and other polyhedra of one combinatorial type, manuscript, 2026, \url{https://github.com/pidzso/gg70}.
+
+\bibitem{Sch84} E. Schulte, Nontiles and nonfacets for the Euclidean space, spherical complexes and convex polytopes, \emph{J. Reine Angew. Math.} \textbf{352} (1984), 161--183.
+
+\bibitem{Sch10} E. Schulte, Combinatorial space tiling, \emph{Symmetry: Culture and Science} \textbf{22} (2011), 477--491; arXiv:1005.3836. Page numbers in the text refer to the arXiv version.
+
+\end{thebibliography}}
+
+\end{document}

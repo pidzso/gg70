@@ -1,0 +1,21 @@
+# The folds of one icosahedron to a tetrahedron (Table 2, Lemma 8.2). The vertices and faces are named as in sphere_1158.txt.
+# glue a b c  x y z    step of Table 2, in this order: the triangle a b c is glued to the triangle x y z, a to x, b to y, c to z
+# free a b c  i j k    free triangle; its corners a, b, c become the corners i, j, k of the tetrahedron
+# lens a b c           triangle at which a copy of the lens is inserted in the proof of Theorem D
+glue 10 0 1  10 0 4
+glue 1 0 5  1 6 5
+glue 2 1 6  9 4 0
+glue 2 6 7  2 3 7
+glue 10 2 3  5 9 0
+glue 11 6 5  4 3 10
+glue 10 1 2  5 11 9
+glue 11 9 8  4 9 8
+free 11 7 6  3 1 0
+free 11 8 7  3 2 1
+free 3 7 8  0 1 2
+free 4 3 8  3 0 2
+lens 10 0 1
+lens 1 0 5
+lens 2 6 7
+lens 10 1 2
+lens 11 9 8
